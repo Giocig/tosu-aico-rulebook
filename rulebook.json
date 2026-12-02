@@ -1,0 +1,450 @@
+{
+  "version": "2026.12.02",
+  "verified": "2026-12-02",
+  "verifiedBy": "Tosú Advisory",
+  "nextReview": "2026-12-09",
+  "sources": {
+    "aiact": {
+      "name": "EU AI Act — Regulation (EU) 2024/1689 (EUR-Lex)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "owner": "EU"
+    },
+    "omnibus": {
+      "name": "Digital Omnibus on AI — Regulation (EU) 2026/1744 (EUR-Lex)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
+      "owner": "EU"
+    },
+    "ec-ai": {
+      "name": "European Commission — AI Act policy page and guidelines",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+      "owner": "EU"
+    },
+    "servicedesk": {
+      "name": "AI Act Service Desk (European Commission)",
+      "url": "https://ai-act-service-desk.ec.europa.eu/",
+      "owner": "EU"
+    },
+    "ie-aiact": {
+      "name": "gov.ie — EU AI Act: national implementation",
+      "url": "https://www.gov.ie/en/department-of-enterprise-tourism-and-employment/publications/eu-artificial-intelligence-ai-act",
+      "owner": "Ireland"
+    },
+    "ie-aioffice": {
+      "name": "DETE — AI Office of Ireland established (Regulation of AI Act 2026)",
+      "url": "https://enterprise.gov.ie/en/news-and-events/department-news/2026/july/20260730.html",
+      "owner": "Ireland"
+    },
+    "ie-bill": {
+      "name": "Oireachtas Library — Bill Digest, Regulation of AI Bill 2026",
+      "url": "https://data.oireachtas.ie/ie/oireachtas/libraryResearch/2026/2026-07-08_bill-digest-regulation-of-artificial-intelligence-bill-2026_en.pdf",
+      "owner": "Ireland"
+    },
+    "gdpr": {
+      "name": "GDPR — Regulation (EU) 2016/679 (EUR-Lex)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "owner": "EU"
+    },
+    "dpc": {
+      "name": "Data Protection Commission (Ireland)",
+      "url": "https://www.dataprotection.ie/",
+      "owner": "Ireland"
+    },
+    "edpb": {
+      "name": "European Data Protection Board — guidance on AI",
+      "url": "https://www.edpb.europa.eu/",
+      "owner": "EU"
+    },
+    "nis2": {
+      "name": "NIS2 Directive — (EU) 2022/2555 (EUR-Lex)",
+      "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+      "owner": "EU"
+    },
+    "ncsc": {
+      "name": "National Cyber Security Centre — NIS2 in Ireland",
+      "url": "https://www.ncsc.gov.ie/nis/",
+      "owner": "Ireland"
+    },
+    "ie-ncsbill": {
+      "name": "gov.ie — National Cyber Security Bill 2026 approved for publication",
+      "url": "https://www.gov.ie/en/department-of-justice-home-affairs-and-migration/press-releases/minister-jim-ocallaghan-to-publish-the-national-cyber-security-bill-2026/",
+      "owner": "Ireland"
+    },
+    "dora": {
+      "name": "DORA — Regulation (EU) 2022/2554 (EUR-Lex)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+      "owner": "EU"
+    },
+    "cbi": {
+      "name": "Central Bank of Ireland — DORA",
+      "url": "https://www.centralbank.ie/",
+      "owner": "Ireland"
+    }
+  },
+  "timeline": [
+    {
+      "date": "2024-08-01",
+      "title": "AI Act enters into force",
+      "source": "aiact"
+    },
+    {
+      "date": "2025-01-17",
+      "title": "DORA applies to financial entities",
+      "source": "dora"
+    },
+    {
+      "date": "2025-02-02",
+      "title": "Prohibited AI practices banned; AI literacy duty applies (Art. 4)",
+      "source": "aiact"
+    },
+    {
+      "date": "2025-08-02",
+      "title": "General-purpose AI model obligations apply",
+      "source": "aiact"
+    },
+    {
+      "date": "2026-07-21",
+      "title": "Ireland: Regulation of Artificial Intelligence Act 2026 signed into law; AI Office of Ireland established",
+      "source": "ie-aioffice"
+    },
+    {
+      "date": "2026-07-27",
+      "title": "Digital Omnibus on AI in force — Art. 4 literacy duty revised; high-risk dates moved",
+      "source": "omnibus"
+    },
+    {
+      "date": "2026-08-02",
+      "title": "Transparency duties (Art. 50) apply: AI interaction disclosure, deepfake labelling; penalties enforceable",
+      "source": "aiact"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "New ban on nudification / CSAM-generating AI; Art. 50(2) marking for generative systems placed on the market before 2 Aug 2026",
+      "source": "omnibus"
+    },
+    {
+      "date": "2027-08-02",
+      "title": "Member States' AI regulatory sandboxes deadline",
+      "source": "omnibus"
+    },
+    {
+      "date": "2027-12-02",
+      "title": "High-risk obligations apply for stand-alone (Annex III) systems",
+      "source": "omnibus"
+    },
+    {
+      "date": "2028-08-02",
+      "title": "High-risk obligations apply for AI in regulated products (Annex I)",
+      "source": "omnibus"
+    }
+  ],
+  "watch": [
+    {
+      "date": "2026-12-02",
+      "title": "Government approved publication of the National Cyber Security Bill 2026, which will transpose NIS2 and put the NCSC on a statutory footing (12 sectoral authorities, led by the NCSC). Ireland has not yet transposed NIS2: the Bill must still pass the Oireachtas. The NCSC's July 2026 board guidance shows what will be expected.",
+      "source": "ie-ncsbill"
+    },
+    {
+      "date": "2026-07-24",
+      "title": "Digital Omnibus on AI published as Regulation (EU) 2026/1744. AI literacy is now a duty to 'take measures to support' literacy, not to guarantee a level.",
+      "source": "omnibus"
+    },
+    {
+      "date": "2026-07-20",
+      "title": "Commission adopted final guidelines on Article 50 transparency obligations.",
+      "source": "ec-ai"
+    },
+    {
+      "date": "2025-11-19",
+      "title": "The wider Digital Omnibus also proposes changes to GDPR, ePrivacy and NIS2. Those parts are still proposals — monitor.",
+      "source": "ec-ai"
+    }
+  ],
+  "rules": {
+    "ORG-LIT": {
+      "law": "EU AI Act",
+      "ref": "Art. 4 (as amended by Reg. 2026/1744)",
+      "source": "omnibus",
+      "priority": "high",
+      "effective": "2025-02-02",
+      "title": "Run an AI literacy programme",
+      "action": "Take measures to support the AI literacy of staff and others using AI on your behalf, suited to their role and the tools they use. Keep a record of training delivered."
+    },
+    "ORG-POL": {
+      "law": "Governance",
+      "ref": "Supports AI Act Art. 4 and 26; GDPR Art. 24",
+      "source": "aiact",
+      "priority": "high",
+      "title": "Approve an AI acceptable use policy",
+      "action": "Adopt a written policy listing approved tools, forbidden uses and data rules, and get staff to acknowledge it. Use the Documents tab to generate a draft."
+    },
+    "ORG-REG": {
+      "law": "Governance",
+      "ref": "Good practice; supports AI Act Art. 26",
+      "source": "aiact",
+      "priority": "medium",
+      "title": "Keep the AI register current",
+      "action": "Name an owner for this register and review it at least quarterly, adding every new AI tool before it goes live."
+    },
+    "ORG-BOARD": {
+      "law": "Governance",
+      "ref": "Good practice; NIS2 Art. 20 where in scope",
+      "source": "ncsc",
+      "priority": "medium",
+      "title": "Report AI risk to the board",
+      "action": "Put AI risk on the board or management agenda at least twice a year using the board briefing."
+    },
+    "ORG-SHADOW": {
+      "law": "GDPR",
+      "ref": "Art. 5(1)(f), 32",
+      "source": "dpc",
+      "priority": "high",
+      "title": "Stop work use of personal AI accounts",
+      "action": "Find staff using free or personal AI accounts for work and move them to a business licence with data protection terms, or block the tool."
+    },
+    "ORG-INC": {
+      "law": "Governance",
+      "ref": "Good practice; AI Act Art. 26(5) for high-risk",
+      "source": "aiact",
+      "priority": "medium",
+      "title": "Set up an AI incident process",
+      "action": "Tell staff how to report AI errors, data leaks or harmful outputs, who triages them, and when the DPC or another regulator must be told."
+    },
+    "SYS-PROH": {
+      "law": "EU AI Act",
+      "ref": "Art. 5",
+      "source": "aiact",
+      "priority": "critical",
+      "effective": "2025-02-02",
+      "title": "Stop a prohibited AI practice",
+      "action": "This use appears to fall within an AI practice banned in the EU. Suspend it now and take legal advice before any further use."
+    },
+    "SYS-HR": {
+      "law": "EU AI Act",
+      "ref": "Art. 26 (deployer duties), Annex III",
+      "source": "omnibus",
+      "priority": "high",
+      "effective": "2027-12-02",
+      "title": "Prepare high-risk deployer controls",
+      "action": "Confirm whether the use is high-risk (Art. 6(3) exceptions may apply). If it is: use it per the provider's instructions, assign trained human oversight, keep logs for at least six months, monitor it, and tell affected workers or people before use."
+    },
+    "SYS-FRIA": {
+      "law": "EU AI Act",
+      "ref": "Art. 27",
+      "source": "aiact",
+      "priority": "high",
+      "effective": "2027-12-02",
+      "title": "Plan a fundamental rights impact assessment",
+      "action": "Because this high-risk use concerns creditworthiness, life/health insurance pricing or a public service, complete a fundamental rights impact assessment before first use."
+    },
+    "SYS-CHAT": {
+      "law": "EU AI Act",
+      "ref": "Art. 50(1)",
+      "source": "ec-ai",
+      "priority": "high",
+      "effective": "2026-08-02",
+      "title": "Tell people they are dealing with AI",
+      "action": "Make it clear to customers or the public that they are interacting with an AI system, at the start of the interaction, unless it is obvious."
+    },
+    "SYS-DEEP": {
+      "law": "EU AI Act",
+      "ref": "Art. 50(4)",
+      "source": "ec-ai",
+      "priority": "high",
+      "effective": "2026-08-02",
+      "title": "Label AI-generated images, audio and video",
+      "action": "Disclose that realistic images, audio or video you publish were generated or altered by AI. AI text published to inform the public must be disclosed unless it was reviewed by a person with editorial responsibility."
+    },
+    "SYS-PROV": {
+      "law": "EU AI Act",
+      "ref": "Art. 16, 25, 50(2)",
+      "source": "omnibus",
+      "priority": "high",
+      "effective": "2026-12-02",
+      "title": "Check whether you are an AI provider",
+      "action": "You built or put this system on the market under your own name, so provider duties may apply — including machine-readable marking of AI-generated content (from 2 Dec 2026 for systems placed on the market before 2 Aug 2026). Take advice."
+    },
+    "SYS-OWNER": {
+      "law": "Governance",
+      "ref": "Good practice",
+      "source": "aiact",
+      "priority": "medium",
+      "title": "Name an accountable owner",
+      "action": "Assign a named person who approves use of this tool, answers for its risks and keeps its register entry up to date."
+    },
+    "SYS-TRAIN": {
+      "law": "EU AI Act",
+      "ref": "Art. 4",
+      "source": "omnibus",
+      "priority": "medium",
+      "effective": "2025-02-02",
+      "title": "Train the people using this tool",
+      "action": "Make sure everyone using this tool has had role-relevant training on its limits, data rules and checking its output."
+    },
+    "SYS-HUMAN": {
+      "law": "Governance",
+      "ref": "AI Act Art. 14/26 for high-risk; good practice",
+      "source": "aiact",
+      "priority": "medium",
+      "title": "Require human review of outputs",
+      "action": "Require a person to check AI output before it is sent to clients, relied on for decisions or published."
+    },
+    "SYS-VENDOR": {
+      "law": "Governance",
+      "ref": "GDPR Art. 28(1); NIS2 Art. 21(2)(d)",
+      "source": "gdpr",
+      "priority": "medium",
+      "title": "Assess the vendor",
+      "action": "Complete a vendor assessment: security certifications, data location, model training on your data, sub-processors and exit terms. Use the vendor questionnaire in Documents."
+    },
+    "GDPR-DPA": {
+      "law": "GDPR",
+      "ref": "Art. 28",
+      "source": "gdpr",
+      "priority": "critical",
+      "title": "Sign a data processing agreement",
+      "action": "Personal data goes into this tool. Put a data processing agreement in place with the vendor and confirm your data is not used to train their models."
+    },
+    "GDPR-TRANSFER": {
+      "law": "GDPR",
+      "ref": "Chapter V (Art. 44–49)",
+      "source": "dpc",
+      "priority": "high",
+      "title": "Cover transfers outside the EEA",
+      "action": "Personal data may be processed outside the EEA. Confirm the transfer basis (adequacy decision, EU–US Data Privacy Framework certification or standard contractual clauses) and record it."
+    },
+    "GDPR-DPIA": {
+      "law": "GDPR",
+      "ref": "Art. 35",
+      "source": "dpc",
+      "priority": "high",
+      "title": "Complete a DPIA",
+      "action": "This processing is likely to be high risk. Complete a data protection impact assessment before use and review it when the tool or use changes."
+    },
+    "GDPR-ADM": {
+      "law": "GDPR",
+      "ref": "Art. 22",
+      "source": "gdpr",
+      "priority": "critical",
+      "title": "Add safeguards for automated decisions",
+      "action": "Decisions with legal or similarly significant effects must not rest solely on automated processing without safeguards: meaningful human review, a way for the person to contest, and an explanation."
+    },
+    "GDPR-NOTICE": {
+      "law": "GDPR",
+      "ref": "Art. 13–14",
+      "source": "dpc",
+      "priority": "medium",
+      "title": "Update privacy notices",
+      "action": "Update your privacy notices (customers and staff) to describe this AI processing."
+    },
+    "NIS2-SUPPLY": {
+      "law": "NIS2",
+      "ref": "Art. 21(2)(d)",
+      "source": "ncsc",
+      "priority": "medium",
+      "title": "Include AI vendors in supply-chain security",
+      "action": "Treat this AI vendor as an ICT supplier in your NIS2 risk management: assess its security and record it. (Irish transposition is pending: the National Cyber Security Bill 2026 was approved for publication in December 2026 but is not yet law. NCSC guidance applies now as best practice.)"
+    },
+    "NIS2-MGMT": {
+      "law": "NIS2",
+      "ref": "Art. 20",
+      "source": "ncsc",
+      "priority": "high",
+      "title": "Management approval and training on cyber risk",
+      "action": "Your management body must approve cyber risk measures — including AI tools — and take training. See the NCSC's July 2026 guidance for board members."
+    },
+    "DORA-ROI": {
+      "law": "DORA",
+      "ref": "Art. 28(3)",
+      "source": "dora",
+      "priority": "high",
+      "effective": "2025-01-17",
+      "title": "Add the AI service to the DORA register of information",
+      "action": "Record this AI service in your register of ICT third-party arrangements and assess whether it supports a critical or important function."
+    },
+    "DORA-CONTRACT": {
+      "law": "DORA",
+      "ref": "Art. 30",
+      "source": "dora",
+      "priority": "high",
+      "effective": "2025-01-17",
+      "title": "Check DORA contract terms",
+      "action": "Make sure the vendor contract contains the DORA Article 30 provisions: service description, data location, security, audit rights, incident help and exit."
+    }
+  },
+  "annex3": [
+    {
+      "id": "employment",
+      "label": "Recruitment, selecting candidates, promotion, firing, task allocation or monitoring staff performance"
+    },
+    {
+      "id": "credit",
+      "label": "Assessing a person's creditworthiness or credit score (not fraud detection)"
+    },
+    {
+      "id": "insurance",
+      "label": "Risk assessment and pricing for life or health insurance"
+    },
+    {
+      "id": "education",
+      "label": "Admission, assessment or monitoring of students"
+    },
+    {
+      "id": "essential",
+      "label": "Deciding eligibility for essential public services or benefits"
+    },
+    {
+      "id": "biometric",
+      "label": "Remote biometric identification or emotion recognition"
+    },
+    {
+      "id": "infrastructure",
+      "label": "Safety component of critical infrastructure (energy, water, traffic, digital)"
+    }
+  ],
+  "prohibited": [
+    {
+      "id": "workplace-emotion",
+      "label": "Inferring employees' emotions at work (except for medical or safety reasons)"
+    },
+    {
+      "id": "social-scoring",
+      "label": "Scoring people on social behaviour or personal traits leading to unfair treatment"
+    },
+    {
+      "id": "manipulation",
+      "label": "Manipulative or deceptive techniques, or exploiting vulnerabilities, that cause significant harm"
+    },
+    {
+      "id": "face-scraping",
+      "label": "Building facial recognition databases by untargeted scraping of images"
+    },
+    {
+      "id": "biometric-sensitive",
+      "label": "Categorising people by biometrics to infer race, politics, religion or sexual orientation"
+    },
+    {
+      "id": "nudification",
+      "label": "Generating non-consensual intimate imagery or child sexual abuse material (banned from 2 Dec 2026)"
+    }
+  ],
+  "nis2Sectors": [
+    "Energy",
+    "Transport",
+    "Banking",
+    "Financial market infrastructure",
+    "Health",
+    "Drinking water",
+    "Waste water",
+    "Digital infrastructure",
+    "ICT service management (B2B)",
+    "Public administration",
+    "Space",
+    "Postal and courier",
+    "Waste management",
+    "Chemicals",
+    "Food production and distribution",
+    "Manufacturing (medical devices, electronics, machinery, vehicles)",
+    "Digital providers",
+    "Research"
+  ]
+}
