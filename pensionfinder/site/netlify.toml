@@ -1,0 +1,6 @@
+# Netlify settings for pensionfinder.tosuadvisory.com
+# Base directory: pensionfinder/site  ·  Publish directory: pensionfinder/site  ·  No build command
+[build]
+  publish = "."
+  # Only deploy when the site folder itself changed (skips AICO rulebook and content-feed commits)
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."

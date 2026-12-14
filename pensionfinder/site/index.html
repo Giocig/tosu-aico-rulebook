@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Pension Finder</title>
+<meta name="description" content="A free self-service tool for people who have worked in several countries, in Europe and beyond (US, Canada, Latin America, Australia, New Zealand, Japan, Korea, India), and want to find the state and workplace pensions they may be owed. You enter each country and the months worked, and it shows a career timeline, whether each country is likely to pay under EU rules or bilateral social security agreements, which body to contact, deadlines, an action plan and an editable letter requesting your contribution record. It also sizes the problem with published figures on mobile workers and lost pensions. Navy and gold consulting-report style, like a pension tracing or pension finder service.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact consulting report — a public service, not a sales page.
+   IDEA: a social-insurance record book: one line per country, stamped with what you're owed.
+   PICTURE: the person's own career drawn as a timeline of country bars, with a verdict per country.
+   COLOUR and TYPE: Tosú navy field + gold accent; Source Serif 4 titles, Inter body.
+   LAYOUT: navy title band → tool (inputs left, timeline right) → country cards → plan + letter → the problem in numbers → rules → footer. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07142b);--ink:light-dark(#0c1a33,#e8edf6);--mut:light-dark(#4d5b73,#a3b0c6);--navy:#0a1f44;--gold:#c9a84c;--pan:light-dark(#f3f5f9,#0f2147);--line:light-dark(#d9dfea,#243a66);--ok:light-dark(#0a6b4f,#5fd3a8);--warn:light-dark(#8a5a00,#f0c060)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:10px}h3{font-size:20px}
+a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:68ch;margin:0 0 20px}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data-theme=dark] button.pri{background:var(--gold);color:#0a1f44;border-color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) button.pri{background:var(--gold);color:#0a1f44;border-color:var(--gold)}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:#c9d3e6;margin-bottom:22px}
+.brand b{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:#fff;font-weight:600}.brand b span{color:var(--gold)}
+.top h1{font-size:clamp(32px,4.6vw,50px);max-width:20ch}
+.top p{color:#d4dcec;max-width:64ch;margin:14px 0 0;font-size:17px}
+.rule{height:3px;width:72px;background:var(--gold);margin:18px 0 0}
+</style>
+<header class="band top"><div class="wrap">
+  <div class="brand"><b>Tosú <span>Advisory</span></b><span>Global Pension Finder · Beta</span></div>
+  <h1>Worked in more than one country? Find the pensions you may be owed.</h1>
+  <div class="rule"></div>
+  <p>Pension rights earned abroad are easy to lose track of. Below: how big the problem is, how the rules work, and then a free tool. Add each country and the months you worked there (Europe, the Americas, Australia and New Zealand, Japan, Korea or India) to see which countries are likely to pay you, who to contact, and a letter you can send today.</p>
+  <p style="margin-top:14px"><a href="#tool" style="color:var(--gold);font-weight:600">Skip to the tool ↓</a></p>
+</div></header>
+
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}
+@media(max-width:900px){.tool{grid-template-columns:minmax(0,1fr)}}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:end;background:var(--pan);padding:10px;border-radius:8px}
+.row label{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
+.row select,.row input{width:100%;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.row .x{padding:0;width:44px;font-size:20px;line-height:1}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.row .c{grid-column:1/-1}}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.sum div{border-top:3px solid var(--gold);padding-top:8px}
+.sum strong{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(28px,3.4vw,40px);line-height:1.05}
+.sum span{font-size:13px;color:var(--mut)}
+.tl{border:1px solid var(--line);border-radius:8px;padding:14px}
+.lane{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.track{position:relative;height:26px;background:var(--pan);border-radius:4px}
+.bar{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--navy);color:#fff;font-size:12px;padding:0 6px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+:root[data-theme=dark] .bar{background:#3b5ea8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bar{background:#3b5ea8}}
+.bar.short{background:var(--gold);color:#0a1f44}
+.axis{display:flex;justify-content:space-between;margin-left:104px;font-size:12px;color:var(--mut)}
+.key{font-size:12px;color:var(--mut);margin-top:8px}.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+</style>
+<div aria-hidden="true" style="background:var(--navy)"><div class="wrap"><div style="height:2px;background:var(--gold);opacity:.85"></div></div></div>
+<section class="band dark" id="numbers"><div class="wrap">
+  <h2>The problem in numbers</h2>
+  <p class="lead">Millions of people have pension rights spread across several national systems, and no single place shows them all — inside Europe or between Europe and the rest of the world.</p>
+  <h3 class="sub">Inside Europe</h3>
+  <div class="stats">
+    <div class="stat"><strong>10.1m</strong><span>working-age EU citizens living in another member state (2024 data)</span></div>
+    <div class="stat"><strong>1.9m</strong><span>cross-border workers living in one country and working in another</span></div>
+    <div class="stat"><strong>759k</strong><span>people a year moving back to their home country, leaving a record behind</span></div>
+    <div class="stat"><strong>2 of 30</strong><span>EU/EEA systems sharing personal data with the European Tracking Service (Belgium, France)</span></div>
+  </div>
+  <h3 class="sub">Between Europe and the world</h3>
+  <div class="stats">
+    <div class="stat"><strong>4.7m</strong><span>European-born immigrants living in the United States (2022)</span></div>
+    <div class="stat"><strong>3.2m</strong><span>Spanish citizens living abroad, 60% of them in the Americas (Jan 2026)</span></div>
+    <div class="stat"><strong>494k</strong><span>Brazilians resident in Portugal, almost a third of its foreign residents (end 2025)</span></div>
+    <div class="stat"><strong>321k</strong><span>Australian working-holiday visas in 2024–25, mostly to young Europeans (UK alone: 79,412)</span></div>
+  </div>
+  <h3 class="sub">Money already sitting unclaimed</h3>
+  <div class="stats s3">
+    <div class="stat"><strong>£18.7bn+</strong><span>in about 3 million lost workplace pension pots in the UK</span></div>
+    <div class="stat"><strong>A$21.2bn</strong><span>in lost and ATO-held superannuation in Australia (2026)</span></div>
+    <div class="stat"><strong>€500m+</strong><span>in unclaimed workplace pension benefits in Ireland (estimate; possibly up to €1bn)</span></div>
+  </div>
+  <div class="two">
+    <div>
+      <h3 style="margin-bottom:8px">Why it goes wrong</h3>
+      <p style="margin:0 0 10px;color:#d4dcec">Each country runs its own register, language, login and pension age (from about 62 to a legislated 70 in Europe alone). Inside Europe, records come together when you claim — but only for the state pension. Outside Europe it depends on whether two countries have signed a social security agreement, and some countries pay short-stay foreigners a refund only if they claim within a deadline.</p>
+      <p style="margin:0;color:#d4dcec">Workplace and private pensions have no automatic link at all. Even single-country systems lose track of savers: the UK, Australia and Ireland figures above are mostly domestic.</p>
+    </div>
+    <div class="est">
+      <h3>Tosú estimate: 15–20 million people in Europe</h3>
+      <p>Europeans who likely hold pension rights in two or more countries: about 12 million currently living or working across a border (10.1m movers + 1.9m cross-border workers), plus returners — at roughly 0.76m a year, a decade of returns adds around 7–8 million, some of whom are already counted. Careers that also cross the Atlantic or the Pacific add millions more, but no reliable combined global figure exists. This is a rough order of magnitude, not an official figure.</p>
+    </div>
+  </div>
+  <p class="src">Sources: European Commission, <a href="https://employment-social-affairs.ec.europa.eu/annual-report-intra-eu-labour-mobility_en">Annual report on intra-EU labour mobility 2025</a> (Feb 2026), as summarised by EURES Sweden and the Commission's 2026 labour-mobility communication; <a href="https://www.europeanpensions.net/ep/images/EP_Spring_ETS_PDF.pdf">European Pensions, Spring 2026</a> and <a href="https://kpmg.com/xx/en/our-insights/gms-flash-alert/2026/flash-alert-2026-226.html">KPMG GMS Flash Alert 2026-226</a>; <a href="https://eur-lex.europa.eu/eli/reco/2025/2384/oj/eng">Commission Recommendation (EU) 2025/2384</a>; <a href="https://www.migrationpolicy.org/article/european-immigrants-united-states-2022">Migration Policy Institute</a>; <a href="https://ine.es/dyngs/Prensa/PERE2026.htm">INE Spain (PERE 2026)</a>; AIMA Relatório de Migrações e Asilo 2025, as reported by <a href="https://dnbrasil.dn.pt/brasileiros-receberam-115709-novas-autorizaes-de-residncia-em-portugal-em-2025">DN Brasil</a>; <a href="https://devpolicy.org/?p=98651">Devpolicy</a> and <a href="https://homeaffairs.gov.au//research-and-statistics/statistics/country-profiles/profiles/united-kingdom">Home Affairs</a> on working-holiday visas; <a href="https://www.ato.gov.au/tax-and-super-professionals/for-superannuation-professionals/super-funds-newsroom/there-is-21-billion-dollars-lost-and-ato-held-super">ATO</a>; <a href="https://www.irishtimes.com/your-money/2024/07/27/workers-losing-out-on-lost-pension-benefits-of-more-than-500m">Irish Times</a>; Pensions Policy Institute, Lost Pensions 2026, as reported by <a href="https://www.clearscore.com/learn/managing-money/pensions-lost-pension-pot-how-to-find">ClearScore</a>.</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>How the rules work</h2>
+  <div class="rules" style="margin-top:14px">
+    <div><h3>One pension per country</h3><p>Every EU/EEA country, Switzerland and (under post-Brexit arrangements) the UK where you were insured for at least a year pays its own old-age pension, sized to your time there, at its own pension age.</p></div>
+    <div><h3>Years add up in Europe</h3><p>If a European country needs a minimum number of years, it must count your years in the other European countries too ("aggregation"). Spells under a year are usually counted by the other countries instead of paid separately.</p></div>
+    <div><h3>Outside Europe: treaties</h3><p>The US, Canada, Australia, Japan, Korea, India and Latin American countries have bilateral agreements with some European countries, and Spain, Portugal and much of Latin America share an Ibero-American convention. Where an agreement exists, years can usually be added together; where none does, each country's own minimum applies.</p></div>
+    <div><h3>Claim once, early</h3><p>Within Europe, and usually under an agreement, apply to the pension body where you live; it contacts the others. Start at least six months before you want to retire. Watch refund deadlines in Australia, Japan and Korea.</p></div>
+  </div>
+  <p class="note" style="margin-top:20px">General information only, not financial, tax or legal advice. Agreement lists come from each government's published list (US SSA, Canada, Australia DSS, Japan JPS, Korea NPS, Brazil, Argentina, Chile, Mexico IMSS, India MEA, NZ Work and Income) and can change; each agreement covers different benefits. Confirm every entitlement with the pension body concerned. Workplace and private pensions are generally not covered by EU aggregation or bilateral agreements.</p>
+  <p style="margin-top:22px"><a href="#tool" style="display:inline-block;background:var(--navy);color:#fff;text-decoration:none;padding:12px 20px;border-radius:6px;font-weight:600">Find your pensions: start with your countries ↓</a></p>
+</div></section>
+<style>
+.accbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin-bottom:22px;background:var(--pan);font-size:15px}
+.accbar .acb{display:flex;gap:8px;flex-wrap:wrap}.gbtn{background:var(--gold);color:#0a1f44;border:0;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px}
+.card.locked{opacity:.92}.card.locked p{color:var(--mut)}.tag.lk{background:var(--pan);color:var(--mut)}
+#accDlg{border:0;border-radius:10px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#accDlg::backdrop{background:rgba(10,31,68,.55)}#accDlg form{padding:22px}#accDlg label{display:block;font-size:13px;color:var(--mut);margin:12px 0 3px}
+#accDlg input{width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;text-transform:uppercase;letter-spacing:.04em}
+</style>
+<dialog id="accDlg"><form method="dialog" id="accForm">
+  <h2 style="margin:0 0 6px">Unlock every country</h2>
+  <p id="accTxt" style="margin:0;color:var(--mut)"></p>
+  <label for="accKey">Access key</label><input id="accKey" autocomplete="off" placeholder="TPF-XXXX-XXXX-XXXX">
+  <p class="note" id="accMsg" aria-live="polite"></p>
+  <div class="acts"><button type="submit" class="cta" id="accGo">Activate</button><a class="gbtn" id="accBuy" target="_blank" rel="noopener">Buy a 12-month key</a><button type="button" id="accClose">Close</button></div>
+</form></dialog>
+<section class="band" id="tool"><div class="wrap"><div class="accbar" id="acc"></div></div><div class="wrap tool">
+  <div>
+    <h2>Your working life</h2>
+    <p class="lead" style="margin-bottom:12px">One line per job or spell of work. Overlaps and gaps are fine.</p>
+    <div class="rows" id="rows"></div>
+    <div class="acts"><button class="pri" id="add">+ Add a country</button><button id="clear">Start blank</button><button id="sample">Show example</button></div>
+    <div class="prof">
+      <div><label for="pc1">Citizenship</label><select id="pc1"></select></div>
+      <div><label for="pc2">Second citizenship</label><select id="pc2"></select></div>
+      <div><label for="plv">Where you live now</label><select id="plv"></select></div>
+    </div>
+    <p class="note" id="sampleNote">Example career shown — replace it with your own. What you enter stays in this browser only.</p>
+  </div>
+  <div>
+    <div class="sum" id="sum"></div>
+    <div class="tl"><div id="lanes"></div><div class="axis" id="axis"></div>
+      <div class="key"><i style="background:#0a1f44"></i>1 year or more in that country<i style="background:#c9a84c"></i>under 1 year</div></div>
+  </div>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card .yrs{font-size:14px;color:var(--mut);white-space:nowrap}
+.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;align-self:flex-start}
+.tag.ok{background:light-dark(#e3f4ee,#0d3b2e);color:var(--ok)}.tag.lo{background:light-dark(#fbf1dc,#3d2e0a);color:var(--warn)}.tag.na{background:var(--pan);color:var(--mut)}
+.card p{margin:0;font-size:15px}.card dl{margin:0;display:grid;gap:8px;font-size:15px}
+.card dt{font-size:12px;color:var(--mut);font-weight:600}.card dd{margin:0}
+.cm{font-size:11px;font-weight:600;padding:1px 6px;border-radius:3px;text-transform:none;letter-spacing:0}.cm-e{background:#e6efe6;color:#2d5a2d}.cm-f{background:#fbf1dc;color:#7a5a12}.cm-p{background:#e8ebf2;color:#1f2f55}
+.prof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;background:var(--pan);border-radius:8px;padding:12px}
+.prof label{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-bottom:4px}.prof select{width:100%;min-height:44px}
+@media(max-width:640px){.prof{grid-template-columns:minmax(0,1fr)}}
+.obl{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:10px}.obl h4{margin:0;font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.ob{font-size:14px;border-left:3px solid var(--line);padding-left:10px}.ob b{display:block;font-size:14px}.ob p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.ob.must{border-color:#b42318}.ob.act{border-color:var(--gold)}.ob .k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
+.ob.must .k{color:#b42318}.ob.act .k{color:var(--warn)}.ob.info .k{color:var(--mut)}
+.card .dl{font-size:14px;border-left:3px solid var(--gold);padding-left:10px}
+</style>
+<section class="band" style="background:var(--pan)"><div class="wrap">
+  <h2>Country by country</h2>
+  <p class="lead">Each country keeps its own record of your contributions until you reach its pension age. Here is what each of yours is likely to mean, and where to get the record.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.plan{padding-left:0;list-style:none;counter-reset:s;margin:0}
+ol.plan li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+ol.plan li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+ol.plan b{display:block}
+textarea{width:100%;min-height:360px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--pan);line-height:1.5;font-size:15px}
+.lsel{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.lsel select{min-height:44px;border:1px solid var(--line);border-radius:6px;padding:0 8px;background:var(--bg)}
+</style>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Your action plan</h2>
+    <ol class="plan" id="plan"></ol>
+  </div>
+  <div>
+    <h2>Request your record</h2>
+    <p class="lead" style="margin-bottom:12px">An editable letter asking a pension body for your insurance record, in the local language with an English version underneath. Fill in the bracketed details, then copy it into an email, a portal message or a printed letter.</p>
+    <div class="lsel"><label for="lto">Address it to</label><select id="lto"></select><label for="llang">Language</label><select id="llang"></select><button id="copy">Copy letter</button><span id="copied" class="note" style="margin:0"></span></div>
+    <textarea id="letter" aria-label="Request letter"></textarea>
+    <p class="note">The letter is in the recipient's language first, with the English text below it so they can check it. Translations are provided as a convenience and may contain errors: ask a fluent speaker to read the letter before you send it, and fill in the bracketed fields in both versions.</p>
+    <p class="note"><b>Sending it safely.</b> Only email your ID number and dates where the card says "Email accepted". Where it says "Secure form / portal only", paste the letter into that form; otherwise post it. Contacts are checked against official sources every week (last review: <span class="rv">14 Dec 2026</span>) but can change at short notice, so confirm on the body's own website before you send personal details.</p>
+  </div>
+</div></section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:20px 0}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{border-top:3px solid var(--gold);padding-top:10px}
+.stat strong{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(30px,4vw,46px);line-height:1.05;color:#fff;white-space:nowrap}
+.stat span{font-size:14px;color:#c9d3e6;display:block;margin-top:4px}
+.dark{background:var(--navy);color:#fff}.dark .lead{color:#c9d3e6}.dark a{color:#fff}
+.est{background:#0f2a5a;border-left:4px solid var(--gold);padding:18px;border-radius:6px;margin-top:8px}
+.est p{margin:6px 0 0;color:#d4dcec;font-size:15px}
+.src{font-size:13px;color:#aab6cc;margin-top:18px}
+.sub{font-size:16px;font-family:Inter,system-ui,sans-serif;font-weight:600;color:var(--gold);margin-top:22px}
+.stats.s3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:700px){.stats.s3{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}@media(max-width:1100px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rules div{border-top:1px solid var(--line);padding-top:12px}.rules p{margin:6px 0 0;color:var(--mut);font-size:15px}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<style>.upd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}@media(max-width:860px){.upd{grid-template-columns:minmax(0,1fr)}}
+.upd ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--mut)}.upd li{margin-bottom:6px}.upd li b{color:var(--ink,inherit);font-weight:600}
+.notice{background:#fbf1dc;border-left:4px solid var(--gold);padding:12px 16px;border-radius:6px;margin:0 0 16px;font-size:15px}</style>
+<style>
+.help{display:grid;grid-template-columns:minmax(0,720px);gap:20px;margin-top:16px}@media(max-width:900px){.help{grid-template-columns:minmax(0,1fr)}}
+.offer{border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:18px;background:var(--bg);display:flex;flex-direction:column}
+.offer .pr{font-family:"Source Serif 4",Georgia,serif;font-size:26px;color:var(--ink);margin:6px 0 4px}.offer p{color:var(--mut);font-size:15px;margin:6px 0 14px;flex:1}
+.cta{background:var(--navy);color:#fff;border:0;font-weight:600}.cta:hover{filter:brightness(1.2)}
+#hf{margin-top:20px;border:1px solid var(--line);border-radius:8px;padding:18px;background:var(--bg);max-width:720px}
+#hf label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}#hf input,#hf select,#hf textarea{width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+#hf .chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--mut);margin-top:12px}#hf .chk input{width:auto;min-height:0;margin-top:3px}
+</style>
+<section class="band" id="help" style="background:var(--pan)"><div class="wrap">
+  <h2>For organisations</h2>
+  <p class="lead">Help your people keep track of the pensions they earn across borders. Tosú Advisory licenses a branded version of this tool, kept up to date weekly.</p>
+  <div class="help">
+    <div class="offer"><h3>Annual licence</h3><p>Your own branded version of the tool for employers with internationally mobile staff, relocation firms, expat associations and unions. Priced by organisation size.</p><button class="cta" data-svc="Organisation licence">Talk to us</button></div>
+  </div>
+  <form id="hf" name="trace-interest" method="POST" data-netlify="true" netlify-honeypot="bot" hidden>
+    <input type="hidden" name="form-name" value="trace-interest"><p hidden><label>Leave empty <input name="bot"></label></p>
+    <h3 style="margin:0">Talk to us</h3>
+    <label for="hs">Service</label><select id="hs" name="service"><option>Organisation licence</option></select>
+    <label for="hn">Name</label><input id="hn" name="name" required autocomplete="name">
+    <label for="he">Email</label><input id="he" name="email" type="email" required autocomplete="email">
+    <label for="ho">Organisation (if applicable)</label><input id="ho" name="organisation" autocomplete="organization">
+    <label for="hm">Anything we should know?</label><textarea id="hm" name="message" rows="3"></textarea>
+    <input type="hidden" name="countries" id="hc">
+        <label class="chk"><input type="checkbox" required name="consent" value="yes"> I agree that Tosú Advisory may contact me about this request. We use your details only to reply.</label>
+    <div class="acts"><button type="submit" class="cta">Send</button><button type="button" id="hx">Cancel</button></div>
+    <p class="note" id="hmsg" aria-live="polite"></p>
+  </form>
+</div></section>
+<section class="band" id="updates" style="background:var(--pan)"><div class="wrap">
+  <div id="notices"></div>
+  <div class="upd">
+    <div><h2 style="margin-top:0">Kept up to date</h2>
+      <p class="lead" style="margin:6px 0 0">Tosú Advisory reviews the rules, agreements and contact routes behind this tool every week against official government sources, and publishes any change here.</p>
+      <p class="note">Content version <span id="cv">2026.12.14</span> · last reviewed <span class="rv">14 Dec 2026</span> · next review <span id="nr">17 Dec 2026</span></p></div>
+    <div><h3 style="margin:0">What's changed</h3><ul id="changes"><li><b>14 Dec 2026.</b> Weekly content feed launched. Official contact routes added for all 33 countries.</li></ul>
+      <h3 style="margin:18px 0 0">Tell us what you think</h3><p style="margin:6px 0 0;font-size:15px">Something wrong, unclear or missing? <a href="mailto:info@tosuadvisory.com?subject=Global%20Pension%20Finder%20feedback">Email info@tosuadvisory.com</a>. Your career details never leave your browser, so please don't include them unless you want to.</p></div>
+  </div>
+</div></section>
+<footer class="band" style="padding-block:20px"><div class="wrap"><span>© 2026 Tosú Advisory. All rights reserved.</span><span>Confidential · tosuadvisory.com · info@tosuadvisory.com</span></div></footer>
+
+<script>
+{
+const C={
+IE:{n:'Ireland',b:'Department of Social Protection (MyWelfare)',u:'https://www.mywelfare.ie',a:'Contribution Statement (your PRSI record). Without online access, phone the Department for a written copy',t:'No national tracker. Contact each former employer\'s scheme; the Pensions Authority can tell you who the trustee is.',tn:'Pensions Authority',tu:'https://www.pensionsauthority.ie',id:'PPS number'},
+UK:{n:'United Kingdom',b:'DWP – Check your State Pension forecast (online); International Pension Centre if you live abroad',u:'https://www.gov.uk/check-state-pension',a:'State Pension forecast and National Insurance record',t:'The Pension Tracing Service gives contact details for old workplace and personal schemes (it cannot say whether you have a pension).',tn:'Pension Tracing Service',tu:'https://www.gov.uk/find-pension-contact-details',id:'National Insurance number'},
+DE:{n:'Germany',b:'Deutsche Rentenversicherung',u:'https://www.deutsche-rentenversicherung.de',a:'Versicherungsverlauf (insurance history), which can be requested online',t:'The Digitale Rentenübersicht shows statutory, company and private pensions. Login needs a German ID card with the online function and your German tax ID.',tn:'Digitale Rentenübersicht',tu:'https://www.rentenuebersicht.de',id:'Rentenversicherungsnummer'},
+FR:{n:'France',b:'Union Retraite – info-retraite.fr (35 of France\'s 42 schemes, incl. Agirc-Arrco)',u:'https://www.info-retraite.fr',a:'Relevé de carrière tous régimes (all-scheme career statement)',t:'France also shares data with the European Tracking Service — log in at Find Your Pension.',tn:'Find Your Pension',tu:'https://www.findyourpension.eu',id:'Numéro de sécurité sociale'},
+NL:{n:'Netherlands',b:'SVB (AOW state pension: 2% per insured year of living or working there)',u:'https://www.svb.nl',a:'AOW build-up overview',t:'Mijnpensioenoverzicht.nl shows AOW plus workplace pensions. Login with DigiD (requestable from abroad if you have a BSN) or a recognised European login.',tn:'Mijnpensioenoverzicht',tu:'https://www.mijnpensioenoverzicht.nl',id:'BSN'},
+BE:{n:'Belgium',b:'MyPension (Federal Pensions Service, INASTI and Sigedis)',u:'https://www.mypension.be',a:'Career overview and pension estimate',t:'MyPension covers statutory and supplementary (workplace) pensions, and Belgium shares data with the European Tracking Service.',tn:'Find Your Pension',tu:'https://www.findyourpension.eu',id:'National register number'},
+LU:{n:'Luxembourg',b:'CNAP (Caisse nationale d\'assurance pension)',u:'https://cnap.public.lu',a:'Extrait de carrière d\'assurance (insurance career statement) or a pension estimate',t:'Ask each former employer about any supplementary pension scheme.',id:'Matricule'},
+ES:{n:'Spain',b:'Seguridad Social (TGSS – Import@ss / Sede Electrónica)',u:'https://sede.seg-social.gob.es',a:'Informe de vida laboral (working-life report)',t:'No national tracker for private plans — check old payslips and contracts for a plan de pensiones.',id:'Número de afiliación (NAF)'},
+PT:{n:'Portugal',b:'Segurança Social (Segurança Social Direta)',u:'https://www.seg-social.pt',a:'Extrato da carreira contributiva (contribution record)',t:'Ask former employers about any supplementary pension fund.',id:'NISS'},
+IT:{n:'Italy',b:'INPS',u:'https://www.inps.it',a:'Estratto conto contributivo — and the estratto contributivo internazionale to show periods abroad',t:'Supplementary funds: contact the fondo pensione named on old payslips; COVIP keeps the official register of all funds.',tn:'COVIP',tu:'https://www.covip.it',id:'Codice fiscale'},
+AT:{n:'Austria',b:'Pensionsversicherungsanstalt (PVA); BVAEB or SVS for public-sector or self-employed work',u:'https://www.pv.at',a:'Kontomitteilung (Pensionskonto statement)',t:'Ask former employers about Pensionskasse and Vorsorgekasse (severance) accounts.',id:'Sozialversicherungsnummer'},
+CH:{n:'Switzerland',b:'Central Compensation Office (CCO/ZAS) for people living abroad',u:'https://www.zas.admin.ch/en/statement-of-the-individual-account-for-insured-persons-residing-outside-switzerland',a:'Statement of the individual account (AHV/AVS), free, via the eCdC portal; up to two months',t:'Forgotten 2nd-pillar (BVG/LPP) assets are common. The 2nd Pillar Central Office of the LOB Guarantee Fund searches for free; avoid paid search agents.',tn:'2nd Pillar Central Office enquiry',tu:'https://sfbvg.ch/en/tasks/enquiry-about-occupational-benefit-credit-balances',id:'AHV/AVS number'},
+SE:{n:'Sweden',b:'Pensionsmyndigheten (Swedish Pensions Agency)',u:'https://www.pensionsmyndigheten.se',a:'Orange envelope (annual pension statement)',t:'minPension shows state, occupational and private pensions in one place.',tn:'minPension',tu:'https://www.minpension.se',id:'Personnummer'},
+DK:{n:'Denmark',b:'Udbetaling Danmark, International Pension (folkepension and ATP)',u:'https://lifeindenmark.borger.dk/pension/international-pension/danish-state-pension-when-you-live-abroad',a:'Your Danish state pension and ATP entitlement',t:'PensionsInfo shows workplace and private pensions (MitID login); it does not cover folkepension.',tn:'PensionsInfo',tu:'https://www.pensionsinfo.dk',id:'CPR number'},
+NO:{n:'Norway',b:'Nav',u:'https://www.nav.no',a:'Pension earnings record (Din pensjon — Norwegian eID needed, otherwise contact Nav)',t:'Norsk Pensjon shows occupational and private pensions.',tn:'Norsk Pensjon',tu:'https://www.norskpensjon.no',id:'Fødselsnummer / D-number'},
+FI:{n:'Finland',b:'Finnish Centre for Pensions (earnings-related pensions)',u:'https://www.tyoelake.fi/en/pension-record',a:'Pension record — online, or by phone (+358 29 411 2110) without Finnish e-ID',t:'The record covers earnings-related (workplace) pensions. Since February 2025, Kela\'s residence-based national pension is not paid to people living in another EU/EEA country, Switzerland or the UK.',id:'Henkilötunnus'},
+PL:{n:'Poland',b:'ZUS (eZUS / PUE portal)',u:'https://www.zus.pl',a:'Informacja o stanie konta ubezpieczonego (IOSKU, account statement)',t:'Ask former employers about PPK or PPE plans.',id:'PESEL'},
+CZ:{n:'Czechia',b:'ČSSZ (ePortál)',u:'https://www.cssz.cz',a:'Informativní osobní list důchodového pojištění (IOLDP), or the "Moje konto" overview on ePortál',t:'Ask your bank or provider about any supplementary savings.',id:'Birth number (rodné číslo)'},
+GR:{n:'Greece',b:'e-EFKA',u:'https://www.e-efka.gov.gr',a:'Ιστορικό Ασφάλισης (insurance history)',t:'Ask former employers about occupational funds (TEA).',id:'AMKA'},
+OE:{n:'Other EU/EEA country',b:'That country\'s national pension institution',u:'https://www.findyourpension.eu',a:'Record of your insurance periods',t:'EU coordination applies. Find Your Pension\'s pension compass helps locate providers in many European countries.',tn:'Find Your Pension',tu:'https://www.findyourpension.eu',id:'Local social security number'},
+US:{g:'am',n:'United States',b:'Social Security Administration (SSA); abroad, the Federal Benefits Unit at your US embassy',u:'https://www.ssa.gov/myaccount/',a:'Social Security Statement and earnings record (my Social Security, usable from abroad with ID.me; or Form SSA-7050)',t:'Old 401(k)s and company pensions: search the Department of Labor\'s Retirement Savings Lost and Found (needs a Login.gov account and SSN).',tn:'Retirement Savings Lost and Found',tu:'https://lostandfound.dol.gov/',id:'Social Security number',min:'40 credits (about 10 years of work) for a US retirement benefit'},
+CA:{g:'am',n:'Canada',b:'Service Canada (CPP and Old Age Security); Retraite Québec for Quebec',u:'https://www.canada.ca/en/services/benefits/publicpensions/cpp/statement-contributions.html',a:'CPP Statement of Contributions (My Service Canada Account; from abroad call +1 613 957 1954, collect)',t:'Workplace pensions and RRSPs sit with each employer plan or provider — contact them directly.',id:'Social Insurance Number',min:'CPP is based on your contributions; Old Age Security needs 10 years\' residence after 18 (20 to be paid abroad)'},
+MX:{g:'am',n:'Mexico',b:'IMSS',u:'https://www.imss.gob.mx/tramites/imss02025a',a:'Constancia de semanas cotizadas (contribution weeks statement), online with CURP and NSS',t:'Individual retirement accounts are held by your AFORE — check its statement.',id:'NSS and CURP',min:'a minimum number of contribution weeks under Mexican law'},
+BR:{g:'am',n:'Brazil',b:'INSS (Meu INSS)',u:'https://www.gov.br/inss/pt-br/servicos/seus-direitos-e-deveres/solicitar-extrato-de-contribuicao-cnis',a:'Extrato de Contribuição (CNIS), on the Meu INSS site or app',t:'Ask former employers about any private pension plan (previdência complementar).',id:'CPF / NIT',min:'a minimum contribution period under Brazilian law'},
+AR:{g:'am',n:'Argentina',b:'ANSES (Mi ANSES)',u:'https://www.argentina.gob.ar/node/38655',a:'Historia laboral (contribution history): Mi ANSES › Trabajo › Consultar Historia Laboral',t:'Ask former employers about any private or company scheme.',id:'CUIL',min:'Argentina\'s own years-of-contribution requirement'},
+CL:{g:'am',n:'Chile',b:'Your AFP (individual account) and IPS; Superintendencia de Pensiones',u:'https://www.spensiones.cl',a:'Certificate of contributions from your AFP',t:'Your AFP account is personal savings — find which AFP holds it via the Superintendencia de Pensiones.',id:'RUT',min:'Chile\'s own rules (AFP savings remain yours)'},
+CO:{g:'am',n:'Colombia',b:'Colpensiones (public scheme) or your private fund (AFP)',u:'https://www.colpensiones.gov.co',a:'Historia laboral (contribution weeks)',t:'Private funds such as Porvenir, Protección or Colfondos hold individual accounts — ask each one.',id:'Cédula',min:'Colombia\'s own minimum weeks'},
+AU:{g:'ap',n:'Australia',b:'Services Australia (Age Pension) and the ATO (superannuation)',u:'https://www.ato.gov.au/dasp',a:'Superannuation held for you; if you were on a temporary visa, a Departing Australia Superannuation Payment (DASP)',t:'Super left by temporary residents moves to the ATO about six months after you leave, but stays claimable. Working-holiday super is taxed at 65% on DASP.',tn:'DASP',tu:'https://www.ato.gov.au/dasp',id:'Tax File Number',min:'the Age Pension is residence-based and means-tested; your superannuation is yours regardless',dl:'Australia: claim your super (DASP) after leaving — unclaimed super moves to the ATO after about six months, where you can still claim it.'},
+NZ:{g:'ap',n:'New Zealand',b:'Work and Income (NZ Super)',u:'https://www.workandincome.govt.nz/eligibility/seniors/nz-super-and-veterans-pension-residency-changes-2024',a:'Confirmation of your NZ residence periods',t:'KiwiSaver balances: check with your KiwiSaver provider or Inland Revenue.',id:'IRD number',min:'NZ Super is residence-based: 10 years after age 20, rising gradually to 20 (including 5 after age 50)'},
+JP:{g:'ap',n:'Japan',b:'Japan Pension Service (Nenkin)',u:'https://www.nenkin.go.jp/international/english/lumpsum/lumpsum.html',a:'Your pension record, or the Lump-sum Withdrawal Payment if you left with under 10 years',t:'Company pensions: contact the former employer\'s pension fund.',id:'Basic Pension Number',min:'10 years of coverage for a Japanese pension; otherwise a lump-sum withdrawal',dl:'Japan: the Lump-sum Withdrawal Payment must be claimed within 2 years of leaving (6+ months of cover). Taking it erases those periods.'},
+KR:{g:'ap',n:'South Korea',b:'National Pension Service (NPS)',u:'https://www.nps.or.kr/eng/ntnlpnsplan/frgnrlpsmrfnd/getOHAI0015M0.do',a:'Your NPS contribution record, or the lump-sum refund if your nationality qualifies',t:'Ask former employers about retirement (severance) pay schemes.',id:'Alien registration number',min:'10 years for a Korean pension; otherwise a lump-sum refund if your country qualifies',dl:'South Korea: claim the NPS lump-sum refund within 5 years of leaving (only certain nationalities qualify).'},
+IN:{g:'ap',n:'India',b:'EPFO (Employees\' Provident Fund Organisation)',u:'https://www.epfindia.gov.in/site_en/International_workers.php',a:'EPF passbook via your UAN',t:'EPF is a provident-fund balance — check it is still invested and withdraw or transfer it.',id:'UAN',min:'EPF rules (your balance belongs to you)'},
+OT:{g:'ot',n:'Other country',b:'That country\'s social security body',u:'',a:'Contribution record',t:'Check whether that country has a social security agreement with the countries where you will claim.',id:'Local social security number',min:'that country\'s own rules'}
+};
+const EU=['IE','DE','FR','NL','BE','LU','ES','PT','IT','AT','CH','SE','DK','NO','FI','PL','CZ','GR','OE'];
+const isEur=k=>EU.includes(k)||k==='UK';
+/* Social security agreements in force (totalisation), from each government's published list, Dec 2026 */
+const AG={
+US:'CH BE NO CA UK SE ES FR PT NL AT FI IE LU GR KR CL AU JP DK CZ PL BR IT DE',
+CA:'AR AU AT BE BR CL CZ DK FI FR DE GR IN IE IT JP KR LU MX NL NZ NO PL PT ES SE CH UK US',
+AU:'IN JP KR NZ AT BE CZ DK FI DE GR IE IT NL NO PL PT ES CH CA US CL',
+JP:'DE US BE FR CA AU NL CZ ES IE BR CH IN LU FI SE AT',
+KR:'CA US DE FR AU CZ IE BE PL AT DK IN ES SE BR FI LU NZ',
+BR:'DE AT BE CA CL KR ES US FR GR IN IT JP LU PT CZ CH AR CO',
+MX:'ES CA',
+AR:'BE CL CO ES FR GR IT LU PT BR CA',
+CL:'DE AT BE DK FI FR LU NL NO ES SE CH UK PT US CA AU KR AR BR CO',
+CO:'ES PT AR CL BR',
+NZ:'AU CA DK GR IE NL KR UK',
+IN:'BE FR CH LU NL DK CZ KR NO DE FI CA JP SE AT PT AU BR'};
+const agr=(a,b)=>(AG[a]||'').split(' ').includes(b)||(AG[b]||'').split(' ').includes(a);
+const GROUPS=[['Europe',k=>isEur(k)],['Americas',k=>C[k].g==='am'],['Asia-Pacific',k=>C[k].g==='ap'],['Other',k=>C[k].g==='ot']];
+const SAMPLE=[['IE','1998-09','2003-06'],['UK','2003-07','2008-12'],['AU','2009-01','2009-12'],['US','2010-02','2014-06'],['DE','2014-07','2015-03'],['IE','2015-04','2025-03']];
+const K='tosu-pension-finder-v2';
+let rows,isSample=false;
+try{rows=JSON.parse(localStorage.getItem(K)||'null')}catch(e){rows=null}
+if(Array.isArray(rows))rows=rows.filter(r=>Array.isArray(r)&&C[r[0]]);
+if(!Array.isArray(rows)||!rows.length){rows=SAMPLE.map(r=>r.slice());isSample=true}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mi=s=>{const m=/^(\d{4})-(\d{2})$/.exec(s||'');return m?(+m[1])*12+(+m[2]-1):null};
+const nowM=(()=>{const d=new Date();return d.getFullYear()*12+d.getMonth()})();
+const opts=sel=>GROUPS.map(([g,f])=>`<optgroup label="${g}">${Object.keys(C).filter(f).map(k=>`<option value="${k}"${k===sel?' selected':''}>${esc(C[k].n)}</option>`).join('')}</optgroup>`).join('');
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(rows))}catch(e){}};
+const fy=m=>{const y=Math.floor(m/12),r=m%12;return (y?y+' yr':'')+(y&&r?' ':'')+(r?r+' mo':'')||'0 mo'};
+
+function drawRows(){
+  $('rows').innerHTML=rows.map((r,i)=>`<div class="row"><div class="c"><label for="c${i}">Country</label><select id="c${i}" data-i="${i}" data-f="0">${opts(r[0])}</select></div>
+  <div><label for="f${i}">From</label><input type="month" id="f${i}" data-i="${i}" data-f="1" value="${esc(r[1])}"></div>
+  <div><label for="t${i}">To</label><input type="month" id="t${i}" data-i="${i}" data-f="2" value="${esc(r[2])}"></div>
+  <button class="x" data-del="${i}" aria-label="Remove line">×</button></div>`).join('');
+  $('sampleNote').textContent=isSample?'Example career shown — replace it with your own. What you enter stays in this browser only.':'What you enter stays in this browser only.';
+}
+function calc(){
+  const per={};
+  rows.forEach(r=>{const a=mi(r[1]),b=mi(r[2]);if(a==null||b==null||b<a)return;(per[r[0]]=per[r[0]]||{m:0,s:[]}).m+=b-a+1;per[r[0]].s.push([a,b])});
+  return per;
+}
+function verdict(k,keys,per){
+  const m=per[k].m,others=keys.filter(x=>x!==k);
+  if(isEur(k)){
+    const out=others.filter(x=>!isEur(x)&&C[x].g!=='ot'&&agr(k,x)).map(x=>C[x].n);
+    const extra=out.length?` It also has an agreement with ${list(out)}, so those years can count too.`:'';
+    return m>=12?['ok','Likely pension from here','You were insured here for a year or more, so this country should pay its own pension at its pension age, sized to your time here. Your years elsewhere in Europe count towards any minimum it sets.'+extra]
+      :['lo','Counted elsewhere','Under a year here: this country usually does not pay a separate pension, but the months must be added to your record in the other European countries. Make sure they are on file.'+extra];
+  }
+  if(C[k].g==='ot')return['na','Check agreement','Whether these years count depends on whether that country has a social security agreement with the others you worked in. Ask its pension body.'];
+  const ok=others.filter(x=>agr(k,x)).map(x=>C[x].n),no=others.filter(x=>!agr(k,x)&&x!=='OT'&&x!=='OE').map(x=>C[x].n);
+  const oe=others.includes('OE')?' For the "other EU/EEA country", check that country\'s agreement list.':'';
+  if(ok.length)return['ok','Agreement applies',`${C[k].n} has a social security agreement with ${list(ok)}: years there can usually be added together to qualify, and each country pays for its own share. Its own rule: ${C[k].min}.`+(no.length?` No agreement with ${list(no)}, so those years will not help here.`:'')+oe];
+  return['lo','Own rules only',`No social security agreement with the other countries you entered, so only your time here counts. Its own rule: ${C[k].min}.`+oe];
+}
+/* ===== Access: free full access until 7 Jan 2027, then one country free; a 12-month key unlocks all ===== */
+const ACCESS={freeUntil:'2027-01-07',price:'€29',shopUrl:'https://buy.stripe.com/3cIaEZc4w8Pp4iE8AMaAw03',salt:'tosu-pf-2026'}; /* Stripe one-off payment link, 12-month key */
+const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function cks(b){let h=2166136261;for(const ch of b+ACCESS.salt){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}let s='';for(let i=0;i<4;i++){s+=ALPH[h%32];h=Math.floor(h/32)}return s}
+/* Key TPF-AABB-BBBB-CCCC: AA = last month of access (months since Jan 2026); access ends 7 days after that month ends. */
+function keyInfo(k){const m=/^TPF-([A-Z2-9]{4})-([A-Z2-9]{4})-([A-Z2-9]{4})$/.exec(String(k||'').trim().toUpperCase());if(!m||cks(m[1]+m[2])!==m[3])return null;
+  const n=ALPH.indexOf(m[1][0])*32+ALPH.indexOf(m[1][1]),y=2026+Math.floor(n/12),mo=n%12,ends=new Date(Date.UTC(y,mo+1,0)),until=new Date(ends.getTime()+7*864e5);return{until,active:new Date()<=until}}
+const LK='tosu-pension-finder-key';let KEY='';try{KEY=localStorage.getItem(LK)||''}catch(e){}
+const fdl=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const freePeriod=()=>new Date()<new Date(ACCESS.freeUntil+'T23:59:59Z');
+const keyed=()=>{const i=keyInfo(KEY);return!!(i&&i.active)};
+const full=()=>freePeriod()||keyed();
+function accBar(n){const i=keyInfo(KEY);let t,b='';
+  if(keyed())t=`<span><b>Full access</b> on this browser until ${fdl(i.until)}.</span>`;
+  else if(freePeriod())t=`<span><b>Free full access until ${fdl(new Date(ACCESS.freeUntil+'T12:00:00Z'))}.</b> After that the first country stays free and a 12-month key (${esc(ACCESS.price)}) unlocks the rest.</span>`,b='<button type="button" class="ak">I have a key</button>';
+  else t=`<span>${i?`Your key expired on ${fdl(i.until)}. `:''}<b>Free version:</b> full results for your first country${n>1?`; ${n-1} more ${n-1===1?'country is':'countries are'} locked`:''}. A 12-month key costs ${esc(ACCESS.price)}.</span>`,b='<button type="button" class="cta ak">Unlock all countries</button>';
+  $('acc').innerHTML=t+(b?`<div class="acb">${b}</div>`:'');}
+function openAcc(){$('accTxt').textContent=`A 12-month key (${ACCESS.price}, one-off) unlocks results, contacts and letters for every country you worked in. It's emailed to you after payment.`;
+  $('accKey').value=KEY;$('accMsg').textContent='';const a=$('accBuy');if(ACCESS.shopUrl){a.href=ACCESS.shopUrl;a.hidden=false}else{a.href='mailto:info@tosuadvisory.com?subject='+encodeURIComponent('Pension Finder 12-month key');a.textContent='Request a key'}$('accDlg').showModal()}
+document.addEventListener('click',e=>{if(e.target.closest('.ak'))openAcc()});
+$('accClose').onclick=()=>$('accDlg').close();
+$('accForm').addEventListener('submit',e=>{const v=$('accKey').value.trim().toUpperCase(),i=keyInfo(v);
+  if(!i){e.preventDefault();$('accMsg').textContent='That key isn\'t valid. Check it against your email and try again.';return}
+  if(!i.active){e.preventDefault();$('accMsg').textContent=`That key expired on ${fdl(i.until)}.`;return}
+  KEY=v;try{localStorage.setItem(LK,KEY)}catch(_){}render()});
+/* ===== Obligations and options (weekly content feed key "obligations") ===== */
+const OB={"IE": [{"k": "act", "w": "left", "h": "Keep building your Irish record with voluntary PRSI", "t": "If you have at least 520 paid PRSI contributions and are no longer insured in Ireland, you can apply to pay voluntary contributions. Apply within 5 years of the end of the year you last paid compulsory PRSI. It improves a pension you already qualify for; it cannot get you over the 520 minimum.", "s": "https://www.gov.ie/volcon"}], "UK": [{"k": "act", "w": "left", "h": "Voluntary National Insurance from abroad: rules tightened in April 2026", "t": "From 6 April 2026 you can only pay Class 3 (not Class 2) voluntary contributions for time abroad, and new applicants need 10 years in a row living in the UK or 10 years of qualifying contributions. Gaps in earlier years may still be filled under the old rules, so check your record soon.", "s": "https://www.gov.uk/voluntary-national-insurance-contributions/if-you-live-or-work-abroad"}, {"k": "info", "w": "pens", "h": "Where you retire affects yearly increases", "t": "The UK State Pension rises each year only if you live in the UK, the EEA, Switzerland or a country with a UK agreement that covers increases. Elsewhere it stays at the rate you first received.", "s": "https://www.gov.uk/state-pension-if-you-retire-abroad"}], "US": [{"k": "must", "w": "cit", "h": "File a US tax return every year, wherever you live", "t": "US citizens file on their worldwide income even when living abroad. Reliefs such as the foreign earned income exclusion and foreign tax credit only apply if you file. Living abroad gives an automatic 2-month extension to file, not to pay.", "s": "https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-residents-abroad-filing-requirements"}, {"k": "must", "w": "cit", "h": "Report foreign bank and pension accounts (FBAR)", "t": "If your non-US accounts together exceed $10,000 at any time in the year, file FinCEN Form 114 online. It is due 15 April with an automatic extension to 15 October, and is filed separately from your tax return.", "s": "https://www.fincen.gov/report-foreign-bank-and-financial-accounts"}, {"k": "info", "w": "cit", "h": "Tax filing does not add to your US Social Security", "t": "Your Social Security record comes from work covered by US Social Security, not from filing returns. Filing from abroad keeps you compliant; it does not earn credits. Self-employed citizens abroad should check whether US self-employment tax applies.", "s": "https://www.ssa.gov/international/"}, {"k": "info", "w": "worked", "h": "Foreign pensions no longer reduce US benefits", "t": "The Social Security Fairness Act ended the Windfall Elimination Provision and Government Pension Offset for benefits from January 2024. If you held back from claiming because of them, you may now need to apply.", "s": "https://www.ssa.gov/wep/"}], "DE": [{"k": "act", "w": "left", "h": "Voluntary contributions, or a refund for some non-EU nationals", "t": "Germans can keep paying voluntary contributions from abroad. Some non-EU nationals who leave for good and cannot pay voluntarily may instead claim back their own share, 24 months after leaving. A refund wipes out those German years, so check what pension you would give up first.", "s": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Allgemeine-Informationen/Wissenswertes-zur-Rente/FAQs/International/Erstattung.html"}], "FR": [{"k": "must", "w": "pens", "h": "Send a life certificate every year once retired abroad", "t": "French pension funds can ask pensioners living abroad for proof of life each year, whatever their nationality. Use the free 'Mon certificat de vie' app or your info-retraite account. Miss the deadline and payment can be suspended.", "s": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2543"}], "NL": [{"k": "act", "w": "left", "h": "Voluntary AOW insurance: apply within 1 year of leaving", "t": "You stop building the Dutch state pension (AOW) when you live and work abroad, and lose 2% of it for each uninsured year. You can insure voluntarily if you apply within 1 year of leaving and were insured for at least 1 year.", "s": "https://www.svb.nl/en/vv/living-working-outside-the-netherlands/conditions-for-voluntary-insurance"}], "ES": [{"k": "act", "w": "cit", "h": "Spanish nationals working abroad can pay into Spain", "t": "The 'convenio especial para emigrantes' lets Spanish nationals working in any country pay into the Spanish system for retirement, disability and survivors' cover. It starts the month after you apply.", "s": "https://portal.seg-social.gob.es/wps/portal/importass/importass/solicitudes/8ce_emigrantes"}], "IT": [{"k": "must", "w": "cit", "h": "Register with AIRE if you live abroad for over 12 months", "t": "Italian citizens who move abroad for more than 12 months must register with AIRE (the register of Italians resident abroad) at their consulate within 90 days of arriving. Shorter stays and seasonal work are exempt.", "s": "https://www.esteri.it/it/servizi-consolari-e-visti/italiani-all-estero/aire_0"}], "CH": [{"k": "must", "w": "left", "h": "Move your occupational pension (2nd pillar) when you leave", "t": "Tell your pension fund where to send your vested benefits, normally to a vested benefits account. If you do nothing it goes to the Substitute Occupational Benefit Institution. Moving to the EU or EFTA, the mandatory part usually stays blocked until retirement age; the rest can be paid out.", "s": "https://www.ch.ch/en/work/old-age-pension/2nd-pillar"}, {"k": "act", "w": "left", "h": "Voluntary AHV/AVS if you move outside the EU/EFTA", "t": "Swiss, EU and EFTA nationals who move outside the EU/EFTA can join the voluntary scheme if they were insured for 5 consecutive years just before leaving. Apply within 12 months of leaving compulsory insurance.", "s": "https://www.zas.admin.ch/zas/en/home/particuliers/cotiser-a-l-avs-ai-facultative/adherer-a-l-assurance-facultative.html"}], "AU": [{"k": "act", "w": "left", "h": "Claim your super after a temporary visa (DASP)", "t": "If you worked on a temporary visa, you can claim your super once you have left and your visa has ended. After 6 months your fund sends it to the ATO as unclaimed super; you can still claim it from the ATO.", "s": "https://www.ato.gov.au/individuals/super/temporary-residents-and-superannuation/departing-australia-superannuation-payment-dasp/"}], "CA": [{"k": "info", "w": "pens", "h": "Old Age Security abroad needs 20 years of residence", "t": "The CPP pension is paid worldwide. The OAS pension is paid outside Canada only if you lived in Canada for 20 years after age 18; a social security agreement can help you count time elsewhere.", "s": "https://www.canada.ca/en/services/benefits/publicpensions/international/qualify.html"}], "PL": [{"k": "must", "w": "pens", "h": "Return the ZUS life statement when retired abroad", "t": "ZUS periodically sends pensioners living abroad a form (EMRG) to sign, with the signature confirmed by a local authority or a Polish consulate. Report changes of address, country or bank account too.", "s": "https://www.zus.pl/web/guest/swiadczenia/emerytury-i-renty-dla-osob-pracujacych/zamieszkalych-za-granica/kontrola-uprawnien-do-swiadczen-osob-zamieszkalych-za-granica"}]};
+const PK='tosu-pf-profile';let PROF={c:[],l:''};try{PROF=Object.assign(PROF,JSON.parse(localStorage.getItem(PK)||'{}'))}catch(e){}
+const saveProf=()=>{try{localStorage.setItem(PK,JSON.stringify(PROF))}catch(e){}};
+const OBK={must:'Must do',act:'Act in time',info:'Good to know'};
+function obFor(k,worked){const isCit=PROF.c.includes(k),lives=PROF.l===k;
+  return (OB[k]||[]).filter(o=>o.w==='cit'?isCit:!worked?false:o.w==='left'?!lives:true);}
+function obHtml(k,worked,title){const L=obFor(k,worked);if(!L.length)return'';
+  return `<div class="obl"><h4>${title||'Obligations and options'}</h4>${L.map(o=>`<div class="ob ${o.k}"><b><span class="k">${OBK[o.k]}</span>${esc(o.h)}</b><p>${esc(o.t)} <a href="${o.s}" target="_blank" rel="noopener">Official source</a></p></div>`).join('')}</div>`}
+function profOpts(sel,none){return `<option value="">${none}</option>`+Object.keys(C).filter(k=>k!=='OT'&&k!=='OE').sort((a,b)=>C[a].n.localeCompare(C[b].n)).map(k=>`<option value="${k}"${k===sel?' selected':''}>${esc(C[k].n)}</option>`).join('')}
+function drawProf(){$('pc1').innerHTML=profOpts(PROF.c[0]||'','Choose…');$('pc2').innerHTML=profOpts(PROF.c[1]||'','None');$('plv').innerHTML=profOpts(PROF.l,'Choose…')}
+['pc1','pc2','plv'].forEach(id=>$(id).addEventListener('change',()=>{PROF={c:[$('pc1').value,$('pc2').value].filter(Boolean),l:$('plv').value};saveProf();render()}));
+function citCards(keys){return PROF.c.filter(k=>!keys.includes(k)).map(k=>{const h=obHtml(k,false,'Because of your citizenship');return h?`<article class="card"><header><h3>${esc(C[k].n)}</h3><span class="yrs">Citizen</span></header><span class="tag na">No work entered here</span><p>You didn't enter work in ${esc(C[k].n)}, but as a citizen these apply to you.</p>${h}</article>`:''}).join('')}
+function render(){
+  const per=calc(),keys=Object.keys(per),open=k=>full()||k===keys[0],ukeys=keys.filter(open);accBar(keys.length);
+  const tot=keys.reduce((s,k)=>s+per[k].m,0),pay=keys.filter(k=>isEur(k)?per[k].m>=12:C[k].g!=='ot'&&verdict(k,keys,per)[0]==='ok').length;
+  $('sum').innerHTML=`<div><strong>${keys.length}</strong><span>countries with a record</span></div><div><strong>${Math.floor(tot/12)}</strong><span>years of work entered</span></div><div><strong>${pay}</strong><span>countries where your time should count</span></div>`;
+  const all=rows.map(r=>[mi(r[1]),mi(r[2])]).filter(p=>p[0]!=null&&p[1]!=null&&p[1]>=p[0]);
+  if(!all.length){$('lanes').innerHTML='<p class="note">Add a country and dates to see your timeline.</p>';$('axis').innerHTML='';}
+  else{
+    const lo=Math.floor(Math.min(...all.map(p=>p[0]))/12)*12,hi=Math.ceil((Math.max(...all.map(p=>p[1]))+1)/12)*12,span=hi-lo;
+    $('lanes').innerHTML=keys.map(k=>`<div class="lane"><span>${esc(C[k].n)}</span><div class="track">${per[k].s.map(([a,b])=>`<div class="bar${per[k].m<12?' short':''}" style="left:${(a-lo)/span*100}%;width:${(b-a+1)/span*100}%" title="${esc(C[k].n)}">${b-a+1>=24?fy(b-a+1):''}</div>`).join('')}</div></div>`).join('');
+    const ty=[lo/12,Math.round((lo+hi)/24),hi/12];$('axis').innerHTML=ty.map(y=>`<span>${y}</span>`).join('');
+  }
+  $('cards').innerHTML=keys.length?keys.map(k=>{const c=C[k],m=per[k].m;
+    if(!open(k))return `<article class="card locked"><header><h3>${esc(c.n)}</h3><span class="yrs">${fy(m)}</span></header><span class="tag lk">Locked</span><p>Whether ${esc(c.n)} pays you a pension, who to contact and your request letter are included with a 12-month key.</p><div class="acts"><button type="button" class="cta ak">Unlock all countries</button></div></article>`;
+    const [cls,tag,txt]=verdict(k,keys,per);
+    return `<article class="card"><header><h3>${esc(c.n)}</h3><span class="yrs">${fy(m)}</span></header><span class="tag ${cls}">${tag}</span><p>${txt}</p>${c.dl?`<p class="dl">${esc(c.dl)}</p>`:''}<dl>
+    <dt>State pension record</dt><dd>${c.u?`<a href="${c.u}" target="_blank" rel="noopener">${esc(c.b)}</a>`:esc(c.b)} — ask for: ${esc(c.a)}</dd>
+    <dt>Workplace &amp; private pensions</dt><dd>${esc(c.t)}${c.tu?` <a href="${c.tu}" target="_blank" rel="noopener">${esc(c.tn)}</a>`:''}</dd>
+    ${ctHtml(k)}<dt>Have ready</dt><dd>Your ${esc(c.id)}, employer names and dates</dd></dl>${obHtml(k,true)}</article>`}).join('')+citCards(keys):'<p class="note">Your countries will appear here.</p>';
+  const names=ukeys.filter(k=>C[k].g!=='ot').map(k=>C[k].n);
+  const dls=ukeys.filter(k=>C[k].dl).map(k=>C[k].dl);
+  const obl=[...ukeys.flatMap(k=>obFor(k,true).filter(o=>o.k!=='info'&&!(o.k==='act'&&C[k].dl)).map(o=>C[k].n+': '+o.h)),...PROF.c.filter(k=>!keys.includes(k)).flatMap(k=>obFor(k,false).filter(o=>o.k!=='info').map(o=>C[k].n+': '+o.h))];
+  const plan=[
+    ...(dls.length?[['Act on deadlines first',dls.join(' ')]]:[]),
+    ...(obl.length?[['Check your obligations and time limits',obl.join('. ')+'. Details are on each country card.']]:[]),
+    ['Request your record from every country',names.length?`Start with ${list(names)}. Use the links above or the letter on the right. Records are easiest to correct years before you retire.`:'Use the links above or the letter on the right.'],
+    ['Check every line of each record','Compare the months against your own dates. Missing spells are common for short contracts, self-employment and the first job abroad. Query gaps now, while employers and payslips can still be found.'],
+    ['Hunt for workplace and private pensions','EU rules and bilateral agreements cover state pensions only. Search the trackers on each card, then old payslips, contracts and emails for scheme names.'],
+    ...(keys.some(isEur)?[['Try Find Your Pension','The European Tracking Service already shows personal data for Belgium and France, with more countries joining: findyourpension.eu.']]:[]),
+    ['Keep one file','Note each country\'s ID number, login, contact and the date you asked. The tool remembers your career in this browser.'],
+    ['Claim once, at least six months ahead','When retirement nears, apply in the country where you live (or last worked). Within Europe, and under most agreements, it requests the records from the others. Where no agreement exists, claim from that country directly. Each country pays at its own pension age, which can be years apart.']];
+  $('plan').innerHTML=plan.map(p=>`<li><div><b>${esc(p[0])}</b>${esc(p[1])}</div></li>`).join('');
+  const cur=$('lto').value;$('lto').innerHTML=ukeys.map(k=>`<option value="${k}">${esc(C[k].n)}</option>`).join('');
+  if(ukeys.includes(cur))$('lto').value=cur;langs();letter();
+}
+/* Official contact routes, checked Dec 2026. m: e = email accepted for this request, f = secure form/portal only, p = post/phone only */
+const CT={
+IE:{m:'e',e:'EUGeneralQueries@welfare.ie',w:'International Records Section (form U1)',p:'+353 1 471 5898',a:'International Records Section, Dept of Social Protection, McCarter\'s Road, Ardaravan, Buncrana, Co. Donegal F93 CH79',x:'EU Pensions Section, Sligo: state.con@welfare.ie, +353 71 915 7100'},
+UK:{m:'f',f:'https://secure.dwp.gov.uk/contact-the-international-pension-centre/',w:'International Pension Centre',p:'+44 191 218 7777 (forecast from abroad: +44 191 218 3600)',a:'The Pension Service 11, Mail Handling Site A, Wolverhampton WV98 1LW',x:'tvp.internationalqueries@dwp.gov.uk is listed by partner agencies; the online form is DWP\'s own route'},
+DE:{m:'f',f:'https://www.deutsche-rentenversicherung.de/Bund/DE/Beratung-und-Kontakt/kommunikation_internationale_aufgaben.html',w:'DRV online services / contact form',a:'Deutsche Rentenversicherung Bund, 10704 Berlin',x:'meinefrage@drv-bund.de takes general questions only, never with your insurance number'},
+FR:{m:'f',f:'https://www.info-retraite.fr',w:'info-retraite.fr account messaging',p:'+33 9 71 10 39 60 (L\'Assurance retraite, from abroad)',a:'Your regional CARSAT (address given on lassuranceretraite.fr)',x:'No public email for personal records'},
+NL:{m:'f',f:'https://www.svb.nl/en/my-svb',w:'My SVB',p:'+31 24 343 1010',a:'SVB, Postbus 18002, 3501 CA Utrecht',x:'SVB does not accept email: it says email is not secure enough'},
+BE:{m:'e',e:'info@sfpd.fgov.be',w:'Federal Pensions Service',p:'+32 78 15 17 65',a:'Federal Pensions Service, Tour du Midi, Esplanade de l\'Europe 1, 1060 Brussels',x:'Self-employed periods: INASTI, info@rsvz-inasti.fgov.be'},
+LU:{m:'f',f:'https://cnap.public.lu/fr/support/contact.html',w:'CNAP contact forms',p:'+352 22 41 41 1',a:'CNAP, L-2096 Luxembourg'},
+ES:{m:'f',f:'https://sede.seg-social.gob.es',w:'Import@ss / vida laboral request',p:'+34 901 50 20 50 (TGSS)',a:'Tesorería General de la Seguridad Social (the "sin certificado" form is sent by post)',x:'Residents abroad: the Spanish labour counsellor at the embassy, e.g. seguridadsocial.argentina@mites.gob.es'},
+PT:{m:'f',f:'https://www.seg-social.pt/consultas/ssdirecta',w:'Segurança Social Direta',p:'+351 300 502 502',a:'Centro Nacional de Pensões, Campo Grande 6, 1749-001 Lisboa'},
+IT:{m:'f',f:'https://www.inps.it/it/it/sedi-e-contatti/contatti.html',w:'INPS Risponde (online form)',p:'+39 06 164 164 (or the European freephone numbers on inps.it)',a:'Your INPS office (the "polo" for residents abroad)',x:'PEC (certified email) works only from a PEC address'},
+AT:{m:'e',e:'pva@pv.at',w:'Pensionsversicherungsanstalt',p:'+43 5 0303',a:'Pensionsversicherungsanstalt, Friedrich-Hillegeist-Straße 1, 1020 Wien'},
+CH:{m:'f',f:'https://www.zas.admin.ch/en/ecdc-online-portal',w:'eCdC contact form (Swiss Compensation Office)',p:'+41 58 461 91 11',a:'Swiss Compensation Office SCO, Av. Edmond-Vaucher 18, P.O. Box 3100, 1211 Geneva 2'},
+SE:{m:'e',e:'international@pensionsmyndigheten.se',w:'Pensionsmyndigheten (abroad)',p:'+46 498 200 700',a:'Pensionsmyndigheten, 839 77 Östersund, Sweden'},
+DK:{m:'e',e:'intpension@atp.dk',w:'Udbetaling Danmark, International Pension',p:'+45 70 12 80 55',a:'Udbetaling Danmark, Kongens Vænge 8, 3400 Hillerød'},
+NO:{m:'p',w:'Nav (international)',p:'+47 21 07 37 00',a:'Nav Familie- og pensjonsytelser, Postboks 6600 Etterstad, 0607 Oslo',x:'Logged-in messaging needs a Norwegian eID'},
+FI:{m:'f',f:'https://www.suomi.fi/messages',w:'Finnish Centre for Pensions (Suomi.fi Messages)',p:'+358 29 411 2110 (Mon, Wed, Fri)',a:'Finnish Centre for Pensions, FI-00065 Eläketurvakeskus',x:'Kela (national pension): inter.helsinki@kela.fi, +358 20 634 0200. Neither wants confidential data by plain email'},
+PL:{m:'f',f:'https://www.zus.pl/en/o-zus/kontakt/zadaj-pytanie-zus',w:'ZUS contact form',p:'+48 22 560 16 00',a:'ZUS, Departament Świadczeń Międzynarodowych, ul. Szamocka 3/5, 01-748 Warszawa',x:'drz@zus.pl and cot@zus.pl take general questions; ZUS says not to email personal data'},
+CZ:{m:'e',e:'posta@cssz.gov.cz',w:'ČSSZ e-filing office',p:'+420 257 066 077',a:'ČSSZ, Křížová 25, 225 08 Praha 5',x:'Not writing in Czech? callcentrumduchody@cssz.gov.cz. Formal filings need an electronic signature'},
+GR:{m:'e',e:'d.aapon.international@efka.gov.gr',w:'e-EFKA, Directorate of International Pensions',a:'e-EFKA, 30 Patission str., 106 77 Athens'},
+OE:{m:'p',w:'That country\'s pension institution',x:'Find it in the EU institution directory or via Find Your Pension'},
+US:{m:'e',e:'your Federal Benefits Unit (e.g. FBU.Dublin@ssa.gov)',f:'https://www.ssa.gov/foreign/foreign.htm',w:'SSA Federal Benefits Unit for your country of residence',x:'SSA has no offices abroad; each FBU lists email and phone at ssa.gov/foreign'},
+CA:{m:'p',w:'Service Canada, International Operations',p:'+1 613 957 1954 (collect)',a:'Service Canada, International Operations, P.O. Box 250, Fredericton NB E3B 4Z6'},
+MX:{m:'p',w:'IMSS, Coordinación de Asuntos Internacionales',p:'+52 55 5625 1271',a:'IMSS, Toledo 21, piso 7, Col. Juárez, 06600 Ciudad de México'},
+BR:{m:'f',f:'https://meu.inss.gov.br',w:'Meu INSS (acordo internacional)',p:'135 (from Brazil)',x:'internacional@previdencia.gov.br is the ministry\'s policy team, not records'},
+AR:{m:'e',e:'ResidentesExterior@anses.gob.ar',w:'ANSES, residents abroad',p:'+54 11 4015 5825',a:'ANSES UDAI Convenios Internacionales, Pte. Juan Domingo Perón 332, 1038 Buenos Aires'},
+CL:{m:'f',f:'https://www.spensiones.cl',w:'Superintendencia de Pensiones (liaison body)',p:'+56 22 386 3872',x:'Your AFP or the IPS holds the account itself'},
+CO:{m:'e',e:'colombianosenelexterior@colpensiones.gov.co',w:'Colpensiones, Colombians abroad',x:'Private-fund members: ask your AFP (e.g. Porvenir, Protección)'},
+AU:{m:'p',w:'Services Australia, International Services',p:'+61 3 6222 3455 (super: ATO +61 2 6216 1111)',a:'International Services, PO Box 7809, Canberra BC ACT 2610',x:'No email for personal records; lost super is found through the ATO'},
+NZ:{m:'e',e:'international_services@msd.govt.nz',w:'MSD International Services',p:'+64 4 978 1180',a:'Senior Services International, MSD, Wellington'},
+JP:{m:'p',w:'Japan Pension Service (Nenkin Dial)',p:'+81 3 6700 1165',a:'Japan Pension Service, 3-5-24 Takaido-nishi, Suginami-ku, Tokyo 168-8505',x:'Records also online through Nenkin Net'},
+KR:{m:'e',e:'npsic2@nps.or.kr',w:'NPS Centre for International Pension Support',p:'+82 2 6960 3210'},
+IN:{m:'e',e:'rc.iwcell@epfindia.gov.in',w:'EPFO International Workers Cell'},
+OT:{m:'p',w:'That country\'s social security body'}
+};
+const MODE={e:['Email accepted','ok'],f:['Secure form or portal','warn'],p:'Post or phone'};
+function ctHtml(k){const c=CT[k];if(!c)return'';const md={e:'Email accepted',f:'Secure form / portal only',p:'Post or phone'}[c.m];
+  return `<dt>How to contact · <span class="cm cm-${c.m}">${md}</span></dt><dd>${esc(c.w)}${c.e?`<br>✉ ${c.e.includes('@')&&!c.e.includes(' ')?`<a href="mailto:${c.e}">${esc(c.e)}</a>`:esc(c.e)}`:''}${c.f?`<br>⌂ <a href="${c.f}" target="_blank" rel="noopener">Online form / portal</a>`:''}${c.p?`<br>☎ ${esc(c.p)}`:''}${c.a?`<br>✉︎ Post: ${esc(c.a)}`:''}${c.x?`<br><span class="note" style="margin:0">${esc(c.x)}</span>`:''}</dd>`}
+function ctHead(k){const c=CT[k];if(!c)return'';const L=[];if(c.e&&c.m==='e')L.push('Email: '+c.e);if(c.f&&c.m==='f')L.push('Send via: '+c.f);if(c.a)L.push('Post: '+c.a);if(c.p)L.push('Phone: '+c.p);return L.length?L.join('\n')+'\n':''}
+/* Letter templates. Translations provided as a convenience; users are asked to have a fluent speaker check them. */
+const T={
+en:{nm:'English',subj:'Subject: Request for my record of insurance periods',dear:'Dear Sir or Madam,',worked:p=>`I was insured under your scheme during the following period(s): ${p}.`,ask:d=>`Please send me a statement of all insurance and contribution periods recorded in my name (${d}), together with an estimate of any pension entitlement and the pension age that will apply to me.`,miss:'If any of these periods are missing from your records, please tell me which documents you need to correct them.',det:'My details:',name:'Full name: [full name, and any former names]',dob:'Date of birth: [date of birth]',idn:'[number, if known]',emp:'Employer(s): [employer names and towns]',res:'Country of residence: [country]',addr:'Current address: [address]',con:'Email / phone: [contact details]',also:'Other countries where I have worked:',thx:'Thank you for your help.',close:'Yours faithfully,',sig:'[Name]'},
+de:{nm:'Deutsch',subj:'Betreff: Antrag auf Auskunft über meine Versicherungszeiten',dear:'Sehr geehrte Damen und Herren,',worked:p=>`ich war in folgendem Zeitraum bzw. folgenden Zeiträumen bei Ihnen versichert: ${p}.`,ask:d=>`Bitte senden Sie mir eine Aufstellung aller unter meinem Namen gespeicherten Versicherungs- und Beitragszeiten (${d}) sowie eine Schätzung meines Rentenanspruchs und die für mich geltende Altersgrenze.`,miss:'Sollten Zeiten in Ihren Unterlagen fehlen, teilen Sie mir bitte mit, welche Nachweise Sie für die Korrektur benötigen.',det:'Meine Angaben:',name:'Vollständiger Name: [Name, ggf. frühere Namen]',dob:'Geburtsdatum: [Datum]',idn:'[Nummer, falls bekannt]',emp:'Arbeitgeber: [Name und Ort der Arbeitgeber]',res:'Wohnsitzland: [Land]',addr:'Aktuelle Anschrift: [Anschrift]',con:'E-Mail / Telefon: [Kontaktdaten]',also:'Weitere Länder, in denen ich gearbeitet habe:',thx:'Vielen Dank für Ihre Unterstützung.',close:'Mit freundlichen Grüßen',sig:'[Name]'},
+fr:{nm:'Français',subj:'Objet : demande de relevé de mes périodes d\'assurance',dear:'Madame, Monsieur,',worked:p=>`J'ai été assuré(e) auprès de votre régime pendant la ou les périodes suivantes : ${p}.`,ask:d=>`Je vous prie de bien vouloir m'adresser un relevé de toutes les périodes d'assurance et de cotisation enregistrées à mon nom (${d}), ainsi qu'une estimation de mes droits à pension et l'âge de départ qui me sera applicable.`,miss:'Si certaines de ces périodes ne figurent pas dans vos dossiers, merci de m\'indiquer les justificatifs nécessaires pour les régulariser.',det:'Mes coordonnées :',name:'Nom complet : [nom et prénoms, et noms antérieurs]',dob:'Date de naissance : [date]',idn:'[numéro, si connu]',emp:'Employeur(s) : [noms et villes]',res:'Pays de résidence : [pays]',addr:'Adresse actuelle : [adresse]',con:'E-mail / téléphone : [coordonnées]',also:'Autres pays où j\'ai travaillé :',thx:'Je vous remercie par avance de votre aide.',close:'Veuillez agréer, Madame, Monsieur, l\'expression de mes salutations distinguées.',sig:'[Nom]'},
+nl:{nm:'Nederlands',subj:'Onderwerp: verzoek om een overzicht van mijn verzekeringsperioden',dear:'Geachte heer, mevrouw,',worked:p=>`Ik was in de volgende periode(n) bij u verzekerd: ${p}.`,ask:d=>`Graag ontvang ik een overzicht van alle verzekerings- en premieperioden die op mijn naam zijn geregistreerd (${d}), met een schatting van mijn pensioenrecht en de pensioenleeftijd die voor mij geldt.`,miss:'Mochten er perioden in uw administratie ontbreken, laat mij dan weten welke documenten u nodig hebt om dit te corrigeren.',det:'Mijn gegevens:',name:'Volledige naam: [naam, en eventuele eerdere namen]',dob:'Geboortedatum: [datum]',idn:'[nummer, indien bekend]',emp:'Werkgever(s): [namen en plaatsen]',res:'Woonland: [land]',addr:'Huidig adres: [adres]',con:'E-mail / telefoon: [contactgegevens]',also:'Andere landen waar ik heb gewerkt:',thx:'Hartelijk dank voor uw hulp.',close:'Met vriendelijke groet,',sig:'[Naam]'},
+it:{nm:'Italiano',subj:'Oggetto: richiesta dell\'estratto dei miei periodi assicurativi',dear:'Gentili Signore e Signori,',worked:p=>`Sono stato/a assicurato/a presso il vostro ente nel periodo o nei periodi seguenti: ${p}.`,ask:d=>`Vi chiedo cortesemente di inviarmi un estratto di tutti i periodi assicurativi e contributivi registrati a mio nome (${d}), insieme a una stima dell'eventuale diritto a pensione e all'età pensionabile che mi sarà applicata.`,miss:'Se alcuni periodi non risultano nei vostri archivi, vi prego di indicarmi quali documenti sono necessari per correggerli.',det:'I miei dati:',name:'Nome e cognome: [nome completo ed eventuali cognomi precedenti]',dob:'Data di nascita: [data]',idn:'[numero, se noto]',emp:'Datore/i di lavoro: [nomi e città]',res:'Paese di residenza: [paese]',addr:'Indirizzo attuale: [indirizzo]',con:'E-mail / telefono: [recapiti]',also:'Altri paesi in cui ho lavorato:',thx:'Vi ringrazio per la collaborazione.',close:'Distinti saluti,',sig:'[Nome]'},
+es:{nm:'Español',subj:'Asunto: solicitud de certificado de mis periodos de seguro',dear:'Estimados señores:',worked:p=>`Estuve asegurado/a en su sistema durante el periodo o los periodos siguientes: ${p}.`,ask:d=>`Les ruego que me envíen un certificado de todos los periodos de seguro y cotización registrados a mi nombre (${d}), junto con una estimación de mi posible derecho a pensión y la edad de jubilación que me corresponde.`,miss:'Si falta alguno de estos periodos en sus registros, les agradecería que me indicaran qué documentos necesitan para corregirlo.',det:'Mis datos:',name:'Nombre completo: [nombre y apellidos, y apellidos anteriores]',dob:'Fecha de nacimiento: [fecha]',idn:'[número, si se conoce]',emp:'Empleador(es): [nombres y ciudades]',res:'País de residencia: [país]',addr:'Dirección actual: [dirección]',con:'Correo electrónico / teléfono: [datos de contacto]',also:'Otros países en los que he trabajado:',thx:'Muchas gracias por su ayuda.',close:'Atentamente,',sig:'[Nombre]'},
+pt:{nm:'Português (Portugal)',subj:'Assunto: pedido de extrato dos meus períodos de seguro',dear:'Exmos. Senhores,',worked:p=>`Estive segurado(a) neste regime durante o(s) seguinte(s) período(s): ${p}.`,ask:d=>`Solicito o envio de um extrato de todos os períodos de seguro e de contribuições registados em meu nome (${d}), bem como uma estimativa do eventual direito a pensão e da idade de reforma que me será aplicável.`,miss:'Caso algum destes períodos não conste dos vossos registos, agradeço que me indiquem os documentos necessários para a sua correção.',det:'Os meus dados:',name:'Nome completo: [nome completo e nomes anteriores]',dob:'Data de nascimento: [data]',idn:'[número, se conhecido]',emp:'Entidade(s) empregadora(s): [nomes e cidades]',res:'País de residência: [país]',addr:'Morada atual: [morada]',con:'E-mail / telefone: [contactos]',also:'Outros países onde trabalhei:',thx:'Agradeço desde já a vossa atenção.',close:'Com os melhores cumprimentos,',sig:'[Nome]'},
+ptbr:{nm:'Português (Brasil)',subj:'Assunto: pedido de extrato dos meus períodos de contribuição',dear:'Prezados Senhores,',worked:p=>`Contribuí para este regime durante o(s) seguinte(s) período(s): ${p}.`,ask:d=>`Solicito o envio de um extrato de todos os períodos de contribuição registrados em meu nome (${d}), bem como uma estimativa do eventual direito a benefício e da idade de aposentadoria aplicável ao meu caso.`,miss:'Caso algum destes períodos não conste nos seus registros, agradeço que me informem quais documentos são necessários para a correção.',det:'Meus dados:',name:'Nome completo: [nome completo e nomes anteriores]',dob:'Data de nascimento: [data]',idn:'[número, se conhecido]',emp:'Empregador(es): [nomes e cidades]',res:'País de residência: [país]',addr:'Endereço atual: [endereço]',con:'E-mail / telefone: [contatos]',also:'Outros países onde trabalhei:',thx:'Agradeço desde já a atenção.',close:'Atenciosamente,',sig:'[Nome]'},
+sv:{nm:'Svenska',subj:'Ärende: Begäran om uppgifter om mina försäkringsperioder',dear:'Hej,',worked:p=>`Jag var försäkrad i ert system under följande period(er): ${p}.`,ask:d=>`Jag ber er skicka mig en sammanställning av alla försäkrings- och avgiftsperioder som är registrerade i mitt namn (${d}), tillsammans med en uppskattning av min eventuella pensionsrätt och den pensionsålder som gäller för mig.`,miss:'Om någon period saknas i era register ber jag er meddela vilka handlingar ni behöver för att rätta det.',det:'Mina uppgifter:',name:'Fullständigt namn: [namn, och eventuella tidigare namn]',dob:'Födelsedatum: [datum]',idn:'[nummer, om känt]',emp:'Arbetsgivare: [namn och orter]',res:'Bosättningsland: [land]',addr:'Nuvarande adress: [adress]',con:'E-post / telefon: [kontaktuppgifter]',also:'Andra länder där jag har arbetat:',thx:'Tack för hjälpen.',close:'Med vänliga hälsningar,',sig:'[Namn]'},
+da:{nm:'Dansk',subj:'Emne: Anmodning om oplysninger om mine forsikringsperioder',dear:'Til rette vedkommende',worked:p=>`Jeg var omfattet af jeres ordning i følgende periode(r): ${p}.`,ask:d=>`Jeg beder jer sende mig en oversigt over alle forsikrings- og bidragsperioder, der er registreret i mit navn (${d}), sammen med et skøn over min eventuelle ret til pension og den pensionsalder, der gælder for mig.`,miss:'Hvis nogle af perioderne mangler i jeres registre, bedes I oplyse, hvilke dokumenter I skal bruge for at rette det.',det:'Mine oplysninger:',name:'Fulde navn: [navn og eventuelle tidligere navne]',dob:'Fødselsdato: [dato]',idn:'[nummer, hvis kendt]',emp:'Arbejdsgiver(e): [navne og byer]',res:'Bopælsland: [land]',addr:'Nuværende adresse: [adresse]',con:'E-mail / telefon: [kontaktoplysninger]',also:'Andre lande, hvor jeg har arbejdet:',thx:'På forhånd tak for hjælpen.',close:'Med venlig hilsen',sig:'[Navn]'},
+no:{nm:'Norsk',subj:'Emne: Anmodning om oversikt over mine trygdeperioder',dear:'Til rette vedkommende',worked:p=>`Jeg var omfattet av deres ordning i følgende periode(r): ${p}.`,ask:d=>`Jeg ber om å få tilsendt en oversikt over alle trygde- og opptjeningsperioder som er registrert på meg (${d}), sammen med et anslag over eventuell pensjonsrett og pensjonsalderen som gjelder for meg.`,miss:'Dersom noen perioder mangler i deres registre, ber jeg om å få vite hvilken dokumentasjon dere trenger for å rette dette.',det:'Mine opplysninger:',name:'Fullt navn: [navn og eventuelle tidligere navn]',dob:'Fødselsdato: [dato]',idn:'[nummer, hvis kjent]',emp:'Arbeidsgiver(e): [navn og steder]',res:'Bostedsland: [land]',addr:'Nåværende adresse: [adresse]',con:'E-post / telefon: [kontaktopplysninger]',also:'Andre land der jeg har arbeidet:',thx:'Takk for hjelpen.',close:'Med vennlig hilsen',sig:'[Navn]'},
+fi:{nm:'Suomi',subj:'Aihe: Pyyntö vakuutuskausiani koskevasta otteesta',dear:'Hyvä vastaanottaja,',worked:p=>`Olin vakuutettuna järjestelmässänne seuraavina ajanjaksoina: ${p}.`,ask:d=>`Pyydän lähettämään minulle otteen kaikista nimiini kirjatuista vakuutus- ja maksukausista (${d}) sekä arvion mahdollisesta eläkeoikeudestani ja minuun sovellettavasta eläkeiästä.`,miss:'Jos rekistereistänne puuttuu jaksoja, kertokaa, mitä asiakirjoja tarvitsette niiden korjaamiseksi.',det:'Tietoni:',name:'Koko nimi: [nimi ja mahdolliset aiemmat nimet]',dob:'Syntymäaika: [päivämäärä]',idn:'[numero, jos tiedossa]',emp:'Työnantaja(t): [nimet ja paikkakunnat]',res:'Asuinmaa: [maa]',addr:'Nykyinen osoite: [osoite]',con:'Sähköposti / puhelin: [yhteystiedot]',also:'Muut maat, joissa olen työskennellyt:',thx:'Kiitos avustanne.',close:'Ystävällisin terveisin',sig:'[Nimi]'},
+pl:{nm:'Polski',subj:'Temat: Wniosek o informację o moich okresach ubezpieczenia',dear:'Szanowni Państwo,',worked:p=>`Byłem/Byłam objęty/objęta ubezpieczeniem w Państwa systemie w następującym okresie (okresach): ${p}.`,ask:d=>`Uprzejmie proszę o przesłanie zestawienia wszystkich okresów ubezpieczenia i okresów składkowych zarejestrowanych na moje nazwisko (${d}), wraz z szacunkową informacją o ewentualnym prawie do emerytury oraz o wieku emerytalnym, który będzie mnie dotyczył.`,miss:'Jeżeli któregoś z tych okresów brakuje w Państwa rejestrach, proszę o informację, jakie dokumenty są potrzebne do jego uzupełnienia.',det:'Moje dane:',name:'Imię i nazwisko: [pełne imię i nazwisko oraz wcześniejsze nazwiska]',dob:'Data urodzenia: [data]',idn:'[numer, jeśli znany]',emp:'Pracodawca/pracodawcy: [nazwy i miejscowości]',res:'Kraj zamieszkania: [kraj]',addr:'Obecny adres: [adres]',con:'E-mail / telefon: [dane kontaktowe]',also:'Inne kraje, w których pracowałem/pracowałam:',thx:'Z góry dziękuję za pomoc.',close:'Z poważaniem',sig:'[Imię i nazwisko]'},
+cs:{nm:'Čeština',subj:'Věc: Žádost o informaci o mých dobách pojištění',dear:'Vážení,',worked:p=>`Byl/a jsem pojištěn/a ve vašem systému v následujícím období (obdobích): ${p}.`,ask:d=>`Žádám o zaslání přehledu všech dob pojištění a placení pojistného evidovaných na mé jméno (${d}) spolu s odhadem případného nároku na důchod a důchodového věku, který se na mě bude vztahovat.`,miss:'Pokud některé z těchto dob ve vaší evidenci chybí, sdělte mi prosím, jaké doklady potřebujete k jejich doplnění.',det:'Moje údaje:',name:'Celé jméno: [jméno a příjmení, případně dřívější příjmení]',dob:'Datum narození: [datum]',idn:'[číslo, je-li známo]',emp:'Zaměstnavatel(é): [názvy a místa]',res:'Země bydliště: [země]',addr:'Současná adresa: [adresa]',con:'E-mail / telefon: [kontaktní údaje]',also:'Další země, ve kterých jsem pracoval/a:',thx:'Děkuji za vaši pomoc.',close:'S pozdravem',sig:'[Jméno]'},
+el:{nm:'Ελληνικά',subj:'Θέμα: Αίτηση για βεβαίωση των περιόδων ασφάλισής μου',dear:'Αξιότιμοι κύριοι/κυρίες,',worked:p=>`Ήμουν ασφαλισμένος/η στον φορέα σας κατά την ακόλουθη περίοδο ή περιόδους: ${p}.`,ask:d=>`Παρακαλώ να μου αποστείλετε κατάσταση όλων των περιόδων ασφάλισης και εισφορών που είναι καταχωρισμένες στο όνομά μου (${d}), καθώς και εκτίμηση του τυχόν δικαιώματος σύνταξης και της ηλικίας συνταξιοδότησης που θα ισχύει για εμένα.`,miss:'Αν κάποια από αυτές τις περιόδους λείπει από τα αρχεία σας, παρακαλώ ενημερώστε με ποια δικαιολογητικά χρειάζεστε για τη διόρθωση.',det:'Τα στοιχεία μου:',name:'Ονοματεπώνυμο: [πλήρες όνομα και τυχόν προηγούμενα επώνυμα]',dob:'Ημερομηνία γέννησης: [ημερομηνία]',idn:'[αριθμός, αν είναι γνωστός]',emp:'Εργοδότης/ες: [επωνυμίες και πόλεις]',res:'Χώρα διαμονής: [χώρα]',addr:'Τρέχουσα διεύθυνση: [διεύθυνση]',con:'E-mail / τηλέφωνο: [στοιχεία επικοινωνίας]',also:'Άλλες χώρες όπου έχω εργαστεί:',thx:'Σας ευχαριστώ για τη βοήθειά σας.',close:'Με εκτίμηση,',sig:'[Ονοματεπώνυμο]'},
+ja:{nm:'日本語',subj:'件名：年金加入記録の照会について',dear:'ご担当者様',worked:p=>`私は以下の期間、貴機構の年金制度に加入しておりました：${p}。`,ask:d=>`つきましては、私の名義で記録されているすべての加入期間および保険料納付期間の記録（${d}）と、年金受給権の見込みおよび私に適用される受給開始年齢についてお知らせいただけますよう、お願い申し上げます。`,miss:'記録に漏れがある場合は、訂正に必要な書類をお知らせください。',det:'私の情報：',name:'氏名：[氏名（旧姓があれば併記）]',dob:'生年月日：[生年月日]',idn:'[番号（分かる場合）]',emp:'勤務先：[会社名と所在地]',res:'居住国：[国名]',addr:'現住所：[住所]',con:'メール／電話：[連絡先]',also:'その他の就労国：',thx:'どうぞよろしくお願いいたします。',close:'敬具',sig:'[氏名]'},
+ko:{nm:'한국어',subj:'제목: 국민연금 가입 기록 요청',dear:'담당자님께',worked:p=>`저는 다음 기간 동안 귀 공단의 연금제도에 가입되어 있었습니다: ${p}.`,ask:d=>`제 명의로 기록된 모든 가입 기간 및 보험료 납부 기간 내역(${d})과 함께, 연금 수급권 여부에 대한 예상 및 저에게 적용되는 연금 수급 연령을 알려 주시기 바랍니다.`,miss:'기록에 누락된 기간이 있다면, 정정에 필요한 서류를 알려 주시기 바랍니다.',det:'본인 정보:',name:'성명: [성명 및 이전 성명]',dob:'생년월일: [생년월일]',idn:'[번호(알고 있는 경우)]',emp:'근무처: [회사명 및 소재지]',res:'거주 국가: [국가]',addr:'현재 주소: [주소]',con:'이메일 / 전화: [연락처]',also:'그 밖에 근무한 국가:',thx:'도움에 감사드립니다.',close:'감사합니다.',sig:'[성명]'}};
+const LG={DE:['de'],AT:['de'],CH:['fr','de','it'],FR:['fr'],BE:['fr','nl'],LU:['fr','de'],NL:['nl'],ES:['es'],PT:['pt'],IT:['it'],SE:['sv'],DK:['da'],NO:['no'],FI:['fi','sv'],PL:['pl'],CZ:['cs'],GR:['el'],MX:['es'],AR:['es'],CL:['es'],CO:['es'],BR:['ptbr'],JP:['ja'],KR:['ko'],CA:['fr']};
+const LD={DE:'Versicherungsverlauf',AT:'Kontomitteilung zum Pensionskonto',CH:{fr:'extrait du compte individuel (CI) AVS',de:'Auszug aus dem individuellen Konto (IK) der AHV',it:'estratto del conto individuale (CI) AVS'},FR:'relevé de carrière tous régimes',BE:{fr:'aperçu de carrière',nl:'loopbaanoverzicht'},LU:{fr:'extrait de carrière d\'assurance',de:'Auszug aus der Versicherungslaufbahn'},NL:'overzicht van mijn AOW-opbouw',ES:'informe de vida laboral',PT:'extrato da carreira contributiva',IT:'estratto conto contributivo',SE:'uppgifter om min intjänade allmänna pension',DK:'oplysninger om folkepension og ATP',NO:'oversikt over pensjonsopptjening',FI:{fi:'työeläkeote',sv:'arbetspensionsutdrag'},PL:'informacja o stanie konta ubezpieczonego (IOSKU)',CZ:'informativní osobní list důchodového pojištění (IOLDP)',GR:'Ιστορικό Ασφάλισης',MX:'constancia de semanas cotizadas',AR:'historia laboral',CL:'certificado de cotizaciones',CO:'historia laboral',BR:'Extrato de Contribuição (CNIS)',JP:'年金加入記録',KR:'국민연금 가입내역',CA:{fr:'relevé de cotisations au Régime de pensions du Canada'}};
+const EA={IE:'Contribution Statement',UK:'State Pension forecast and National Insurance record',US:'Social Security Statement and earnings record',CA:'CPP Statement of Contributions',AU:'superannuation and residence records',NZ:'record of my New Zealand residence periods',IN:'EPF passbook',OE:'record of insurance periods',OT:'record of insurance periods',JP:'pension record',KR:'National Pension contribution record'};
+const IDL={JP:'基礎年金番号',KR:'외국인등록번호'};
+const ISO=k=>k==='UK'?'GB':k;
+const cname=(k,l)=>{if(k==='OE'||k==='OT'||l==='en')return C[k].n;try{return new Intl.DisplayNames([l==='ptbr'?'pt-BR':l==='no'?'nb':l],{type:'region'}).of(ISO(k))||C[k].n}catch(e){return C[k].n}};
+function body(k,l,sp,others){
+  const t=T[l],c=C[k],ld=LD[k],loc=typeof ld==='string'?ld:(ld&&(ld[l]||Object.values(ld)[0]));
+  const d=l==='en'?(EA[k]||loc||'record of insurance periods'):(typeof ld==='string'?ld:(ld&&ld[l])||c.a);
+  const idl=(l!=='en'&&IDL[k])||c.id;
+  return [t.subj,'',t.dear,'',t.worked(sp),'',t.ask(d),'',t.miss,'',t.det,t.name,t.dob,`${idl}: ${t.idn}`,t.emp,t.res,t.addr,t.con,'',`${t.also} ${others.map(x=>cname(x,l)).join(', ')||'—'}`,'',t.thx,'',t.close,t.sig].join('\n');
+}
+function langs(){
+  const k=$('lto').value,ls=LG[k]||[],cur=$('llang').value;
+  $('llang').innerHTML=ls.map(l=>`<option value="${l}">${esc(T[l].nm)} + English</option>`).join('')+'<option value="en">English only</option>';
+  $('llang').value=[...ls,'en'].includes(cur)?cur:(ls[0]||'en');
+}
+function letter(){
+  const k=$('lto').value,c=C[k];if(!c){$('letter').value='';return}
+  const per=calc()[k],sp=per?per.s.map(([a,b])=>`${String(a%12+1).padStart(2,'0')}/${Math.floor(a/12)} – ${String(b%12+1).padStart(2,'0')}/${Math.floor(b/12)}`).join('; '):'';
+  const others=Object.keys(calc()).filter(x=>x!==k),l=$('llang').value||'en';
+  const head=`To: ${CT[k]&&CT[k].w||c.b}\n${ctHead(k)}${c.u?'Web: '+c.u+'\n':''}\n`;
+  $('letter').value=l==='en'?head+body(k,'en',sp,others):head+body(k,l,sp,others)+'\n\n———————— English version ————————\n\n'+body(k,'en',sp,others);
+}
+function update(){save();render()}
+$('rows').addEventListener('change',e=>{const t=e.target;if(t.dataset.i==null)return;rows[+t.dataset.i][+t.dataset.f]=t.value;isSample=false;$('sampleNote').textContent='What you enter stays in this browser only.';update()});
+$('rows').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;rows.splice(+d.dataset.del,1);if(!rows.length)rows.push(['IE','','']);drawRows();update()});
+$('add').onclick=()=>{const last=rows[rows.length-1];let f='';const m=last&&mi(last[2]);if(m!=null){const n=m+1;f=`${Math.floor(n/12)}-${String(n%12+1).padStart(2,'0')}`}rows.push(['DE',f,'']);isSample=false;drawRows();update();$('c'+(rows.length-1)).focus()};
+$('clear').onclick=()=>{rows=[['IE','','']];isSample=false;PROF={c:[],l:''};saveProf();drawProf();drawRows();update()};
+$('sample').onclick=()=>{rows=SAMPLE.map(r=>r.slice());isSample=true;PROF={c:['IE','US'],l:'IE'};saveProf();drawProf();drawRows();update()};
+$('lto').onchange=()=>{$('llang').value='';langs();letter()};
+$('llang').onchange=letter;
+$('copy').onclick=async()=>{const t=$('letter').value;try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied'}catch(e){$('letter').select();$('copied').textContent='Press Ctrl/Cmd+C to copy'}setTimeout(()=>$('copied').textContent='',2500)};
+if(isSample&&!PROF.c.length&&!PROF.l)PROF={c:['IE','US'],l:'IE'};drawProf();drawRows();render();
+/* Interest form (Netlify Forms; falls back to email) */
+document.querySelectorAll('#help .offer .cta').forEach(b=>b.onclick=()=>{const f=$('hf');f.hidden=false;$('hs').value=b.dataset.svc;$('hmsg').textContent='';f.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('hn').focus(),300)});
+$('hx').onclick=()=>{$('hf').hidden=true};
+$('hf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+  $('hc').value='';
+  const body=new URLSearchParams(new FormData(f)).toString();
+  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});if(!r.ok)throw 0;
+    f.reset();$('hmsg').textContent='Thank you. We\'ll be in touch within two working days.';}
+  catch(_){const d=Object.fromEntries(new FormData(f));location.href='mailto:info@tosuadvisory.com?subject='+encodeURIComponent('Pension Finder: '+d.service)+'&body='+encodeURIComponent(`Name: ${d.name}\nEmail: ${d.email}\nOrganisation: ${d.organisation||''}\nCountries: ${d.countries||''}\n\n${d.message||''}`);$('hmsg').textContent='Your email app should open with the details filled in. If not, email info@tosuadvisory.com.'}
+});
+/* Weekly content feed: rules, agreements and contacts maintained by Tosú Advisory */
+const FEED='https://raw.githubusercontent.com/giocig/tosu-aico-rulebook/main/pensionfinder/content.json';
+const fd=x=>{const d=new Date(x+'T12:00:00Z');return isNaN(d)?x:d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+fetch(FEED,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+  if(!d||!d.countries)return;
+  for(const k in d.countries){C[k]=Object.assign(C[k]||{},d.countries[k]);}
+  for(const k in (d.contacts||{}))CT[k]=d.contacts[k];
+  for(const k in (d.agreements||{}))AG[k]=d.agreements[k];
+  for(const k in (d.obligations||{}))OB[k]=d.obligations[k];
+  document.querySelectorAll('.rv').forEach(e=>e.textContent=fd(d.verified));
+  if(d.version)$('cv').textContent=d.version;if(d.nextReview)$('nr').textContent=fd(d.nextReview);
+  if(Array.isArray(d.changelog)&&d.changelog.length)$('changes').innerHTML=d.changelog.slice(0,5).map(c=>`<li><b>${esc(fd(c.date))}.</b> ${esc(c.summary)}</li>`).join('');
+  $('notices').innerHTML=(d.notices||[]).map(n=>`<p class="notice">${esc(n)}</p>`).join('');
+  render();
+}).catch(()=>{});
+
+}
+</script>
+</body>
+</html>
