@@ -1,0 +1,596 @@
+{
+ "version": "2026.12.14",
+ "verified": "2026-12-14",
+ "verifiedBy": "Tosú Advisory",
+ "nextReview": "2026-12-21",
+ "notices": [],
+ "changelog": [
+  {
+   "date": "2026-12-14",
+   "summary": "Weekly content feed launched. Official contact routes (email, secure form, phone, post) added for all 33 countries."
+  },
+  {
+   "date": "2026-12-09",
+   "summary": "Finland: Kela no longer pays the national pension to people living elsewhere in the EU/EEA, Switzerland or the UK (since Feb 2025). Czech record renamed IOLDP. Denmark: PensionsInfo excludes folkepension."
+  }
+ ],
+ "sources": {
+  "eu": "https://ec.europa.eu/social/main.jsp?catId=849",
+  "ssa": "https://www.ssa.gov/international/status.html",
+  "canada": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/agreements.html",
+  "australia": "https://www.dss.gov.au/international-social-security-agreements",
+  "japan": "https://www.nenkin.go.jp/international/agreement/status.html",
+  "korea": "https://www.nps.or.kr",
+  "nz": "https://workandincome.govt.nz/about-work-and-income/contact-us/overseas-pension-agencies-contact-details.html",
+  "services_australia_country_sheets": "https://www.servicesaustralia.gov.au/international-social-security-agreements",
+  "findyourpension": "https://www.findyourpension.eu"
+ },
+ "countries": {
+  "IE": {
+   "n": "Ireland",
+   "b": "Department of Social Protection (MyWelfare)",
+   "u": "https://www.mywelfare.ie",
+   "a": "Contribution Statement (your PRSI record). Without online access, phone the Department for a written copy",
+   "t": "No national tracker. Contact each former employer's scheme; the Pensions Authority can tell you who the trustee is.",
+   "tn": "Pensions Authority",
+   "tu": "https://www.pensionsauthority.ie",
+   "id": "PPS number"
+  },
+  "UK": {
+   "n": "United Kingdom",
+   "b": "DWP – Check your State Pension forecast (online); International Pension Centre if you live abroad",
+   "u": "https://www.gov.uk/check-state-pension",
+   "a": "State Pension forecast and National Insurance record",
+   "t": "The Pension Tracing Service gives contact details for old workplace and personal schemes (it cannot say whether you have a pension).",
+   "tn": "Pension Tracing Service",
+   "tu": "https://www.gov.uk/find-pension-contact-details",
+   "id": "National Insurance number"
+  },
+  "DE": {
+   "n": "Germany",
+   "b": "Deutsche Rentenversicherung",
+   "u": "https://www.deutsche-rentenversicherung.de",
+   "a": "Versicherungsverlauf (insurance history), which can be requested online",
+   "t": "The Digitale Rentenübersicht shows statutory, company and private pensions. Login needs a German ID card with the online function and your German tax ID.",
+   "tn": "Digitale Rentenübersicht",
+   "tu": "https://www.rentenuebersicht.de",
+   "id": "Rentenversicherungsnummer"
+  },
+  "FR": {
+   "n": "France",
+   "b": "Union Retraite – info-retraite.fr (35 of France's 42 schemes, incl. Agirc-Arrco)",
+   "u": "https://www.info-retraite.fr",
+   "a": "Relevé de carrière tous régimes (all-scheme career statement)",
+   "t": "France also shares data with the European Tracking Service — log in at Find Your Pension.",
+   "tn": "Find Your Pension",
+   "tu": "https://www.findyourpension.eu",
+   "id": "Numéro de sécurité sociale"
+  },
+  "NL": {
+   "n": "Netherlands",
+   "b": "SVB (AOW state pension: 2% per insured year of living or working there)",
+   "u": "https://www.svb.nl",
+   "a": "AOW build-up overview",
+   "t": "Mijnpensioenoverzicht.nl shows AOW plus workplace pensions. Login with DigiD (requestable from abroad if you have a BSN) or a recognised European login.",
+   "tn": "Mijnpensioenoverzicht",
+   "tu": "https://www.mijnpensioenoverzicht.nl",
+   "id": "BSN"
+  },
+  "BE": {
+   "n": "Belgium",
+   "b": "MyPension (Federal Pensions Service, INASTI and Sigedis)",
+   "u": "https://www.mypension.be",
+   "a": "Career overview and pension estimate",
+   "t": "MyPension covers statutory and supplementary (workplace) pensions, and Belgium shares data with the European Tracking Service.",
+   "tn": "Find Your Pension",
+   "tu": "https://www.findyourpension.eu",
+   "id": "National register number"
+  },
+  "LU": {
+   "n": "Luxembourg",
+   "b": "CNAP (Caisse nationale d'assurance pension)",
+   "u": "https://cnap.public.lu",
+   "a": "Extrait de carrière d'assurance (insurance career statement) or a pension estimate",
+   "t": "Ask each former employer about any supplementary pension scheme.",
+   "id": "Matricule"
+  },
+  "ES": {
+   "n": "Spain",
+   "b": "Seguridad Social (TGSS – Import@ss / Sede Electrónica)",
+   "u": "https://sede.seg-social.gob.es",
+   "a": "Informe de vida laboral (working-life report)",
+   "t": "No national tracker for private plans — check old payslips and contracts for a plan de pensiones.",
+   "id": "Número de afiliación (NAF)"
+  },
+  "PT": {
+   "n": "Portugal",
+   "b": "Segurança Social (Segurança Social Direta)",
+   "u": "https://www.seg-social.pt",
+   "a": "Extrato da carreira contributiva (contribution record)",
+   "t": "Ask former employers about any supplementary pension fund.",
+   "id": "NISS"
+  },
+  "IT": {
+   "n": "Italy",
+   "b": "INPS",
+   "u": "https://www.inps.it",
+   "a": "Estratto conto contributivo — and the estratto contributivo internazionale to show periods abroad",
+   "t": "Supplementary funds: contact the fondo pensione named on old payslips; COVIP keeps the official register of all funds.",
+   "tn": "COVIP",
+   "tu": "https://www.covip.it",
+   "id": "Codice fiscale"
+  },
+  "AT": {
+   "n": "Austria",
+   "b": "Pensionsversicherungsanstalt (PVA); BVAEB or SVS for public-sector or self-employed work",
+   "u": "https://www.pv.at",
+   "a": "Kontomitteilung (Pensionskonto statement)",
+   "t": "Ask former employers about Pensionskasse and Vorsorgekasse (severance) accounts.",
+   "id": "Sozialversicherungsnummer"
+  },
+  "CH": {
+   "n": "Switzerland",
+   "b": "Central Compensation Office (CCO/ZAS) for people living abroad",
+   "u": "https://www.zas.admin.ch/en/statement-of-the-individual-account-for-insured-persons-residing-outside-switzerland",
+   "a": "Statement of the individual account (AHV/AVS), free, via the eCdC portal; up to two months",
+   "t": "Forgotten 2nd-pillar (BVG/LPP) assets are common. The 2nd Pillar Central Office of the LOB Guarantee Fund searches for free; avoid paid search agents.",
+   "tn": "2nd Pillar Central Office enquiry",
+   "tu": "https://sfbvg.ch/en/tasks/enquiry-about-occupational-benefit-credit-balances",
+   "id": "AHV/AVS number"
+  },
+  "SE": {
+   "n": "Sweden",
+   "b": "Pensionsmyndigheten (Swedish Pensions Agency)",
+   "u": "https://www.pensionsmyndigheten.se",
+   "a": "Orange envelope (annual pension statement)",
+   "t": "minPension shows state, occupational and private pensions in one place.",
+   "tn": "minPension",
+   "tu": "https://www.minpension.se",
+   "id": "Personnummer"
+  },
+  "DK": {
+   "n": "Denmark",
+   "b": "Udbetaling Danmark, International Pension (folkepension and ATP)",
+   "u": "https://lifeindenmark.borger.dk/pension/international-pension/danish-state-pension-when-you-live-abroad",
+   "a": "Your Danish state pension and ATP entitlement",
+   "t": "PensionsInfo shows workplace and private pensions (MitID login); it does not cover folkepension.",
+   "tn": "PensionsInfo",
+   "tu": "https://www.pensionsinfo.dk",
+   "id": "CPR number"
+  },
+  "NO": {
+   "n": "Norway",
+   "b": "Nav",
+   "u": "https://www.nav.no",
+   "a": "Pension earnings record (Din pensjon — Norwegian eID needed, otherwise contact Nav)",
+   "t": "Norsk Pensjon shows occupational and private pensions.",
+   "tn": "Norsk Pensjon",
+   "tu": "https://www.norskpensjon.no",
+   "id": "Fødselsnummer / D-number"
+  },
+  "FI": {
+   "n": "Finland",
+   "b": "Finnish Centre for Pensions (earnings-related pensions)",
+   "u": "https://www.tyoelake.fi/en/pension-record",
+   "a": "Pension record — online, or by phone (+358 29 411 2110) without Finnish e-ID",
+   "t": "The record covers earnings-related (workplace) pensions. Since February 2025, Kela's residence-based national pension is not paid to people living in another EU/EEA country, Switzerland or the UK.",
+   "id": "Henkilötunnus"
+  },
+  "PL": {
+   "n": "Poland",
+   "b": "ZUS (eZUS / PUE portal)",
+   "u": "https://www.zus.pl",
+   "a": "Informacja o stanie konta ubezpieczonego (IOSKU, account statement)",
+   "t": "Ask former employers about PPK or PPE plans.",
+   "id": "PESEL"
+  },
+  "CZ": {
+   "n": "Czechia",
+   "b": "ČSSZ (ePortál)",
+   "u": "https://www.cssz.cz",
+   "a": "Informativní osobní list důchodového pojištění (IOLDP), or the \"Moje konto\" overview on ePortál",
+   "t": "Ask your bank or provider about any supplementary savings.",
+   "id": "Birth number (rodné číslo)"
+  },
+  "GR": {
+   "n": "Greece",
+   "b": "e-EFKA",
+   "u": "https://www.e-efka.gov.gr",
+   "a": "Ιστορικό Ασφάλισης (insurance history)",
+   "t": "Ask former employers about occupational funds (TEA).",
+   "id": "AMKA"
+  },
+  "OE": {
+   "n": "Other EU/EEA country",
+   "b": "That country's national pension institution",
+   "u": "https://www.findyourpension.eu",
+   "a": "Record of your insurance periods",
+   "t": "EU coordination applies. Find Your Pension's pension compass helps locate providers in many European countries.",
+   "tn": "Find Your Pension",
+   "tu": "https://www.findyourpension.eu",
+   "id": "Local social security number"
+  },
+  "US": {
+   "g": "am",
+   "n": "United States",
+   "b": "Social Security Administration (SSA); abroad, the Federal Benefits Unit at your US embassy",
+   "u": "https://www.ssa.gov/myaccount/",
+   "a": "Social Security Statement and earnings record (my Social Security, usable from abroad with ID.me; or Form SSA-7050)",
+   "t": "Old 401(k)s and company pensions: search the Department of Labor's Retirement Savings Lost and Found (needs a Login.gov account and SSN).",
+   "tn": "Retirement Savings Lost and Found",
+   "tu": "https://lostandfound.dol.gov/",
+   "id": "Social Security number",
+   "min": "40 credits (about 10 years of work) for a US retirement benefit"
+  },
+  "CA": {
+   "g": "am",
+   "n": "Canada",
+   "b": "Service Canada (CPP and Old Age Security); Retraite Québec for Quebec",
+   "u": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/statement-contributions.html",
+   "a": "CPP Statement of Contributions (My Service Canada Account; from abroad call +1 613 957 1954, collect)",
+   "t": "Workplace pensions and RRSPs sit with each employer plan or provider — contact them directly.",
+   "id": "Social Insurance Number",
+   "min": "CPP is based on your contributions; Old Age Security needs 10 years' residence after 18 (20 to be paid abroad)"
+  },
+  "MX": {
+   "g": "am",
+   "n": "Mexico",
+   "b": "IMSS",
+   "u": "https://www.imss.gob.mx/tramites/imss02025a",
+   "a": "Constancia de semanas cotizadas (contribution weeks statement), online with CURP and NSS",
+   "t": "Individual retirement accounts are held by your AFORE — check its statement.",
+   "id": "NSS and CURP",
+   "min": "a minimum number of contribution weeks under Mexican law"
+  },
+  "BR": {
+   "g": "am",
+   "n": "Brazil",
+   "b": "INSS (Meu INSS)",
+   "u": "https://www.gov.br/inss/pt-br/servicos/seus-direitos-e-deveres/solicitar-extrato-de-contribuicao-cnis",
+   "a": "Extrato de Contribuição (CNIS), on the Meu INSS site or app",
+   "t": "Ask former employers about any private pension plan (previdência complementar).",
+   "id": "CPF / NIT",
+   "min": "a minimum contribution period under Brazilian law"
+  },
+  "AR": {
+   "g": "am",
+   "n": "Argentina",
+   "b": "ANSES (Mi ANSES)",
+   "u": "https://www.argentina.gob.ar/node/38655",
+   "a": "Historia laboral (contribution history): Mi ANSES › Trabajo › Consultar Historia Laboral",
+   "t": "Ask former employers about any private or company scheme.",
+   "id": "CUIL",
+   "min": "Argentina's own years-of-contribution requirement"
+  },
+  "CL": {
+   "g": "am",
+   "n": "Chile",
+   "b": "Your AFP (individual account) and IPS; Superintendencia de Pensiones",
+   "u": "https://www.spensiones.cl",
+   "a": "Certificate of contributions from your AFP",
+   "t": "Your AFP account is personal savings — find which AFP holds it via the Superintendencia de Pensiones.",
+   "id": "RUT",
+   "min": "Chile's own rules (AFP savings remain yours)"
+  },
+  "CO": {
+   "g": "am",
+   "n": "Colombia",
+   "b": "Colpensiones (public scheme) or your private fund (AFP)",
+   "u": "https://www.colpensiones.gov.co",
+   "a": "Historia laboral (contribution weeks)",
+   "t": "Private funds such as Porvenir, Protección or Colfondos hold individual accounts — ask each one.",
+   "id": "Cédula",
+   "min": "Colombia's own minimum weeks"
+  },
+  "AU": {
+   "g": "ap",
+   "n": "Australia",
+   "b": "Services Australia (Age Pension) and the ATO (superannuation)",
+   "u": "https://www.ato.gov.au/dasp",
+   "a": "Superannuation held for you; if you were on a temporary visa, a Departing Australia Superannuation Payment (DASP)",
+   "t": "Super left by temporary residents moves to the ATO about six months after you leave, but stays claimable. Working-holiday super is taxed at 65% on DASP.",
+   "tn": "DASP",
+   "tu": "https://www.ato.gov.au/dasp",
+   "id": "Tax File Number",
+   "min": "the Age Pension is residence-based and means-tested; your superannuation is yours regardless",
+   "dl": "Australia: claim your super (DASP) after leaving — unclaimed super moves to the ATO after about six months, where you can still claim it."
+  },
+  "NZ": {
+   "g": "ap",
+   "n": "New Zealand",
+   "b": "Work and Income (NZ Super)",
+   "u": "https://www.workandincome.govt.nz/eligibility/seniors/nz-super-and-veterans-pension-residency-changes-2024",
+   "a": "Confirmation of your NZ residence periods",
+   "t": "KiwiSaver balances: check with your KiwiSaver provider or Inland Revenue.",
+   "id": "IRD number",
+   "min": "NZ Super is residence-based: 10 years after age 20, rising gradually to 20 (including 5 after age 50)"
+  },
+  "JP": {
+   "g": "ap",
+   "n": "Japan",
+   "b": "Japan Pension Service (Nenkin)",
+   "u": "https://www.nenkin.go.jp/international/english/lumpsum/lumpsum.html",
+   "a": "Your pension record, or the Lump-sum Withdrawal Payment if you left with under 10 years",
+   "t": "Company pensions: contact the former employer's pension fund.",
+   "id": "Basic Pension Number",
+   "min": "10 years of coverage for a Japanese pension; otherwise a lump-sum withdrawal",
+   "dl": "Japan: the Lump-sum Withdrawal Payment must be claimed within 2 years of leaving (6+ months of cover). Taking it erases those periods."
+  },
+  "KR": {
+   "g": "ap",
+   "n": "South Korea",
+   "b": "National Pension Service (NPS)",
+   "u": "https://www.nps.or.kr/eng/ntnlpnsplan/frgnrlpsmrfnd/getOHAI0015M0.do",
+   "a": "Your NPS contribution record, or the lump-sum refund if your nationality qualifies",
+   "t": "Ask former employers about retirement (severance) pay schemes.",
+   "id": "Alien registration number",
+   "min": "10 years for a Korean pension; otherwise a lump-sum refund if your country qualifies",
+   "dl": "South Korea: claim the NPS lump-sum refund within 5 years of leaving (only certain nationalities qualify)."
+  },
+  "IN": {
+   "g": "ap",
+   "n": "India",
+   "b": "EPFO (Employees' Provident Fund Organisation)",
+   "u": "https://www.epfindia.gov.in/site_en/International_workers.php",
+   "a": "EPF passbook via your UAN",
+   "t": "EPF is a provident-fund balance — check it is still invested and withdraw or transfer it.",
+   "id": "UAN",
+   "min": "EPF rules (your balance belongs to you)"
+  },
+  "OT": {
+   "g": "ot",
+   "n": "Other country",
+   "b": "That country's social security body",
+   "u": "",
+   "a": "Contribution record",
+   "t": "Check whether that country has a social security agreement with the countries where you will claim.",
+   "id": "Local social security number",
+   "min": "that country's own rules"
+  }
+ },
+ "contacts": {
+  "IE": {
+   "m": "e",
+   "e": "EUGeneralQueries@welfare.ie",
+   "w": "International Records Section (form U1)",
+   "p": "+353 1 471 5898",
+   "a": "International Records Section, Dept of Social Protection, McCarter's Road, Ardaravan, Buncrana, Co. Donegal F93 CH79",
+   "x": "EU Pensions Section, Sligo: state.con@welfare.ie, +353 71 915 7100"
+  },
+  "UK": {
+   "m": "f",
+   "f": "https://secure.dwp.gov.uk/contact-the-international-pension-centre/",
+   "w": "International Pension Centre",
+   "p": "+44 191 218 7777 (forecast from abroad: +44 191 218 3600)",
+   "a": "The Pension Service 11, Mail Handling Site A, Wolverhampton WV98 1LW",
+   "x": "tvp.internationalqueries@dwp.gov.uk is listed by partner agencies; the online form is DWP's own route"
+  },
+  "DE": {
+   "m": "f",
+   "f": "https://www.deutsche-rentenversicherung.de/Bund/DE/Beratung-und-Kontakt/kommunikation_internationale_aufgaben.html",
+   "w": "DRV online services / contact form",
+   "a": "Deutsche Rentenversicherung Bund, 10704 Berlin",
+   "x": "meinefrage@drv-bund.de takes general questions only, never with your insurance number"
+  },
+  "FR": {
+   "m": "f",
+   "f": "https://www.info-retraite.fr",
+   "w": "info-retraite.fr account messaging",
+   "p": "+33 9 71 10 39 60 (L'Assurance retraite, from abroad)",
+   "a": "Your regional CARSAT (address given on lassuranceretraite.fr)",
+   "x": "No public email for personal records"
+  },
+  "NL": {
+   "m": "f",
+   "f": "https://www.svb.nl/en/my-svb",
+   "w": "My SVB",
+   "p": "+31 24 343 1010",
+   "a": "SVB, Postbus 18002, 3501 CA Utrecht",
+   "x": "SVB does not accept email: it says email is not secure enough"
+  },
+  "BE": {
+   "m": "e",
+   "e": "info@sfpd.fgov.be",
+   "w": "Federal Pensions Service",
+   "p": "+32 78 15 17 65",
+   "a": "Federal Pensions Service, Tour du Midi, Esplanade de l'Europe 1, 1060 Brussels",
+   "x": "Self-employed periods: INASTI, info@rsvz-inasti.fgov.be"
+  },
+  "LU": {
+   "m": "f",
+   "f": "https://cnap.public.lu/fr/support/contact.html",
+   "w": "CNAP contact forms",
+   "p": "+352 22 41 41 1",
+   "a": "CNAP, L-2096 Luxembourg"
+  },
+  "ES": {
+   "m": "f",
+   "f": "https://sede.seg-social.gob.es",
+   "w": "Import@ss / vida laboral request",
+   "p": "+34 901 50 20 50 (TGSS)",
+   "a": "Tesorería General de la Seguridad Social (the \"sin certificado\" form is sent by post)",
+   "x": "Residents abroad: the Spanish labour counsellor at the embassy, e.g. seguridadsocial.argentina@mites.gob.es"
+  },
+  "PT": {
+   "m": "f",
+   "f": "https://www.seg-social.pt/consultas/ssdirecta",
+   "w": "Segurança Social Direta",
+   "p": "+351 300 502 502",
+   "a": "Centro Nacional de Pensões, Campo Grande 6, 1749-001 Lisboa"
+  },
+  "IT": {
+   "m": "f",
+   "f": "https://www.inps.it/it/it/sedi-e-contatti/contatti.html",
+   "w": "INPS Risponde (online form)",
+   "p": "+39 06 164 164 (or the European freephone numbers on inps.it)",
+   "a": "Your INPS office (the \"polo\" for residents abroad)",
+   "x": "PEC (certified email) works only from a PEC address"
+  },
+  "AT": {
+   "m": "e",
+   "e": "pva@pv.at",
+   "w": "Pensionsversicherungsanstalt",
+   "p": "+43 5 0303",
+   "a": "Pensionsversicherungsanstalt, Friedrich-Hillegeist-Straße 1, 1020 Wien"
+  },
+  "CH": {
+   "m": "f",
+   "f": "https://www.zas.admin.ch/en/ecdc-online-portal",
+   "w": "eCdC contact form (Swiss Compensation Office)",
+   "p": "+41 58 461 91 11",
+   "a": "Swiss Compensation Office SCO, Av. Edmond-Vaucher 18, P.O. Box 3100, 1211 Geneva 2"
+  },
+  "SE": {
+   "m": "e",
+   "e": "international@pensionsmyndigheten.se",
+   "w": "Pensionsmyndigheten (abroad)",
+   "p": "+46 498 200 700",
+   "a": "Pensionsmyndigheten, 839 77 Östersund, Sweden"
+  },
+  "DK": {
+   "m": "e",
+   "e": "intpension@atp.dk",
+   "w": "Udbetaling Danmark, International Pension",
+   "p": "+45 70 12 80 55",
+   "a": "Udbetaling Danmark, Kongens Vænge 8, 3400 Hillerød"
+  },
+  "NO": {
+   "m": "p",
+   "w": "Nav (international)",
+   "p": "+47 21 07 37 00",
+   "a": "Nav Familie- og pensjonsytelser, Postboks 6600 Etterstad, 0607 Oslo",
+   "x": "Logged-in messaging needs a Norwegian eID"
+  },
+  "FI": {
+   "m": "f",
+   "f": "https://www.suomi.fi/messages",
+   "w": "Finnish Centre for Pensions (Suomi.fi Messages)",
+   "p": "+358 29 411 2110 (Mon, Wed, Fri)",
+   "a": "Finnish Centre for Pensions, FI-00065 Eläketurvakeskus",
+   "x": "Kela (national pension): inter.helsinki@kela.fi, +358 20 634 0200. Neither wants confidential data by plain email"
+  },
+  "PL": {
+   "m": "f",
+   "f": "https://www.zus.pl/en/o-zus/kontakt/zadaj-pytanie-zus",
+   "w": "ZUS contact form",
+   "p": "+48 22 560 16 00",
+   "a": "ZUS, Departament Świadczeń Międzynarodowych, ul. Szamocka 3/5, 01-748 Warszawa",
+   "x": "drz@zus.pl and cot@zus.pl take general questions; ZUS says not to email personal data"
+  },
+  "CZ": {
+   "m": "e",
+   "e": "posta@cssz.gov.cz",
+   "w": "ČSSZ e-filing office",
+   "p": "+420 257 066 077",
+   "a": "ČSSZ, Křížová 25, 225 08 Praha 5",
+   "x": "Not writing in Czech? callcentrumduchody@cssz.gov.cz. Formal filings need an electronic signature"
+  },
+  "GR": {
+   "m": "e",
+   "e": "d.aapon.international@efka.gov.gr",
+   "w": "e-EFKA, Directorate of International Pensions",
+   "a": "e-EFKA, 30 Patission str., 106 77 Athens"
+  },
+  "OE": {
+   "m": "p",
+   "w": "That country's pension institution",
+   "x": "Find it in the EU institution directory or via Find Your Pension"
+  },
+  "US": {
+   "m": "e",
+   "e": "your Federal Benefits Unit (e.g. FBU.Dublin@ssa.gov)",
+   "f": "https://www.ssa.gov/foreign/foreign.htm",
+   "w": "SSA Federal Benefits Unit for your country of residence",
+   "x": "SSA has no offices abroad; each FBU lists email and phone at ssa.gov/foreign"
+  },
+  "CA": {
+   "m": "p",
+   "w": "Service Canada, International Operations",
+   "p": "+1 613 957 1954 (collect)",
+   "a": "Service Canada, International Operations, P.O. Box 250, Fredericton NB E3B 4Z6"
+  },
+  "MX": {
+   "m": "p",
+   "w": "IMSS, Coordinación de Asuntos Internacionales",
+   "p": "+52 55 5625 1271",
+   "a": "IMSS, Toledo 21, piso 7, Col. Juárez, 06600 Ciudad de México"
+  },
+  "BR": {
+   "m": "f",
+   "f": "https://meu.inss.gov.br",
+   "w": "Meu INSS (acordo internacional)",
+   "p": "135 (from Brazil)",
+   "x": "internacional@previdencia.gov.br is the ministry's policy team, not records"
+  },
+  "AR": {
+   "m": "e",
+   "e": "ResidentesExterior@anses.gob.ar",
+   "w": "ANSES, residents abroad",
+   "p": "+54 11 4015 5825",
+   "a": "ANSES UDAI Convenios Internacionales, Pte. Juan Domingo Perón 332, 1038 Buenos Aires"
+  },
+  "CL": {
+   "m": "f",
+   "f": "https://www.spensiones.cl",
+   "w": "Superintendencia de Pensiones (liaison body)",
+   "p": "+56 22 386 3872",
+   "x": "Your AFP or the IPS holds the account itself"
+  },
+  "CO": {
+   "m": "e",
+   "e": "colombianosenelexterior@colpensiones.gov.co",
+   "w": "Colpensiones, Colombians abroad",
+   "x": "Private-fund members: ask your AFP (e.g. Porvenir, Protección)"
+  },
+  "AU": {
+   "m": "p",
+   "w": "Services Australia, International Services",
+   "p": "+61 3 6222 3455 (super: ATO +61 2 6216 1111)",
+   "a": "International Services, PO Box 7809, Canberra BC ACT 2610",
+   "x": "No email for personal records; lost super is found through the ATO"
+  },
+  "NZ": {
+   "m": "e",
+   "e": "international_services@msd.govt.nz",
+   "w": "MSD International Services",
+   "p": "+64 4 978 1180",
+   "a": "Senior Services International, MSD, Wellington"
+  },
+  "JP": {
+   "m": "p",
+   "w": "Japan Pension Service (Nenkin Dial)",
+   "p": "+81 3 6700 1165",
+   "a": "Japan Pension Service, 3-5-24 Takaido-nishi, Suginami-ku, Tokyo 168-8505",
+   "x": "Records also online through Nenkin Net"
+  },
+  "KR": {
+   "m": "e",
+   "e": "npsic2@nps.or.kr",
+   "w": "NPS Centre for International Pension Support",
+   "p": "+82 2 6960 3210"
+  },
+  "IN": {
+   "m": "e",
+   "e": "rc.iwcell@epfindia.gov.in",
+   "w": "EPFO International Workers Cell"
+  },
+  "OT": {
+   "m": "p",
+   "w": "That country's social security body"
+  }
+ },
+ "agreements": {
+  "US": "CH BE NO CA UK SE ES FR PT NL AT FI IE LU GR KR CL AU JP DK CZ PL BR IT DE",
+  "CA": "AR AU AT BE BR CL CZ DK FI FR DE GR IN IE IT JP KR LU MX NL NZ NO PL PT ES SE CH UK US",
+  "AU": "IN JP KR NZ AT BE CZ DK FI DE GR IE IT NL NO PL PT ES CH CA US CL",
+  "JP": "DE US BE FR CA AU NL CZ ES IE BR CH IN LU FI SE AT",
+  "KR": "CA US DE FR AU CZ IE BE PL AT DK IN ES SE BR FI LU NZ",
+  "BR": "DE AT BE CA CL KR ES US FR GR IN IT JP LU PT CZ CH AR CO",
+  "MX": "ES CA",
+  "AR": "BE CL CO ES FR GR IT LU PT BR CA",
+  "CL": "DE AT BE DK FI FR LU NL NO ES SE CH UK PT US CA AU KR AR BR CO",
+  "CO": "ES PT AR CL BR",
+  "NZ": "AU CA DK GR IE NL KR UK",
+  "IN": "BE FR CH LU NL DK CZ KR NO DE FI CA JP SE AT PT AU BR"
+ }
+}
