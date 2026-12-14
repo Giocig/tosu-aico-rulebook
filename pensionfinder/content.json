@@ -7,6 +7,10 @@
  "changelog": [
   {
    "date": "2026-12-14",
+   "summary": "New: obligations and time limits that can affect your pension, for 12 countries, including US tax filing for citizens abroad and voluntary contribution deadlines. Add your citizenship and where you live to see them."
+  },
+  {
+   "date": "2026-12-14",
    "summary": "Weekly content feed launched. Official contact routes (email, secure form, phone, post) added for all 33 countries."
   },
   {
@@ -592,5 +596,150 @@
   "CO": "ES PT AR CL BR",
   "NZ": "AU CA DK GR IE NL KR UK",
   "IN": "BE FR CH LU NL DK CZ KR NO DE FI CA JP SE AT PT AU BR"
+ },
+ "obligations": {
+  "IE": [
+   {
+    "k": "act",
+    "w": "left",
+    "h": "Keep building your Irish record with voluntary PRSI",
+    "t": "If you have at least 520 paid PRSI contributions and are no longer insured in Ireland, you can apply to pay voluntary contributions. Apply within 5 years of the end of the year you last paid compulsory PRSI. It improves a pension you already qualify for; it cannot get you over the 520 minimum.",
+    "s": "https://www.gov.ie/volcon"
+   }
+  ],
+  "UK": [
+   {
+    "k": "act",
+    "w": "left",
+    "h": "Voluntary National Insurance from abroad: rules tightened in April 2026",
+    "t": "From 6 April 2026 you can only pay Class 3 (not Class 2) voluntary contributions for time abroad, and new applicants need 10 years in a row living in the UK or 10 years of qualifying contributions. Gaps in earlier years may still be filled under the old rules, so check your record soon.",
+    "s": "https://www.gov.uk/voluntary-national-insurance-contributions/if-you-live-or-work-abroad"
+   },
+   {
+    "k": "info",
+    "w": "pens",
+    "h": "Where you retire affects yearly increases",
+    "t": "The UK State Pension rises each year only if you live in the UK, the EEA, Switzerland or a country with a UK agreement that covers increases. Elsewhere it stays at the rate you first received.",
+    "s": "https://www.gov.uk/state-pension-if-you-retire-abroad"
+   }
+  ],
+  "US": [
+   {
+    "k": "must",
+    "w": "cit",
+    "h": "File a US tax return every year, wherever you live",
+    "t": "US citizens file on their worldwide income even when living abroad. Reliefs such as the foreign earned income exclusion and foreign tax credit only apply if you file. Living abroad gives an automatic 2-month extension to file, not to pay.",
+    "s": "https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-residents-abroad-filing-requirements"
+   },
+   {
+    "k": "must",
+    "w": "cit",
+    "h": "Report foreign bank and pension accounts (FBAR)",
+    "t": "If your non-US accounts together exceed $10,000 at any time in the year, file FinCEN Form 114 online. It is due 15 April with an automatic extension to 15 October, and is filed separately from your tax return.",
+    "s": "https://www.fincen.gov/report-foreign-bank-and-financial-accounts"
+   },
+   {
+    "k": "info",
+    "w": "cit",
+    "h": "Tax filing does not add to your US Social Security",
+    "t": "Your Social Security record comes from work covered by US Social Security, not from filing returns. Filing from abroad keeps you compliant; it does not earn credits. Self-employed citizens abroad should check whether US self-employment tax applies.",
+    "s": "https://www.ssa.gov/international/"
+   },
+   {
+    "k": "info",
+    "w": "worked",
+    "h": "Foreign pensions no longer reduce US benefits",
+    "t": "The Social Security Fairness Act ended the Windfall Elimination Provision and Government Pension Offset for benefits from January 2024. If you held back from claiming because of them, you may now need to apply.",
+    "s": "https://www.ssa.gov/wep/"
+   }
+  ],
+  "DE": [
+   {
+    "k": "act",
+    "w": "left",
+    "h": "Voluntary contributions, or a refund for some non-EU nationals",
+    "t": "Germans can keep paying voluntary contributions from abroad. Some non-EU nationals who leave for good and cannot pay voluntarily may instead claim back their own share, 24 months after leaving. A refund wipes out those German years, so check what pension you would give up first.",
+    "s": "https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Allgemeine-Informationen/Wissenswertes-zur-Rente/FAQs/International/Erstattung.html"
+   }
+  ],
+  "FR": [
+   {
+    "k": "must",
+    "w": "pens",
+    "h": "Send a life certificate every year once retired abroad",
+    "t": "French pension funds can ask pensioners living abroad for proof of life each year, whatever their nationality. Use the free 'Mon certificat de vie' app or your info-retraite account. Miss the deadline and payment can be suspended.",
+    "s": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2543"
+   }
+  ],
+  "NL": [
+   {
+    "k": "act",
+    "w": "left",
+    "h": "Voluntary AOW insurance: apply within 1 year of leaving",
+    "t": "You stop building the Dutch state pension (AOW) when you live and work abroad, and lose 2% of it for each uninsured year. You can insure voluntarily if you apply within 1 year of leaving and were insured for at least 1 year.",
+    "s": "https://www.svb.nl/en/vv/living-working-outside-the-netherlands/conditions-for-voluntary-insurance"
+   }
+  ],
+  "ES": [
+   {
+    "k": "act",
+    "w": "cit",
+    "h": "Spanish nationals working abroad can pay into Spain",
+    "t": "The 'convenio especial para emigrantes' lets Spanish nationals working in any country pay into the Spanish system for retirement, disability and survivors' cover. It starts the month after you apply.",
+    "s": "https://portal.seg-social.gob.es/wps/portal/importass/importass/solicitudes/8ce_emigrantes"
+   }
+  ],
+  "IT": [
+   {
+    "k": "must",
+    "w": "cit",
+    "h": "Register with AIRE if you live abroad for over 12 months",
+    "t": "Italian citizens who move abroad for more than 12 months must register with AIRE (the register of Italians resident abroad) at their consulate within 90 days of arriving. Shorter stays and seasonal work are exempt.",
+    "s": "https://www.esteri.it/it/servizi-consolari-e-visti/italiani-all-estero/aire_0"
+   }
+  ],
+  "CH": [
+   {
+    "k": "must",
+    "w": "left",
+    "h": "Move your occupational pension (2nd pillar) when you leave",
+    "t": "Tell your pension fund where to send your vested benefits, normally to a vested benefits account. If you do nothing it goes to the Substitute Occupational Benefit Institution. Moving to the EU or EFTA, the mandatory part usually stays blocked until retirement age; the rest can be paid out.",
+    "s": "https://www.ch.ch/en/work/old-age-pension/2nd-pillar"
+   },
+   {
+    "k": "act",
+    "w": "left",
+    "h": "Voluntary AHV/AVS if you move outside the EU/EFTA",
+    "t": "Swiss, EU and EFTA nationals who move outside the EU/EFTA can join the voluntary scheme if they were insured for 5 consecutive years just before leaving. Apply within 12 months of leaving compulsory insurance.",
+    "s": "https://www.zas.admin.ch/zas/en/home/particuliers/cotiser-a-l-avs-ai-facultative/adherer-a-l-assurance-facultative.html"
+   }
+  ],
+  "AU": [
+   {
+    "k": "act",
+    "w": "left",
+    "h": "Claim your super after a temporary visa (DASP)",
+    "t": "If you worked on a temporary visa, you can claim your super once you have left and your visa has ended. After 6 months your fund sends it to the ATO as unclaimed super; you can still claim it from the ATO.",
+    "s": "https://www.ato.gov.au/individuals/super/temporary-residents-and-superannuation/departing-australia-superannuation-payment-dasp/"
+   }
+  ],
+  "CA": [
+   {
+    "k": "info",
+    "w": "pens",
+    "h": "Old Age Security abroad needs 20 years of residence",
+    "t": "The CPP pension is paid worldwide. The OAS pension is paid outside Canada only if you lived in Canada for 20 years after age 18; a social security agreement can help you count time elsewhere.",
+    "s": "https://www.canada.ca/en/services/benefits/publicpensions/international/qualify.html"
+   }
+  ],
+  "PL": [
+   {
+    "k": "must",
+    "w": "pens",
+    "h": "Return the ZUS life statement when retired abroad",
+    "t": "ZUS periodically sends pensioners living abroad a form (EMRG) to sign, with the signature confirmed by a local authority or a Polish consulate. Report changes of address, country or bank account too.",
+    "s": "https://www.zus.pl/web/guest/swiadczenia/emerytury-i-renty-dla-osob-pracujacych/zamieszkalych-za-granica/kontrola-uprawnien-do-swiadczen-osob-zamieszkalych-za-granica"
+   }
+  ]
  }
 }
