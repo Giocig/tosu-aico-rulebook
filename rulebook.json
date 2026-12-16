@@ -1,8 +1,8 @@
 {
-  "version": "2026.12.09",
-  "verified": "2026-12-09",
+  "version": "2026.12.16",
+  "verified": "2026-12-16",
   "verifiedBy": "Tosú Advisory",
-  "nextReview": "2026-12-16",
+  "nextReview": "2026-12-23",
   "sources": {
     "aiact": {
       "name": "EU AI Act — Regulation (EU) 2024/1689 (EUR-Lex)",
@@ -140,7 +140,7 @@
   "watch": [
     {
       "date": "2026-12-02",
-      "title": "Government approved publication of the National Cyber Security Bill 2026, which will transpose NIS2 and put the NCSC on a statutory footing (12 sectoral authorities, led by the NCSC). Ireland has not yet transposed NIS2: the Bill must still pass the Oireachtas. The NCSC's July 2026 board guidance shows what will be expected.",
+      "title": "The National Cyber Security Bill 2026 has been initiated in the Oireachtas (Bill No. 120 of 2026), following Government approval in December 2026. It will transpose NIS2 and put the NCSC on a statutory footing (12 sectoral authorities, led by the NCSC). Ireland has not yet transposed NIS2: the Bill must still be passed, signed and commenced. The NCSC's July 2026 board guidance shows what will be expected.",
       "source": "ie-ncsbill"
     },
     {
@@ -155,7 +155,7 @@
     },
     {
       "date": "2025-11-19",
-      "title": "The wider Digital Omnibus also proposes changes to GDPR, ePrivacy and NIS2. Those parts are still proposals — monitor.",
+      "title": "The wider Digital Omnibus also proposes changes to GDPR, ePrivacy and NIS2. Those parts are still proposals: the Council agreed its negotiating mandate on 21 October 2026, and Parliament is not expected to vote on its mandate until spring 2027 — monitor.",
       "source": "ec-ai"
     }
   ],
@@ -342,7 +342,7 @@
       "source": "ncsc",
       "priority": "medium",
       "title": "Include AI vendors in supply-chain security",
-      "action": "Treat this AI vendor as an ICT supplier in your NIS2 risk management: assess its security and record it. (Irish transposition is pending: the National Cyber Security Bill 2026 was approved for publication in December 2026 but is not yet law. NCSC guidance applies now as best practice.)"
+      "action": "Treat this AI vendor as an ICT supplier in your NIS2 risk management: assess its security and record it. (Irish transposition is pending: the National Cyber Security Bill 2026 is before the Oireachtas as Bill No. 120 of 2026 but is not yet law. NCSC guidance applies now as best practice.)"
     },
     "NIS2-MGMT": {
       "law": "NIS2",
