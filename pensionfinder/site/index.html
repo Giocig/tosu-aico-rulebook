@@ -192,9 +192,40 @@ textarea{width:100%;min-height:360px;padding:12px;border:1px solid var(--line);b
 .lsel{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .lsel select{min-height:44px;border:1px solid var(--line);border-radius:6px;padding:0 8px;background:var(--bg)}
 </style>
+<style>
+.trk-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:14px 0 22px}
+@media(max-width:720px){.trk-sum{grid-template-columns:minmax(0,1fr)}}
+.mtr b{font-family:"Source Serif 4",Georgia,serif;font-size:28px;color:var(--ink)}.mtr span{font-size:14px;color:var(--mut);margin-left:6px}
+.tbar{height:8px;border-radius:4px;background:var(--pan);overflow:hidden;margin-top:6px}.tbar i{display:block;height:100%;background:var(--navy);border-radius:4px}
+.trk{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.trow{display:grid;grid-template-columns:minmax(140px,1.1fr) minmax(0,4fr) auto;gap:14px;align-items:center;padding:14px 16px;border-top:1px solid var(--line)}
+.trow:first-child{border-top:0}.tc b{display:block;font-size:16px}.tc span{font-size:13px;color:var(--mut)}
+@media(max-width:820px){.trow{grid-template-columns:minmax(0,1fr) auto}.trow .stp{grid-column:1/-1;grid-row:2}}
+.stp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.stp li{position:relative;padding:22px 6px 0;font-size:13px;font-weight:600;color:var(--mut)}
+.stp li::before{content:"";position:absolute;top:4px;left:6px;width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--bg);z-index:1}
+.stp li::after{content:"";position:absolute;top:11px;left:20px;right:-6px;height:2px;background:var(--line)}
+.stp li:last-child::after{display:none}
+.stp li small{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.35}
+.stp li.done{color:var(--ink)}.stp li.done::before{background:var(--navy);border-color:var(--navy)}.stp li.done::after{background:var(--navy)}
+.stp li.wait::before{border-color:var(--gold);background:var(--gold)}.stp li.wait{color:var(--ink)}
+.stp li.ok::before{background:var(--ok);border-color:var(--ok)}.stp li.warn::before{background:var(--warn);border-color:var(--warn)}.stp li.bad::before{background:#b42318;border-color:#b42318}
+.stp li.now{color:var(--ink)}.stp li.now::before{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,146,74,.25)}
+.mb{display:flex;gap:2px;height:6px;margin-top:4px;max-width:120px}.mb i{display:block;height:100%;border-radius:3px}
+.ted{grid-column:1/-1;background:var(--pan);border-radius:8px;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.ted label{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-bottom:3px}.ted input,.ted select{width:100%;min-height:40px;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.ted .yr{display:flex;gap:6px}.ted .full{grid-column:1/-1}
+.tlink{background:none;border:0;padding:0;min-height:0;color:var(--navy);text-decoration:underline;font:inherit;font-size:12.5px;cursor:pointer}
+</style>
+<section class="band" id="tracker"><div class="wrap">
+  <h2>Your tracker</h2>
+  <p class="lead" style="margin:0">Follow each country from first contact to a confirmed record. Press <b>Update</b> as things happen; it stays in this browser.</p>
+  <div class="trk-sum" id="tsum"></div>
+  <div class="trk" id="trk"></div>
+</div></section>
 <section class="band"><div class="wrap two">
   <div>
-    <h2>Your action plan</h2>
+    <h2>General steps</h2>
     <ol class="plan" id="plan"></ol>
   </div>
   <div>
@@ -406,8 +437,51 @@ function profOpts(sel,none){return `<option value="">${none}</option>`+Object.ke
 function drawProf(){$('pc1').innerHTML=profOpts(PROF.c[0]||'','Choose…');$('pc2').innerHTML=profOpts(PROF.c[1]||'','None');$('plv').innerHTML=profOpts(PROF.l,'Choose…')}
 ['pc1','pc2','plv'].forEach(id=>$(id).addEventListener('change',()=>{PROF={c:[$('pc1').value,$('pc2').value].filter(Boolean),l:$('plv').value};saveProf();render()}));
 function citCards(keys){return PROF.c.filter(k=>!keys.includes(k)).map(k=>{const h=obHtml(k,false,'Because of your citizenship');return h?`<article class="card"><header><h3>${esc(C[k].n)}</h3><span class="yrs">Citizen</span></header><span class="tag na">No work entered here</span><p>You didn't enter work in ${esc(C[k].n)}, but as a citizen these apply to you.</p>${h}</article>`:''}).join('')}
+/* ===== Tracker: contact → response → record check → next step ===== */
+const TK='tosu-pf-tracker';let TR={};try{TR=JSON.parse(localStorage.getItem(TK)||'{}')}catch(e){}
+const saveTR=()=>{try{localStorage.setItem(TK,JSON.stringify(TR))}catch(e){}};
+const VIA={email:'email',form:'online form',post:'post',phone:'phone',visit:'in person'};
+const dShort=d=>{const x=new Date(d+'T12:00:00Z');return isNaN(x)?'':x.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})};
+const wks=d=>Math.max(0,Math.floor((Date.now()-new Date(d+'T12:00:00Z'))/6048e5));
+let OPEN_ED=null;
+function trState(k,entered){const t=TR[k]||{};const conf=(t.cy!=null&&t.cy!==''||t.cm!=null&&t.cm!=='')?(+t.cy||0)*12+(+t.cm||0):null;
+  let s1,s2,s3,s4,lvl='';const diff=conf==null?null:entered-conf;
+  s1=t.sent?['done',`${dShort(t.sent)} · ${VIA[t.via]||'sent'}`]:['now','Not yet'];
+  if(!t.sent)s2=['','—'];else if(t.resp)s2=['done',`${dShort(t.resp)}`];else s2=[wks(t.sent)>=8?'warn':'wait',`Waiting ${wks(t.sent)} wk${wks(t.sent)===1?'':'s'}`];
+  if(conf==null)s3=[t.resp?'now':'',t.resp?'Enter what they confirmed':'—'];
+  else if(Math.abs(diff)<=1)s3=['ok','Match'],lvl='ok';
+  else if(diff>1)s3=[diff/entered>0.2?'bad':'warn',`${fy(diff)} missing`],lvl=diff/entered>0.2?'bad':'warn';
+  else s3=['warn',`${fy(-diff)} more than entered`],lvl='warn';
+  if(!t.sent)s4=['now',C[k].dl?'Deadline: act first':'Send your request'];
+  else if(!t.resp)s4=wks(t.sent)>=8?['warn','Chase: no reply in 8+ weeks']:['wait','Chase if no reply by '+dShort(new Date(new Date(t.sent+'T12:00:00Z').getTime()+56*864e5).toISOString().slice(0,10))];
+  else if(conf==null)s4=['now','Compare their record with yours'];
+  else if(lvl==='ok')s4=['ok','Done: keep the record safe'];
+  else if(diff>1)s4=[lvl,'Query the gap with payslips or contracts'];
+  else s4=['warn','Check your dates against theirs'];
+  return {t,conf,diff,steps:[s1,s2,s3,s4],lvl};}
+function renderTracker(keys,per,ok){const ks=keys.filter(ok);
+  if(!ks.length){$('tsum').innerHTML='';$('trk').innerHTML='<p class="note" style="padding:16px">Add your countries above to start tracking.</p>';return}
+  const st=ks.map(k=>trState(k,per[k].m));const n=ks.length;
+  const c1=st.filter(x=>x.t.sent).length,c2=st.filter(x=>x.t.resp).length,c3=st.filter(x=>x.lvl==='ok').length;
+  const m=(v,l)=>`<div class="mtr"><b>${v}/${n}</b><span>${l}</span><div class="tbar"><i style="width:${n?v/n*100:0}%"></i></div></div>`;
+  $('tsum').innerHTML=m(c1,'contacted')+m(c2,'replied')+m(c3,'records confirmed');
+  const names=['Contacted','Response','Record check','Next step'];
+  $('trk').innerHTML=ks.map((k,i)=>{const x=st[i],t=x.t,e=per[k].m;
+    const mbar=x.conf==null?'':`<span class="mb" title="Entered ${fy(e)} · confirmed ${fy(x.conf)}"><i style="width:${Math.min(e,x.conf)/Math.max(e,x.conf,1)*100}%;background:var(--${x.lvl==='ok'?'ok':'navy'})"></i>${x.diff>1?`<i style="width:${x.diff/Math.max(e,1)*100}%;background:${x.lvl==='bad'?'#b42318':'var(--warn)'}"></i>`:''}</span>`;
+    const steps=x.steps.map(([cls,txt],j)=>`<li class="${cls}">${names[j]}<small>${esc(txt)}${j===2?mbar:''}${j===3&&!t.sent?` <button class="tlink" data-letter="${k}">Use the letter</button>`:''}</small></li>`).join('');
+    const ed=OPEN_ED===k?`<div class="ted" data-k="${k}">
+      <div><label>Request sent on</label><input type="date" data-f="sent" value="${esc(t.sent||'')}"></div>
+      <div><label>Sent by</label><select data-f="via">${['','email','form','post','phone','visit'].map(v=>`<option value="${v}"${(t.via||'')===v?' selected':''}>${v?VIA[v]:'Choose…'}</option>`).join('')}</select></div>
+      <div><label>Reply received on</label><input type="date" data-f="resp" value="${esc(t.resp||'')}"></div>
+      <div><label>They confirmed (years · months)</label><div class="yr"><input type="number" min="0" max="60" data-f="cy" value="${esc(t.cy??'')}" placeholder="yrs"><input type="number" min="0" max="11" data-f="cm" value="${esc(t.cm??'')}" placeholder="mo"></div></div>
+      <div class="full"><label>Notes (reference number, who you spoke to)</label><input data-f="note" value="${esc(t.note||'')}"></div></div>`:'';
+    return `<div class="trow"><div class="tc"><b>${esc(C[k].n)}</b><span>You entered ${fy(e)}</span>${t.note?`<span>${esc(t.note)}</span>`:''}</div><ol class="stp">${steps}</ol><button data-ed="${k}">${OPEN_ED===k?'Done':'Update'}</button>${ed}</div>`}).join('');}
+$('trk').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(b){OPEN_ED=OPEN_ED===b.dataset.ed?null:b.dataset.ed;render();return}
+  const l=e.target.closest('[data-letter]');if(l){$('lto').value=l.dataset.letter;$('lto').dispatchEvent(new Event('change'));$('letter').scrollIntoView({behavior:'smooth',block:'center'})}});
+$('trk').addEventListener('change',e=>{const f=e.target.dataset.f,box=e.target.closest('.ted');if(!f||!box)return;const k=box.dataset.k;(TR[k]=TR[k]||{})[f]=e.target.value;saveTR();
+  const pos=e.target.dataset.f;render();const el=document.querySelector(`.ted[data-k="${k}"] [data-f="${pos}"]`);if(el)el.focus()});
 function render(){
-  const per=calc(),keys=Object.keys(per),open=k=>full()||k===keys[0],ukeys=keys.filter(open);accBar(keys.length);
+  const per=calc(),keys=Object.keys(per),open=k=>full()||k===keys[0],ukeys=keys.filter(open);accBar(keys.length);renderTracker(keys,per,open);
   const tot=keys.reduce((s,k)=>s+per[k].m,0),pay=keys.filter(k=>isEur(k)?per[k].m>=12:C[k].g!=='ot'&&verdict(k,keys,per)[0]==='ok').length;
   $('sum').innerHTML=`<div><strong>${keys.length}</strong><span>countries with a record</span></div><div><strong>${Math.floor(tot/12)}</strong><span>years of work entered</span></div><div><strong>${pay}</strong><span>countries where your time should count</span></div>`;
   const all=rows.map(r=>[mi(r[1]),mi(r[2])]).filter(p=>p[0]!=null&&p[1]!=null&&p[1]>=p[0]);
@@ -527,12 +601,13 @@ function update(){save();render()}
 $('rows').addEventListener('change',e=>{const t=e.target;if(t.dataset.i==null)return;rows[+t.dataset.i][+t.dataset.f]=t.value;isSample=false;$('sampleNote').textContent='What you enter stays in this browser only.';update()});
 $('rows').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;rows.splice(+d.dataset.del,1);if(!rows.length)rows.push(['IE','','']);drawRows();update()});
 $('add').onclick=()=>{const last=rows[rows.length-1];let f='';const m=last&&mi(last[2]);if(m!=null){const n=m+1;f=`${Math.floor(n/12)}-${String(n%12+1).padStart(2,'0')}`}rows.push(['DE',f,'']);isSample=false;drawRows();update();$('c'+(rows.length-1)).focus()};
-$('clear').onclick=()=>{rows=[['IE','','']];isSample=false;PROF={c:[],l:''};saveProf();drawProf();drawRows();update()};
+$('clear').onclick=()=>{rows=[['IE','','']];isSample=false;PROF={c:[],l:''};saveProf();TR={};saveTR();drawProf();drawRows();update()};
 $('sample').onclick=()=>{rows=SAMPLE.map(r=>r.slice());isSample=true;PROF={c:['IE','US'],l:'IE'};saveProf();drawProf();drawRows();update()};
 $('lto').onchange=()=>{$('llang').value='';langs();letter()};
 $('llang').onchange=letter;
 $('copy').onclick=async()=>{const t=$('letter').value;try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied'}catch(e){$('letter').select();$('copied').textContent='Press Ctrl/Cmd+C to copy'}setTimeout(()=>$('copied').textContent='',2500)};
-if(isSample&&!PROF.c.length&&!PROF.l)PROF={c:['IE','US'],l:'IE'};drawProf();drawRows();render();
+if(isSample&&!PROF.c.length&&!PROF.l)PROF={c:['IE','US'],l:'IE'};
+if(isSample&&!Object.keys(TR).length)TR={IE:{sent:'2026-10-06',via:'email',resp:'2026-11-02',cy:'14',cm:'10'},UK:{sent:'2026-10-13',via:'form'},US:{sent:'2026-11-03',via:'post',resp:'2026-12-01',cy:'3',cm:'11'}};drawProf();drawRows();render();
 /* Interest form (Netlify Forms; falls back to email) */
 document.querySelectorAll('#help .offer .cta').forEach(b=>b.onclick=()=>{const f=$('hf');f.hidden=false;$('hs').value=b.dataset.svc;$('hmsg').textContent='';f.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('hn').focus(),300)});
 $('hx').onclick=()=>{$('hf').hidden=true};
