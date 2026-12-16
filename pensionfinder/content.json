@@ -6,6 +6,10 @@
  "notices": [],
  "changelog": [
   {
+   "date": "2026-12-16",
+   "summary": "Romania added: who holds your record, how to find your Pillar II private pension, contact route and a request letter in Romanian. Romania's agreements with Canada, Korea and the United States (in force since 1 September 2026) are included."
+  },
+  {
    "date": "2026-12-14",
    "summary": "New: obligations and time limits that can affect your pension, for 12 countries, including US tax filing for citizens abroad and voluntary contribution deadlines. Add your citizenship and where you live to see them."
   },
@@ -350,6 +354,16 @@
    "t": "Check whether that country has a social security agreement with the countries where you will claim.",
    "id": "Local social security number",
    "min": "that country's own rules"
+  },
+  "RO": {
+   "n": "Romania",
+   "b": "Casa Națională de Pensii Publice (CNPP), through the county pension office (casa teritorială de pensii) for your last Romanian address",
+   "u": "https://www.cnpp.ro",
+   "a": "Adeverință privind stagiul de cotizare (contribution record) for work since 1 April 2001; for earlier years your carnet de muncă (work booklet), which you may need to collect from the local Labour Inspectorate (ITM)",
+   "t": "Mandatory private pensions (Pillar II): the financial regulator ASF shows which fund holds yours from your name and CNP.",
+   "tn": "ASF: Află la ce fond de pensii ești",
+   "tu": "https://data.asfromania.ro/scr/adeziuniFP",
+   "id": "CNP (Cod Numeric Personal)"
   }
  },
  "contacts": {
@@ -581,21 +595,29 @@
   "OT": {
    "m": "p",
    "w": "That country's social security body"
+  },
+  "RO": {
+   "m": "p",
+   "w": "CNPP, International Relations Directorate (Direcția Relații Internaționale)",
+   "p": "+40 21 316 94 08",
+   "a": "Casa Națională de Pensii Publice, Strada Latină nr. 8, sector 2, București, Romania",
+   "x": "The record itself is issued by the county pension office for your last Romanian address; with a Romanian login you can also view it in a personal account on cnpp.ro"
   }
  },
  "agreements": {
-  "US": "CH BE NO CA UK SE ES FR PT NL AT FI IE LU GR KR CL AU JP DK CZ PL BR IT DE",
-  "CA": "AR AU AT BE BR CL CZ DK FI FR DE GR IN IE IT JP KR LU MX NL NZ NO PL PT ES SE CH UK US",
+  "US": "CH BE NO CA UK SE ES FR PT NL AT FI IE LU GR KR CL AU JP DK CZ PL BR IT DE RO",
+  "CA": "AR AU AT BE BR CL CZ DK FI FR DE GR IN IE IT JP KR LU MX NL NZ NO PL PT ES SE CH UK US RO",
   "AU": "IN JP KR NZ AT BE CZ DK FI DE GR IE IT NL NO PL PT ES CH CA US CL",
   "JP": "DE US BE FR CA AU NL CZ ES IE BR CH IN LU FI SE AT",
-  "KR": "CA US DE FR AU CZ IE BE PL AT DK IN ES SE BR FI LU NZ",
+  "KR": "CA US DE FR AU CZ IE BE PL AT DK IN ES SE BR FI LU NZ RO",
   "BR": "DE AT BE CA CL KR ES US FR GR IN IT JP LU PT CZ CH AR CO",
   "MX": "ES CA",
   "AR": "BE CL CO ES FR GR IT LU PT BR CA",
   "CL": "DE AT BE DK FI FR LU NL NO ES SE CH UK PT US CA AU KR AR BR CO",
   "CO": "ES PT AR CL BR",
   "NZ": "AU CA DK GR IE NL KR UK",
-  "IN": "BE FR CH LU NL DK CZ KR NO DE FI CA JP SE AT PT AU BR"
+  "IN": "BE FR CH LU NL DK CZ KR NO DE FI CA JP SE AT PT AU BR",
+  "RO": "CA KR US"
  },
  "obligations": {
   "IE": [
