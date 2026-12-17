@@ -1,10 +1,14 @@
 {
- "version": "2026.12.14",
+ "version": "2026.12.17",
  "verified": "2026-12-14",
  "verifiedBy": "Tosú Advisory",
- "nextReview": "2026-12-17",
+ "nextReview": "2026-12-24",
  "notices": [],
  "changelog": [
+  {
+   "date": "2026-12-17",
+   "summary": "United Kingdom: deadline added for people already paying voluntary National Insurance from abroad. If you applied by 5 April 2026 for 2024-25 or 2025-26, pay those contributions and apply for Class 3 for 2026-27 by 5 April 2027 to keep the old 3-year test."
+  },
   {
    "date": "2026-12-16",
    "summary": "Romania added: who holds your record, how to find your Pillar II private pension, contact route and a request letter in Romanian. Romania's agreements with Canada, Korea and the United States (in force since 1 September 2026) are included."
@@ -634,7 +638,7 @@
     "k": "act",
     "w": "left",
     "h": "Voluntary National Insurance from abroad: rules tightened in April 2026",
-    "t": "From 6 April 2026 you can only pay Class 3 (not Class 2) voluntary contributions for time abroad, and new applicants need 10 years in a row living in the UK or 10 years of qualifying contributions. Gaps in earlier years may still be filled under the old rules, so check your record soon.",
+    "t": "From 6 April 2026 you can only pay Class 3 (not Class 2) voluntary contributions for time abroad, and new applicants need 10 years in a row living in the UK or 10 years of qualifying contributions. If you applied by 5 April 2026 to pay for 2024-25 or 2025-26, you can keep the old 3-year test only if you pay those contributions and apply for Class 3 for 2026-27, both by 5 April 2027. Gaps in earlier years may still be filled under the old rules, so check your record soon.",
     "s": "https://www.gov.uk/voluntary-national-insurance-contributions/if-you-live-or-work-abroad"
    },
    {
