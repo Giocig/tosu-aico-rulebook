@@ -1,10 +1,34 @@
 {
- "version": "2026.12.17",
- "verified": "2026-12-14",
+ "version": "2026.12.17.1",
+ "verified": "2026-12-17",
  "verifiedBy": "Tosú Advisory",
  "nextReview": "2026-12-24",
  "notices": [],
  "changelog": [
+  {
+   "date": "2026-12-17",
+   "summary": "Belgium: the Federal Pensions Service now points questions to its online contact form, and its phone number is +32 2 225 17 65. Use the form instead of email."
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "South Korea and Argentina: their social security agreement, in force since February 2025, is now included. If you worked in both countries, your periods can be added together to help you qualify."
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "United States: wording corrected on filing from abroad. The automatic 2-month extension covers both filing and paying; the further 4-month extension covers filing only."
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "Romania: phone number for the international pensions team updated to +40 21 311 80 47. Call Monday to Friday, 10:00 to 12:00 Romanian time."
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "Germany: general questions about work abroad now go to 5000-webmail@drv-bund.de. Send anything personal through the online services."
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "Links updated for Czechia's pension office, Italy's AIRE register, the EU rules and Canada's list of agreements. No action needed."
+  },
   {
    "date": "2026-12-17",
    "summary": "United Kingdom: deadline added for people already paying voluntary National Insurance from abroad. If you applied by 5 April 2026 for 2024-25 or 2025-26, pay those contributions and apply for Class 3 for 2026-27 by 5 April 2027 to keep the old 3-year test."
@@ -27,9 +51,9 @@
   }
  ],
  "sources": {
-  "eu": "https://ec.europa.eu/social/main.jsp?catId=849",
+  "eu": "https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination_en",
   "ssa": "https://www.ssa.gov/international/status.html",
-  "canada": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/agreements.html",
+  "canada": "https://www.canada.ca/en/services/benefits/publicpensions/international/agreements.html",
   "australia": "https://www.dss.gov.au/international-social-security-agreements",
   "japan": "https://www.nenkin.go.jp/international/agreement/status.html",
   "korea": "https://www.nps.or.kr",
@@ -199,7 +223,7 @@
   "CZ": {
    "n": "Czechia",
    "b": "ČSSZ (ePortál)",
-   "u": "https://www.cssz.cz",
+   "u": "https://www.cssz.gov.cz",
    "a": "Informativní osobní list důchodového pojištění (IOLDP), or the \"Moje konto\" overview on ePortál",
    "t": "Ask your bank or provider about any supplementary savings.",
    "id": "Birth number (rodné číslo)"
@@ -392,7 +416,7 @@
    "f": "https://www.deutsche-rentenversicherung.de/Bund/DE/Beratung-und-Kontakt/kommunikation_internationale_aufgaben.html",
    "w": "DRV online services / contact form",
    "a": "Deutsche Rentenversicherung Bund, 10704 Berlin",
-   "x": "meinefrage@drv-bund.de takes general questions only, never with your insurance number"
+   "x": "5000-webmail@drv-bund.de takes general questions about foreign matters only; send personal matters through the online services"
   },
   "FR": {
    "m": "f",
@@ -411,10 +435,10 @@
    "x": "SVB does not accept email: it says email is not secure enough"
   },
   "BE": {
-   "m": "e",
-   "e": "info@sfpd.fgov.be",
+   "m": "f",
+   "f": "https://www.sfpd.fgov.be/en/contact-form",
    "w": "Federal Pensions Service",
-   "p": "+32 78 15 17 65",
+   "p": "+32 2 225 17 65 (Mon to Fri, 8:30 to 12:00)",
    "a": "Federal Pensions Service, Tour du Midi, Esplanade de l'Europe 1, 1060 Brussels",
    "x": "Self-employed periods: INASTI, info@rsvz-inasti.fgov.be"
   },
@@ -603,7 +627,7 @@
   "RO": {
    "m": "p",
    "w": "CNPP, International Relations Directorate (Direcția Relații Internaționale)",
-   "p": "+40 21 316 94 08",
+   "p": "+40 21 311 80 47 (Mon to Fri, 10:00 to 12:00)",
    "a": "Casa Națională de Pensii Publice, Strada Latină nr. 8, sector 2, București, Romania",
    "x": "The record itself is issued by the county pension office for your last Romanian address; with a Romanian login you can also view it in a personal account on cnpp.ro"
   }
@@ -613,10 +637,10 @@
   "CA": "AR AU AT BE BR CL CZ DK FI FR DE GR IN IE IT JP KR LU MX NL NZ NO PL PT ES SE CH UK US RO",
   "AU": "IN JP KR NZ AT BE CZ DK FI DE GR IE IT NL NO PL PT ES CH CA US CL",
   "JP": "DE US BE FR CA AU NL CZ ES IE BR CH IN LU FI SE AT",
-  "KR": "CA US DE FR AU CZ IE BE PL AT DK IN ES SE BR FI LU NZ RO",
+  "KR": "CA US DE FR AU CZ IE BE PL AT DK IN ES SE BR FI LU NZ RO AR",
   "BR": "DE AT BE CA CL KR ES US FR GR IN IT JP LU PT CZ CH AR CO",
   "MX": "ES CA",
-  "AR": "BE CL CO ES FR GR IT LU PT BR CA",
+  "AR": "BE CL CO ES FR GR IT LU PT BR CA KR",
   "CL": "DE AT BE DK FI FR LU NL NO ES SE CH UK PT US CA AU KR AR BR CO",
   "CO": "ES PT AR CL BR",
   "NZ": "AU CA DK GR IE NL KR UK",
@@ -654,7 +678,7 @@
     "k": "must",
     "w": "cit",
     "h": "File a US tax return every year, wherever you live",
-    "t": "US citizens file on their worldwide income even when living abroad. Reliefs such as the foreign earned income exclusion and foreign tax credit only apply if you file. Living abroad gives an automatic 2-month extension to file, not to pay.",
+    "t": "US citizens file on their worldwide income even when living abroad. Reliefs such as the foreign earned income exclusion and foreign tax credit only apply if you file. Living and working abroad can give an automatic 2-month extension to file and pay; a further 4-month extension (Form 4868) covers filing only, with interest on unpaid tax.",
     "s": "https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-residents-abroad-filing-requirements"
    },
    {
@@ -721,7 +745,7 @@
     "w": "cit",
     "h": "Register with AIRE if you live abroad for over 12 months",
     "t": "Italian citizens who move abroad for more than 12 months must register with AIRE (the register of Italians resident abroad) at their consulate within 90 days of arriving. Shorter stays and seasonal work are exempt.",
-    "s": "https://www.esteri.it/it/servizi-consolari-e-visti/italiani-all-estero/aire_0"
+    "s": "https://www.esteri.it/it/servizi-opportunita/italiani-all-estero/aire_0/"
    }
   ],
   "CH": [
