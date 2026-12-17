@@ -1,10 +1,18 @@
 {
- "version": "2026.12.17.1",
+ "version": "2026.12.17.2",
  "verified": "2026-12-17",
  "verifiedBy": "Tosú Advisory",
  "nextReview": "2026-12-24",
  "notices": [],
  "changelog": [
+  {
+   "date": "2026-12-17",
+   "summary": "United Kingdom: deadline added for people already paying voluntary National Insurance from abroad. If you applied by 5 April 2026 for 2024-25 or 2025-26, pay those contributions and apply for Class 3 for 2026-27 by 5 April 2027 to keep the old 3-year test."
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "United States: wording corrected on filing from abroad. The automatic 2-month extension covers both filing and paying; the further 4-month extension covers filing only."
+  },
   {
    "date": "2026-12-17",
    "summary": "Belgium: the Federal Pensions Service now points questions to its online contact form, and its phone number is +32 2 225 17 65. Use the form instead of email."
@@ -15,23 +23,7 @@
   },
   {
    "date": "2026-12-17",
-   "summary": "United States: wording corrected on filing from abroad. The automatic 2-month extension covers both filing and paying; the further 4-month extension covers filing only."
-  },
-  {
-   "date": "2026-12-17",
-   "summary": "Romania: phone number for the international pensions team updated to +40 21 311 80 47. Call Monday to Friday, 10:00 to 12:00 Romanian time."
-  },
-  {
-   "date": "2026-12-17",
-   "summary": "Germany: general questions about work abroad now go to 5000-webmail@drv-bund.de. Send anything personal through the online services."
-  },
-  {
-   "date": "2026-12-17",
-   "summary": "Links updated for Czechia's pension office, Italy's AIRE register, the EU rules and Canada's list of agreements. No action needed."
-  },
-  {
-   "date": "2026-12-17",
-   "summary": "United Kingdom: deadline added for people already paying voluntary National Insurance from abroad. If you applied by 5 April 2026 for 2024-25 or 2025-26, pay those contributions and apply for Class 3 for 2026-27 by 5 April 2027 to keep the old 3-year test."
+   "summary": "Contact details and links updated: Romania's international pensions team is now on +40 21 311 80 47, and Germany takes general questions about work abroad at 5000-webmail@drv-bund.de (send anything personal through its online services). Links also updated for Czechia's pension office, Italy's AIRE register, the EU rules and Canada's list of agreements."
   },
   {
    "date": "2026-12-16",
