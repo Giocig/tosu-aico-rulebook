@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tosú Spend Check: AI and software</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="An interactive tool that reviews everything a company pays for in software, including AI. You list each tool or subscription with its cost, seats and contract dates, choose cancel, reduce, renegotiate or keep, and it builds a client report with savings and notice deadlines. Navy and gold on cream, with a live summary panel. Also known as a software spend audit, licence review or SaaS savings calculator.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap');
+:root{color-scheme:light;
+  --ink:#141A26;--paper:#F7F3EA;--panel:#090B12;--sheet:#FFFDF8;
+  --navy:#1E2738;--gold:#A8752F;--goldtext:#8A5E22;--rust:#97402A;--good:#1F6B47;
+  --line:#E3DAC7;--field:#B9AD95;--muted:#625C50;--soft:#F3EADA;
+  --sans:'DM Sans',system-ui,-apple-system,sans-serif;
+  --serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.15}
+p{margin:0 0 1em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+
+.masthead{background:var(--panel);padding:18px 40px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.1;background:linear-gradient(180deg,#FDE7CB,#B9813F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.masthead small{display:block;font-size:13px;color:#BEB8B0;margin-top:3px}
+.mtools{display:flex;gap:8px;flex-wrap:wrap}
+.mtools button{background:transparent;border:1px solid #454C61;color:#F3E6CF;border-radius:2px;padding:9px 13px;font-size:14px;min-height:42px}
+.mtools button:hover{border-color:#D9A55B}
+
+.shell{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 82px)}
+.docket{background:var(--panel);color:#F3E6CF;padding:24px 24px 40px;border-top:1px solid #232A3A}
+.docket .in{position:sticky;top:24px}
+.docket h2{color:#F6E7CF;font-size:21px}
+.docket .who{font-size:14px;color:#BEB8B0;margin:4px 0 18px;padding-bottom:14px;border-bottom:1px solid #232A3A;overflow-wrap:anywhere}
+.docket .big{font-family:var(--serif);font-weight:600;font-size:42px;line-height:1;color:#F6E7CF}
+.docket .bigk{font-size:14px;color:#BEB8B0;margin:5px 0 18px}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px solid #1C2333}
+.kv span:first-child{color:#BEB8B0}.kv span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.docket h3{font-size:18px;color:#F6E7CF;margin:22px 0 8px}
+.flag{font-size:14px;color:#F0CFA0;border-left:2px solid #D9A55B;padding:1px 0 1px 10px;margin-bottom:9px}
+.flag.stop{color:#F4BEAC;border-color:#E0795B}
+.flag.ok{color:#A9D6B8;border-color:#5FA57C}
+
+.main{padding:26px 44px 80px;max-width:940px}
+.rail{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.rail button{background:none;border:0;border-bottom:3px solid transparent;padding:11px 14px;color:var(--muted);min-height:44px}
+.rail button[aria-current]{border-color:var(--navy);color:var(--ink);font-weight:600}
+.lede{font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.15;margin-bottom:8px}
+.sub{color:var(--muted);max-width:64ch;margin-bottom:20px}
+.note{background:var(--soft);padding:12px 16px;font-size:15px;margin-bottom:20px}
+
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:2px;padding:22px 24px;margin-bottom:18px}
+.g2,.g3{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.f{display:flex;flex-direction:column;justify-content:flex-end}
+.f label{font-size:14px;color:var(--muted);margin-bottom:5px}
+.f input,.f select,.f textarea,.paste textarea{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--field);background:#fff;border-radius:2px}
+.f input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+textarea{resize:vertical;line-height:1.45}
+.wide{grid-column:1/-1}
+
+.btn{background:var(--navy);color:#F6E7CF;border:1px solid var(--navy);border-radius:2px;padding:10px 18px;font-weight:500;min-height:44px}
+.btn:hover{background:#11161F}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.small{padding:7px 13px;font-size:14px;min-height:40px}
+.btn.warn{border-color:var(--rust);color:var(--rust);background:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.top{margin-top:20px}
+
+details.tool{background:var(--sheet);border:1px solid var(--line);border-radius:2px;margin-bottom:10px}
+details.tool>summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) 112px 120px 18px;gap:12px;align-items:center}
+details.tool>summary::-webkit-details-marker{display:none}
+details.tool>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);justify-self:center;margin-top:-4px}
+details.tool[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.tn{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.15;overflow-wrap:anywhere}
+.tm{font-size:14px;color:var(--muted)}
+.tm.due{color:var(--rust);font-weight:500}
+.ts{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted)}
+.ts b{display:block;font-size:17px;color:var(--ink);font-weight:600}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:2px;border:1px solid currentColor;text-align:center;white-space:nowrap}
+.Cancel{color:var(--rust)}.Reduce{color:var(--goldtext)}.Renegotiate{color:#31527F}.Keep{color:var(--good)}.none{color:var(--muted)}
+.body{padding:18px;border-top:1px solid var(--line)}
+.sug{background:var(--soft);padding:13px 15px;margin:16px 0;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:15px}
+.sug div{flex:1 1 260px}
+.warns{font-size:14px;color:var(--rust);margin:10px 0 0;padding-left:18px}
+
+.paste{margin:16px 0 0}
+.paste textarea{min-height:130px;font-size:16px}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}.cat{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.cat b{display:block;font-weight:600;font-size:15px}.cat small{color:var(--muted);font-size:13.5px}label.none{font-size:14px;white-space:nowrap;display:flex;gap:6px;align-items:center;min-height:40px}label.none{flex:none}label.none input{flex:none;width:18px;height:18px;accent-color:var(--navy)}
+@media(max-width:640px){.cats{grid-template-columns:minmax(0,1fr)}}
+.empty{border:1px dashed var(--field);padding:30px 24px;text-align:center;color:var(--muted);margin-bottom:14px}
+
+.verdict{background:var(--sheet);border:1px solid var(--line);border-top:4px solid var(--navy);padding:26px;margin-bottom:18px}
+.verdict .conf{font-size:14px;font-weight:600;color:var(--goldtext);margin-bottom:12px}
+.verdict h1{font-size:38px;line-height:1.08;margin-bottom:10px;text-wrap:balance}
+.verdict p{margin:0;font-size:17px;max-width:64ch}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);background:var(--sheet);margin-bottom:28px}
+.tile{padding:15px 17px;border-left:1px solid var(--line)}.tile:first-child{border-left:0}
+.tile b{display:block;font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:14px;color:var(--muted)}
+.sec{margin:30px 0 12px;font-size:25px}
+.bar{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 78px;gap:12px;align-items:center;margin-bottom:9px;font-size:15px}
+.bar .tr{height:20px}.bar .tr i{display:block;height:100%;background:var(--gold);min-width:2px}
+.bar .tr i.later{background:var(--navy)}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.key{font-size:14px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap;margin:4px 0 0}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--gold)}.key i.later{background:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--sheet)}
+th{background:var(--navy);color:#F6E7CF;text-align:left;font-weight:500;font-size:14px}
+th,td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{display:block;color:var(--muted);font-size:14px}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:10px 0;border-bottom:1px solid var(--line)}
+.foot{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:34px;padding-top:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--panel);color:#F6E7CF;padding:11px 18px;border-radius:2px;font-size:15px;z-index:20;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 32px)}
+.toast button{background:none;border:0;color:#E5B873;text-decoration:underline;padding:6px}
+.ask{background:#FBEFE6;border:1px solid #DDB59F;padding:14px 18px;margin-bottom:20px}
+.ask p{margin:0 0 10px}
+
+@media(max-width:980px){
+  .masthead{padding:15px 20px}.shell{grid-template-columns:minmax(0,1fr)}
+  .docket{padding:16px 20px}.docket .in{position:static}
+  .docket h2,.docket .who,.docket .watch{display:none}
+  .docket .big{font-size:34px}.docket .bigk{margin-bottom:8px}
+  .main{padding:16px 20px 80px}
+}
+@media(max-width:640px){
+  .g2,.g3{grid-template-columns:minmax(0,1fr)}
+  .card{padding:18px 16px}.lede{font-size:27px}
+  .rail button{flex:1;padding:11px 6px}
+  details.tool>summary{grid-template-columns:minmax(0,1fr) auto 14px;padding:13px 14px}
+  details.tool>summary .ts{grid-column:1/-1;grid-row:2;text-align:left}
+  .ts b{display:inline;margin-right:5px}
+  .body{padding:16px 14px}
+  .verdict{padding:20px 18px}.verdict h1{font-size:30px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile:nth-child(3){border-left:0}.tile:nth-child(n+3){border-top:1px solid var(--line)}
+  .bar{grid-template-columns:minmax(0,1fr) auto}.bar .tr{grid-column:1/-1;grid-row:2;height:12px}
+  .stack thead{display:none}.stack tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .stack td,.stack td.n{display:block;border:0;padding:2px 0;text-align:left;white-space:normal}
+  .stack td[data-l]::before{content:attr(data-l) ": ";color:var(--muted)}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .masthead,.docket,.rail,.noprint,.toast{display:none!important}
+  .shell{display:block}.main{padding:0;max-width:none}
+  .verdict,.tiles,.bar,tr,li{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div><div class="mark">Tosú Spend Check</div><small>AI and software: what you pay for, what to stop paying for, and by when</small></div>
+  <div class="mtools">
+    <button id="mNew">New client</button>
+    <button id="mOpen">Open a file</button>
+    <button id="mSave">Save to a file</button>
+  </div>
+</header>
+<div class="shell">
+  <aside class="docket" aria-label="Live summary"><div class="in" id="docket"></div></aside>
+  <main class="main">
+    <nav class="rail" id="rail" aria-label="Steps">
+      <button data-go="client">1. Client</button><button data-go="spend">2. Spend list</button><button data-go="report">3. Report</button>
+    </nav>
+    <div id="ask"></div>
+    <div id="view"></div>
+  </main>
+</div>
+<input type="file" id="picker" accept=".json,application/json" hidden>
+<footer class="foot" style="max-width:940px;margin:0 auto;padding:16px 44px 30px"><b style="color:var(--goldtext)">Confidential</b> · © 2026 Tosú Advisory. All rights reserved. · Independent AI investment advice · info@tosuadvisory.com · +353 87 639 2269<br>Your entries stay in this browser. Nothing is sent to Tosú or anyone else unless you save a file and share it.</footer>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+/* ---------- sample: same fictional client and figures as the workbook and sample report ---------- */
+const T=(name,type,owner,decision,saving,cost,paid,used,incoming,billing,renewal,notice,cap,overlap,reason)=>
+  ({name,type,owner,decision,saving,cost,paid,used,incoming,billing,renewal,notice,cap,overlap,reason,confirmed:0});
+const SAMPLE=()=>({sample:true,client:'Shannonvale Foods Ltd',date:'2026-12-19',prepared:'Tosú Advisory',relation:'none',relationNote:'',step:'report',none:['Office and email','Accounting and finance','Payroll and HR','Sales and CRM','Marketing','IT and security','Industry software','Other'],tools:[
+  T('Microsoft 365 Copilot','AI','IT','Reduce',3960,14400,40,11,18,'Annual','2027-03-15',30,'','','Move 18 ChatGPT users onto spare seats, then drop the 11 left over at renewal.'),
+  T('ChatGPT on personal accounts','AI','Finance Director','Cancel',4320,4320,18,18,'','Monthly','','','','Microsoft 365 Copilot','Cancel once the 18 users have moved to spare Copilot seats.'),
+  T('Video meetings licence','Communication','IT','Cancel',3600,3600,20,6,'','Annual','2027-03-31',60,'','Microsoft Teams','Use Microsoft Teams, which is already paid for.'),
+  T('Project management tool','Projects and files','Operations','Reduce',2160,5400,30,18,'','Monthly','','','','','Remove 12 unused seats from the next monthly bill.'),
+  T('CV screening add-on','AI','HR','Renegotiate',0,3600,'','','','Annual','2027-05-31',90,'','','Bundled into the HR software renewal. Ask for a price without it.'),
+  T('AI invoice capture','AI','Finance','Keep',0,2400,'','','','Usage','','','No','','It has a measured time saving. Set a monthly spending cap.'),
+  T('Website chatbot','AI','Sales','Keep',0,1800,'','','','Monthly','','','','','Agree one measure of value before the next review.'),
+  T('E-signature tool','Projects and files','Finance','Keep',0,1440,6,6,'','Annual','2027-09-30',30,'','','All seats are used.'),
+  T('ERP demand forecasting pilot','AI','Operations','Keep',0,0,'','','','Free pilot','','','','','Review it before signing any paid contract.')
+]});
+const BLANKTOOL=()=>T('','','','','','','','','','Monthly','','','','','');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const BLANK=()=>({sample:false,client:'',date:today(),prepared:'Tosú Advisory',relation:'',relationNote:'',step:'client',none:[],tools:[]});
+const CATS=[['AI','AI tools','ChatGPT, Copilot, Claude, Gemini, AI add-ons'],['Office and email','Office and email','Microsoft 365, Google Workspace, email hosting'],
+ ['Accounting and finance','Accounting and finance','Xero, Sage, QuickBooks, expenses, receipts, banking add-ons'],['Payroll and HR','Payroll and HR','payroll, rostering, timesheets, recruitment, HR records'],
+ ['Sales and CRM','Sales and CRM','HubSpot, Salesforce, Pipedrive, quoting, e-commerce'],['Marketing','Marketing','email marketing, social scheduling, website builder, design tools'],
+ ['Communication','Phones and meetings','Zoom, Teams Phone, phone systems, messaging'],['Projects and files','Projects and files','project management, file storage, e-signature'],
+ ['IT and security','IT and security','antivirus, backup, password manager, device management, IT support'],['Industry software','Industry software','practice management, tax, ERP, stock, booking systems'],
+ ['Other','Other subscriptions','domains, data feeds, memberships billed as software']];
+const CAT=CATS.map(c=>c[0]);
+const KEY='tosu:spend-check:v1', DEC=['Cancel','Reduce','Renegotiate','Keep'], BILL=['Monthly','Annual','Usage','Free pilot'];
+const NUMS=['saving','cost','paid','used','incoming','notice','confirmed'];
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=Number(v);return v===''||v==null||!isFinite(n)?0:Math.max(0,n)};
+const has=v=>v!==''&&v!=null;
+const eur=n=>'€'+Math.round(n).toLocaleString('en-IE');
+const ms=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')?Date.parse(d+'T00:00:00Z'):NaN;
+const DAY=864e5;
+const addDays=(d,n)=>new Date(ms(d)+n*DAY).toISOString().slice(0,10);
+const addMonths=(d,n)=>{const x=new Date(ms(d)),day=x.getUTCDate();x.setUTCDate(1);x.setUTCMonth(x.getUTCMonth()+n);
+  x.setUTCDate(Math.min(day,new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)).getUTCDate()));return x.toISOString().slice(0,10)};
+const fmt=d=>isNaN(ms(d))?'':new Date(ms(d)).toLocaleDateString('en-IE',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+
+/* ---------- the model ---------- */
+function look(t,date){
+  const cost=num(t.cost),paid=num(t.paid),used=num(t.used),saving=num(t.saving);
+  const seats=has(t.paid)&&has(t.used)&&paid>0;
+  const unused=seats?Math.max(0,paid-used):0, perSeat=seats?cost/paid:0;
+  const spare=Math.max(0,unused-num(t.incoming));
+  const deadline=t.billing==='Annual'&&!isNaN(ms(t.renewal))&&has(t.notice)?addDays(t.renewal,-num(t.notice)):'';
+  const left=deadline&&!isNaN(ms(date))?Math.round((ms(deadline)-ms(date))/DAY):null;
+  const missed=left!==null&&left<0;
+  let start='';
+  if(saving>0&&!isNaN(ms(date))){
+    if(t.billing==='Annual'){ if(!isNaN(ms(t.renewal))) start=missed?addMonths(t.renewal,12):t.renewal; }
+    else start=addMonths(date,1);
+  }
+  const firstYear=start?saving*Math.min(1,Math.max(0,(ms(date)+365*DAY-ms(start))/(365*DAY))):0;
+  let sd='Keep',ss=0,sw='No unused seats or overlap recorded.';
+  if(t.overlap&&t.overlap.trim()){sd='Cancel';ss=cost;sw='It does the same job as '+t.overlap.trim()+', so check whether it is needed.'}
+  else if(spare>0){sd='Reduce';ss=spare*perSeat;sw=plural(spare,'seat')+' can go'+(num(t.incoming)?', after '+num(t.incoming)+' are kept for people moving here':'')+', at '+eur(perSeat)+' a seat each year.'}
+  else if(unused>0){sw='Every spare seat is needed for people moving here.'}
+  else if(t.billing==='Usage'&&t.cap!=='Yes'){sw='The bill follows usage and has no spending cap. Keep it, but set a cap.'}
+  const w=[];
+  if(t.name||cost){
+    if(saving>cost) w.push('The saving is higher than the annual cost.');
+    if(t.decision==='Keep'&&saving>0) w.push('It is marked Keep but has a saving.');
+    if(t.decision==='Reduce'&&seats&&saving>spare*perSeat+1) w.push('The saving is more than the spare seats are worth ('+eur(spare*perSeat)+').');
+    if(seats&&used>paid) w.push('More seats are used than paid for. Check the figures.');
+    if(seats&&num(t.incoming)>unused) w.push('More people are moving here than there are spare seats.');
+    if(t.billing==='Annual'&&t.decision&&t.decision!=='Keep'&&!deadline) w.push('Add the renewal date and notice period to get a deadline.');
+    if(num(t.confirmed)>saving) w.push('The confirmed saving is higher than the identified saving.');
+    if(missed&&t.decision&&t.decision!=='Keep') w.push('The notice deadline has passed. The saving is moved to the following renewal.');
+  }
+  return {cost,saving,unused,perSeat,spare,unusedCost:unused*perSeat,deadline,left,missed,start,firstYear,sd,ss:Math.round(ss),sw,w};
+}
+function calc(){
+  const rows=S.tools.map((t,i)=>({t,i,...look(t,S.date)})),sum=f=>rows.reduce((a,r)=>a+f(r),0);
+  const act=rows.filter(r=>r.t.decision&&r.t.decision!=='Keep');
+  const dl=act.filter(r=>r.deadline&&r.left>=0).map(r=>r.deadline).sort()[0]||'';
+  const total=sum(r=>r.cost),saving=sum(r=>r.saving);
+  const c={rows,act,dl,total,saving,ai:sum(r=>r.t.type==='AI'?r.cost:0),annual:sum(r=>r.t.billing==='Annual'?r.saving:0),
+    confirmed:sum(r=>num(r.t.confirmed)),unused:sum(r=>r.unusedCost),firstYear:sum(r=>r.firstYear),share:total?saving/total:0};
+  c.soon=saving-c.annual;
+  const k=[];
+  if(!S.client.trim()) k.push('Add the client name.');
+  if(isNaN(ms(S.date))) k.push('Add the review date.');
+  if(!S.tools.length) k.push('Add at least one tool.');
+  const nn=rows.filter(r=>!r.t.name.trim()).length; if(nn) k.push(plural(nn,'tool')+' without a name.');
+  const nt=rows.filter(r=>!r.t.type).length; if(nt) k.push(plural(nt,'tool')+' without a category.');
+  const miss=CATS.filter(([c])=>!S.none.includes(c)&&!S.tools.some(t=>t.type===c)).length; if(S.tools.length&&miss) k.push((miss===1?'1 software category':miss+' software categories')+' not checked yet.');
+  const nd=rows.filter(r=>!r.t.decision).length; if(nd) k.push(plural(nd,'tool')+' without a decision.');
+  rows.forEach(r=>r.w.forEach(x=>k.push((r.t.name||'Unnamed tool')+': '+x)));
+  if(!S.relation) k.push('State whether Tosú has a relationship with any supplier listed.');
+  else if(S.relation==='disclose'&&!S.relationNote.trim()) k.push('Describe the supplier relationship.');
+  c.checks=k;return c;
+}
+
+/* ---------- state ---------- */
+let S=SAMPLE(),open=new Set(),undo=null,toastT;
+function clean(d){
+  if(!d||typeof d!=='object'||!Array.isArray(d.tools)) throw Error('not a file');
+  const s=BLANK();
+  for(const k of ['client','date','prepared','relation','relationNote','step']) if(typeof d[k]==='string') s[k]=d[k];
+  s.sample=!!d.sample; if(!['client','spend','report'].includes(s.step)) s.step='spend';
+  s.tools=d.tools.slice(0,500).map(x=>{const t=BLANKTOOL();for(const k in t) if(['string','number'].includes(typeof x?.[k])) t[k]=x[k];
+    NUMS.forEach(k=>{if(has(t[k])&&!isFinite(Number(t[k]))) t[k]=''});
+    if(!DEC.includes(t.decision)) t.decision='';if(!BILL.includes(t.billing)) t.billing='Monthly';if(!CAT.includes(t.type)) t.type=t.type==='Software'?'Other':t.type==='AI'?'AI':'';return t});
+  s.none=Array.isArray(d.none)?d.none.filter(x=>CAT.includes(x)):[];
+  return s;
+}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(m,fn){const e=$('toast');e.textContent=m;if(fn){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{fn();e.hidden=true};e.append(b)}
+  e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,fn?8000:3500)}
+
+/* ---------- saving and copying ---------- */
+async function save(name,data,type){
+  try{
+    if(window.claude?.use){const d=await window.claude.use('downloads');if(!d) throw Error('none');await d.save({filename:name,data:new Blob([data],{type})});toast('Saved')}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Saved to your downloads')}
+  }catch(e){toast('The file was not saved. Use Copy report text instead.')}
+}
+const slug=()=>(S.client||'client').normalize('NFD').replace(/[^\w ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()||'client';
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copied')}catch(e){toast('Copying is blocked here. Save the report instead.')}}
+
+/* ---------- views ---------- */
+function docket(){
+  const c=calc(),n=c.checks.length;
+  $('docket').innerHTML=`<h2>Live summary</h2><div class="who">${esc(S.client)||'No client yet'}</div>
+  <div class="big">${eur(c.saving)}</div><div class="bigk">savings identified a year${c.total?', '+Math.round(c.share*100)+'% of cost':''}</div>
+  <div class="kv"><span>Annual cost reviewed</span><span>${eur(c.total)}</span></div>
+  <div class="kv"><span>Can start in about a month</span><span>${eur(c.soon)}</span></div>
+  <div class="kv"><span>Starts at renewal</span><span>${eur(c.annual)}</span></div>
+  <div class="kv"><span>Next notice deadline</span><span>${fmt(c.dl)||'None'}</span></div>
+  <div class="watch"><h3>Check before you report</h3>${n?c.checks.slice(0,5).map(x=>`<div class="flag${/passed|higher|more than/i.test(x)?' stop':''}">${esc(x)}</div>`).join('')+(n>5?`<div class="flag">And ${n-5} more.</div>`:''):'<div class="flag ok">All checks are clear.</div>'}</div>`;
+}
+const opt=(list,v,blank)=>(blank?`<option value="">${blank}</option>`:'')+list.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('');
+const fld=(id,label,inner,cls='')=>`<div class="f ${cls}"><label for="${id}">${label}</label>${inner}</div>`;
+
+function vClient(){
+  $('view').innerHTML=`<h1 class="lede">Who is this check for?</h1>
+  <p class="sub">Entries stay in this browser unless you save or share them. Enter seat totals only, never staff names.</p>
+  ${S.sample?'<div class="note">You are looking at a fictional sample. Choose New client to start a real check.</div>':''}
+  <div class="card"><div class="g2">
+    ${fld('client','Company',`<input id="client" data-s="client" value="${esc(S.client)}">`)}
+    ${fld('date','Review date',`<input type="date" id="date" data-s="date" value="${esc(S.date)}">`)}
+    ${fld('prepared','Prepared by',`<input id="prepared" data-s="prepared" value="${esc(S.prepared)}">`)}
+    ${fld('relation','Does Tosú have a relationship with any supplier listed?',`<select id="relation" data-s="relation"><option value="">Not checked yet</option><option value="none"${S.relation==='none'?' selected':''}>No relationship</option><option value="disclose"${S.relation==='disclose'?' selected':''}>Yes, disclose it</option></select>`)}
+    <div class="wide" id="relBox"${S.relation==='disclose'?'':' hidden'}>${fld('relationNote','What the client should know about it',`<textarea id="relationNote" data-s="relationNote" rows="2">${esc(S.relationNote)}</textarea>`)}</div>
+  </div></div>
+  <div class="row top"><button class="btn" data-go="spend">Go to the spend list</button></div>`;
+}
+const pill=d=>`<span class="pill ${d||'none'}">${d||'To decide'}</span>`;
+function sumLine(r){
+  const due=r.deadline&&r.t.decision!=='Keep',m=r.deadline?(r.missed?'Notice date passed on ':'Give notice by ')+fmt(r.deadline):r.t.billing==='Annual'?'Annual, no deadline set':r.t.billing==='Usage'?'Usage-based bill':r.t.billing==='Free pilot'?'Free pilot':'Monthly bill';
+  return `<div><div class="tn">${esc(r.t.name)||'New tool'}</div><div class="tm${due&&r.left<=60?' due':''}">${m}${r.unused?', '+plural(r.unused,'unused seat'):''}</div></div>${pill(r.t.decision)}<div class="ts"><b>${r.saving?'Save '+eur(r.saving):'No saving'}</b>of ${eur(r.cost)}</div>`;
+}
+function hints(r){
+  const same=r.t.decision===r.sd&&Math.round(r.saving)===r.ss;
+  return `<div class="sug"><div><b>Suggestion: ${r.sd.toLowerCase()}${r.ss?', saving '+eur(r.ss)+' a year':''}.</b> ${esc(r.sw)}</div>${same?'<span class="tm">Matches your entry</span>':`<button class="btn small ghost" data-apply="${r.i}">Use this</button>`}</div>${r.w.length?`<ul class="warns">${r.w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`;
+}
+function toolCard(r){
+  const t=r.t,i=r.i,I=(k,l,type='number',cls='')=>fld(`t${i}-${k}`,l,`<input id="t${i}-${k}" data-t="${i}" data-k="${k}" ${type==='number'?'type="number" min="0" step="any" inputmode="decimal"':`type="${type}"`} value="${esc(t[k])}">`,cls);
+  const L=(k,l,list,b)=>fld(`t${i}-${k}`,l,`<select id="t${i}-${k}" data-t="${i}" data-k="${k}">${opt(list,t[k],b)}</select>`);
+  return `<details class="tool" data-i="${i}"${open.has(t)?' open':''}><summary>${sumLine(r)}</summary><div class="body">
+  <div class="g3">${I('name','Tool','text')}${L('type','Category',CAT,'Choose one')}${I('owner','Owner','text')}
+  ${I('cost','Annual cost, € excluding VAT')}${L('billing','How it is billed',BILL)}${I('overlap','Does the same job as','text')}
+  ${I('paid','Seats paid')}${I('used','Seats used in the last 30 days')}${I('incoming','Spare seats needed for people moving here')}</div>
+  <div class="g2 ann" style="margin-top:16px"${t.billing==='Annual'?'':' hidden'}>${I('renewal','Renewal date','date')}${I('notice','Notice period, days')}</div>
+  <div class="g2 cap" style="margin-top:16px"${t.billing==='Usage'?'':' hidden'}>${L('cap','Is a spending cap set?',['Yes','No'],'Not known')}</div>
+  <div class="hint">${hints(r)}</div>
+  <div class="g3" style="margin-top:16px">${L('decision','Decision',DEC,'Choose one')}${I('saving','Saving identified, € a year')}${I('confirmed','Saving confirmed, € a year')}
+  ${fld(`t${i}-reason`,'Reason and next action',`<textarea id="t${i}-reason" data-t="${i}" data-k="reason" rows="2">${esc(t.reason)}</textarea>`,'wide')}</div>
+  <div class="row top"><button class="btn small ghost" data-dup="${i}">Duplicate</button><button class="btn small warn" data-del="${i}">Remove</button></div>
+  </div></details>`;
+}
+function vSpend(){
+  const c=calc();
+  $('view').innerHTML=`<h1 class="lede">What does the company pay for?</h1>
+  <p class="sub">Add one entry for every subscription or licence, AI or not. The suggestion uses seats, overlap and billing. You make the decision.</p>
+  <div class="card"><h2 style="font-size:22px;margin-bottom:4px">Have you looked in every category?</h2><p class="tm" style="margin-bottom:12px">Check the invoices and card statements for each one. Tick a category once you have checked it and there is nothing more to add.</p>
+  <div class="cats">${CATS.map(([c,l,ex])=>{const n=S.tools.filter(t=>t.type===c).length;return `<div class="cat"><div><b>${l}</b><small>${ex}</small></div>${n?`<span class="pill Keep">${plural(n,'tool')}</span>`:`<label class="none"><input type="checkbox" data-none="${c}"${S.none.includes(c)?' checked':''}> Checked</label>`}</div>`}).join('')}</div></div>
+  ${S.sample?'<div class="note">This is a fictional sample. Choose New client to start a real check.</div>':''}
+  <div id="list">${c.rows.map(toolCard).join('')||'<div class="empty">No tools yet. Add the first one, or paste a list from a spreadsheet.</div>'}</div>
+  <div class="row"><button class="btn" id="add">Add a tool</button><button class="btn ghost" id="pasteOpen">Paste from a spreadsheet</button><button class="btn ghost" data-go="report">See the report</button></div>
+  <div class="card paste" id="pasteBox" hidden>${fld('pasteText','Copy the rows with their headings and paste them here. Tool and Annual cost are needed. Seats paid, Seats used, Billing, Renewal date and Notice period are read if present.',`<textarea id="pasteText" placeholder="Tool&#9;Annual cost&#9;Seats paid&#9;Seats used"></textarea>`)}
+  <div class="row top"><button class="btn" id="pasteAdd">Add these tools</button><button class="btn ghost" id="pasteClose">Close</button></div></div>`;
+}
+function relLine(){return S.relation==='none'?'Tosú Advisory has no relationship with the suppliers in this report.':S.relation==='disclose'&&S.relationNote.trim()?'Supplier relationship: '+S.relationNote.trim():'Supplier relationships have not been checked yet.'}
+function lead(c){
+  if(!c.total) return 'Add tools and their annual cost to see what could be saved.';
+  if(!c.saving) return `${eur(c.total)} of annual cost was reviewed. No saving has been counted.`;
+  const p=[`That is ${Math.round(c.share*100)}% of the ${eur(c.total)} reviewed.`];
+  if(c.soon) p.push(`${eur(c.soon)} can start within about a month.`);
+  if(c.annual) p.push(`${eur(c.annual)} starts at renewal.`);
+  if(c.dl) p.push(`The next notice deadline is ${fmt(c.dl)}.`);
+  return p.join(' ');
+}
+const when=r=>r.deadline?(r.missed?fmt(addMonths(r.deadline,12)):fmt(r.deadline)):r.t.billing==='Annual'?'Date needed':'Next bill';
+const parts=c=>{const key=r=>r.deadline||'9999';return {
+  cut:c.act.filter(r=>r.t.decision!=='Renegotiate').sort((a,b)=>key(a).localeCompare(key(b))||b.saving-a.saving),
+  ren:c.act.filter(r=>r.t.decision==='Renegotiate'),keep:c.rows.filter(r=>r.t.decision==='Keep')}};
+function reportHTML(c){
+  const {cut,ren,keep}=parts(c),bars=c.rows.filter(r=>r.saving>0).sort((a,b)=>b.saving-a.saving),max=bars[0]?.saving||1;
+  return `<section class="verdict"><div class="conf">Confidential${S.sample?'. Sample: the client, people and figures are fictional.':''}</div>
+  <h1>${esc(S.client)||'The client'} ${c.saving?'could save '+eur(c.saving)+' a year':'has no saving counted yet'}</h1><p>${lead(c)}</p></section>
+  <div class="tiles"><div class="tile"><b>${eur(c.total)}</b><span>software reviewed, of which ${eur(c.ai)} is AI</span></div><div class="tile"><b>${eur(c.saving)}</b><span>identified, a year</span></div>
+  <div class="tile"><b>${eur(c.firstYear)}</b><span>of that could fall in the first 12 months</span></div><div class="tile"><b>${eur(c.confirmed)}</b><span>confirmed so far, a year</span></div></div>
+  ${bars.length?`<h2 class="sec">Where the saving comes from</h2>${bars.map(r=>`<div class="bar"><span>${esc(r.t.name)}</span><div class="tr"><i${r.t.billing==='Annual'?' class="later"':''} style="width:${(r.saving/max*100).toFixed(1)}%"></i></div><span class="n">${eur(r.saving)}</span></div>`).join('')}<div class="key"><span><i></i>Can start in about a month</span><span><i class="later"></i>Starts at renewal</span></div>`:''}
+  ${cut.length?`<h2 class="sec">${cut.length===1?'One action':cut.length+' actions'} to approve</h2><table class="stack"><thead><tr><th>Decision</th><th>Tool and next step</th><th>Owner</th><th class="n">Saving a year</th><th>Act by</th></tr></thead><tbody>${cut.map(r=>`<tr><td><span class="pill ${r.t.decision}">${r.t.decision}</span></td><td><b>${esc(r.t.name)}</b><small>${esc(r.t.reason)}</small></td><td data-l="Owner">${esc(r.t.owner)||'To name'}</td><td class="n" data-l="Saving a year">${eur(r.saving)}</td><td data-l="Act by">${when(r)}</td></tr>`).join('')}</tbody></table>`:''}
+  ${ren.length?`<h2 class="sec">To renegotiate</h2><ul class="list">${ren.map(r=>`<li><b>${esc(r.t.name)}</b> (${eur(r.cost)} a year). ${esc(r.t.reason)} ${r.deadline?'Act by '+when(r)+'.':''} ${r.saving?'Estimated saving: '+eur(r.saving)+'.':'No saving is counted until the supplier quotes.'}</li>`).join('')}</ul>`:''}
+  ${keep.length?`<h2 class="sec">To keep</h2><ul class="list">${keep.map(r=>`<li><b>${esc(r.t.name)}</b> (${r.cost?eur(r.cost)+' a year':'no cost'}). ${esc(r.t.reason)}</li>`).join('')}</ul>`:''}
+  <div class="foot"><p>Unused seats cost ${eur(c.unused)} a year. That figure is not added to the saving, because some seats may be reused. A saving is confirmed only when there is a cancelled bill, a credit or a new contract. No saving is guaranteed. Figures exclude VAT and come from the records supplied. Check the contract terms before giving notice.</p>
+  <p>${esc(relLine())}</p><p>Review date ${fmt(S.date)||'not set'}. Prepared by ${esc(S.prepared)||'Tosú Advisory'}, independent AI investment advice. info@tosuadvisory.com, +353 87 639 2269.<br>© 2026 Tosú Advisory. All rights reserved.</p></div>`;
+}
+function reportText(){
+  const c=calc(),{cut,ren,keep}=parts(c),L=['CONFIDENTIAL'+(S.sample?' - SAMPLE, FICTIONAL CLIENT':''),'Spend Check, AI and software: '+(S.client||'Client'),'Review date: '+fmt(S.date),'',(c.saving?'Savings identified: '+eur(c.saving)+' a year. ':'')+lead(c),'In the first 12 months: '+eur(c.firstYear)+'. Confirmed so far: '+eur(c.confirmed)+' a year.'];
+  if(cut.length) L.push('','ACTIONS TO APPROVE',...cut.map((r,i)=>`${i+1}. ${r.t.decision} ${r.t.name}: ${eur(r.saving)} a year. Act by: ${when(r)}. Owner: ${r.t.owner||'to name'}. ${r.t.reason}`));
+  if(ren.length) L.push('','TO RENEGOTIATE',...ren.map(r=>`- ${r.t.name} (${eur(r.cost)} a year). ${r.t.reason}${r.deadline?' Act by '+when(r)+'.':''}`));
+  if(keep.length) L.push('','TO KEEP',...keep.map(r=>`- ${r.t.name} (${eur(r.cost)} a year). ${r.t.reason}`));
+  L.push('','No saving is guaranteed. Check the contract terms before giving notice.',relLine(),'© 2026 Tosú Advisory. All rights reserved.');return L.join('\n');
+}
+function vReport(){
+  const c=calc(),n=c.checks.length;
+  $('view').innerHTML=`${n?`<div class="ask noprint"><p><b>Draft: ${plural(n,'check')} still open.</b></p><ul class="warns" style="margin:0">${c.checks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  <div id="report">${reportHTML(c)}</div>
+  <div class="row top noprint"><button class="btn" id="saveReport">Save the report</button><button class="btn ghost" id="copyReport">Copy report text</button>${window.claude?.use?'':'<button class="btn ghost" id="print">Print or save as PDF</button>'}</div>`;
+}
+function render(){
+  document.querySelectorAll('#rail [data-go]').forEach(b=>b.dataset.go===S.step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  ({client:vClient,spend:vSpend,report:vReport})[S.step]();docket();store();
+}
+function go(s){S.step=s;$('ask').innerHTML='';render();window.scrollTo(0,0)}
+function replace(n,msg){const old=S;S=n;open=new Set();$('ask').innerHTML='';render();window.scrollTo(0,0);toast(msg,()=>{S=old;render()})}
+
+/* ---------- paste ---------- */
+function rowsOf(txt){
+  const first=txt.split(/\r?\n/)[0],sep=first.includes('\t')?'\t':(first.split(';').length>first.split(',').length?';':',');
+  const out=[[]];let cur='',q=false;
+  for(let i=0;i<txt.length;i++){const ch=txt[i];
+    if(q){if(ch==='"'){if(txt[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+    else if(ch==='"'&&cur==='') q=true;
+    else if(ch===sep){out.at(-1).push(cur);cur=''}
+    else if(ch==='\n'){out.at(-1).push(cur);cur='';out.push([])}
+    else if(ch!=='\r') cur+=ch}
+  out.at(-1).push(cur);return out.filter(r=>r.some(x=>x.trim()));
+}
+function money(s){s=String(s||'').replace(/[^\d.,-]/g,'');if(!/\d/.test(s)) return '';
+  const a=s.lastIndexOf(','),b=s.lastIndexOf('.');
+  if(a>-1&&b>-1) s=a>b?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');
+  else if(a>-1) s=/,\d{1,2}$/.test(s)?s.replace(',','.'):s.replace(/,/g,'');
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,'');
+  const n=Number(s);return isFinite(n)?Math.max(0,n):''}
+function date(s){s=String(s||'').trim();let m;
+  const mk=(y,mo,d)=>{const x=`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;return !isNaN(ms(x))&&new Date(ms(x)).toISOString().slice(0,10)===x?x:''};
+  if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)) return mk(m[1],m[2],m[3]);
+  if(m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/)) return mk(m[3],m[2],m[1]);
+  if(m=s.match(/^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{4})$/)){const i='janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(m[2].toLowerCase());if(i>=0&&i%3===0) return mk(m[3],i/3+1,m[1])}
+  return ''}
+const COLS=[['name',/^(tool|supplier|vendor|product|name|software|licen[cs]e name)/i],['saving',/saving identified/i],['confirmed',/saving confirmed/i],['used',/seats used|active|^used/i],['paid',/seats paid|^seats$|^licen[cs]es$|^paid/i],
+  ['cost',/^(?!.*unused)(annual|yearly|total)?\s*(cost|amount|spend|price)/i],['billing',/billing|billed/i],['renewal',/^renewal/i],['notice',/notice period|notice.*days/i],['decision',/^decision/i],['type',/^type/i],['overlap',/overlap|same job/i],['owner',/^owner/i],['cap',/cap set|spending cap/i],['reason',/^reason|^notes?$|next action/i]];
+function paste(txt){
+  const r=rowsOf(txt);if(r.length<2) throw Error('Paste the heading row and at least one tool.');
+  const map={};r[0].forEach((h,i)=>{for(const [k,re] of COLS) if(map[k]===undefined&&re.test(h.trim())){map[k]=i;break}});
+  if(map.name===undefined||map.cost===undefined) throw Error('Include headings called Tool and Annual cost.');
+  let bad=0;
+  const list=r.slice(1).map(x=>{const t=BLANKTOOL(),g=k=>map[k]===undefined?'':(x[map[k]]||'').trim();
+    for(const k of ['name','owner','overlap','reason']) t[k]=g(k);
+    for(const k of NUMS) if(map[k]!==undefined) t[k]=money(g(k));
+    t.renewal=date(g('renewal'));if(g('renewal')&&!t.renewal) bad++;
+    const b=g('billing').toLowerCase();t.billing=/ann|year/.test(b)||(!b&&t.renewal)?'Annual':/usage|token|consum/.test(b)?'Usage':/free|pilot/.test(b)?'Free pilot':'Monthly';
+    t.decision=DEC.find(d=>d.toLowerCase()===g('decision').toLowerCase())||'';{const v=g('type').toLowerCase();t.type=CAT.find(c=>c.toLowerCase()===v)||(/\bai\b|gpt|copilot/.test(v)?'AI':/account|financ/.test(v)?'Accounting and finance':/payroll|hr/.test(v)?'Payroll and HR':/crm|sales/.test(v)?'Sales and CRM':v?'Other':'')}t.cap=/^y/i.test(g('cap'))?'Yes':/^no$/i.test(g('cap'))?'No':'';
+    return t}).filter(t=>t.name&&!/^(total|subtotal)$/i.test(t.name));
+  return {list,bad,typed:map.type!==undefined};
+}
+
+/* ---------- events ---------- */
+const refresh=i=>{const r=calc().rows[i],d=document.querySelector(`details[data-i="${i}"]`);if(!d) return;
+  d.querySelector('summary').innerHTML=sumLine(r);d.querySelector('.hint').innerHTML=hints(r);
+  d.querySelector('.ann').hidden=r.t.billing!=='Annual';d.querySelector('.cap').hidden=r.t.billing!=='Usage'};
+document.addEventListener('input',e=>{const d=e.target.dataset;
+  if(d.s){S[d.s]=e.target.value;if(d.s==='relation') $('relBox').hidden=S.relation!=='disclose'}
+  else if(d.t){const t=S.tools[+d.t],v=e.target.value;t[d.k]=NUMS.includes(d.k)&&v!==''?Number(v):v;refresh(+d.t)}
+  else return;docket();store()});
+document.addEventListener('change',e=>{const c=e.target.dataset?.none;if(!c) return;S.none=e.target.checked?[...new Set([...S.none,c])]:S.none.filter(x=>x!==c);docket();store()});
+document.addEventListener('toggle',e=>{if(e.target.matches?.('details.tool')){const t=S.tools[+e.target.dataset.i];e.target.open?open.add(t):open.delete(t)}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b) return;const d=b.dataset;
+  if(d.go) return go(d.go);
+  if(d.apply!==undefined){const t=S.tools[+d.apply],r=look(t,S.date);t.decision=r.sd;t.saving=r.ss;return render()}
+  if(d.dup!==undefined){const t={...S.tools[+d.dup]};t.name+=' (copy)';S.tools.splice(+d.dup+1,0,t);open.add(t);return render()}
+  if(d.del!==undefined){const i=+d.del,t=S.tools[i],own=S;S.tools.splice(i,1);render();return toast('Removed '+(t.name||'the tool'),()=>{own.tools.splice(i,0,t);render()})}
+  switch(b.id){
+    case 'add':{const t=BLANKTOOL();S.tools.push(t);open.add(t);render();$(`t${S.tools.length-1}-name`).focus();break}
+    case 'pasteOpen':$('pasteBox').hidden=false;$('pasteText').focus();break;
+    case 'pasteClose':$('pasteBox').hidden=true;break;
+    case 'pasteAdd':try{const p=paste($('pasteText').value);if(!p.list.length) throw Error('No tools were found in that text.');S.tools.push(...p.list);render();
+        toast(plural(p.list.length,'tool')+' added.'+(p.bad?' '+plural(p.bad,'renewal date')+' could not be read.':'')+(p.list.some(t=>!t.type)?' Choose a category for each.':''))}catch(x){toast(x.message)}break;
+    case 'saveReport':save(`spend-check-${slug()}.html`,`<!DOCTYPE html><html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spend Check: ${esc(S.client)||'client'}</title><style>${document.querySelector('style').textContent}</style></head><body><main class="main" style="margin:auto">${reportHTML(calc())}</main></body></html>`,'text/html');break;
+    case 'copyReport':copy(reportText());break;
+    case 'print':window.print();break;
+    case 'mSave':save(`spend-check-${slug()}.json`,JSON.stringify(S,null,1),'application/json');break;
+    case 'mOpen':$('picker').click();break;
+    case 'mNew':$('ask').innerHTML=`<div class="ask"><p><b>Start a new client?</b> This clears ${S.sample?'the sample':'the current entries. Save them to a file first if you need them'}.</p><div class="row"><button class="btn small" id="newYes">Start blank</button><button class="btn small ghost" id="newSample">Load the sample</button><button class="btn small ghost" id="newNo">Cancel</button></div></div>`;$('newYes').focus();break;
+    case 'newYes':replace(BLANK(),'Blank check ready');break;
+    case 'newSample':replace(SAMPLE(),'Sample loaded');break;
+    case 'newNo':$('ask').innerHTML='';break;
+  }});
+$('picker').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f) return;
+  try{replace(clean(JSON.parse(await f.text())),'File opened')}catch(x){toast('That is not a Spend Check file.')}});
+
+try{const s=localStorage.getItem(KEY);if(s) S=clean(JSON.parse(s))}catch(e){}
+const h=window.claude?.hot;h?.snapshot?.(()=>S);
+h?.ready?.(d=>{try{if(d?.tools){S=clean(d);render()}}catch(e){}});
+render();
+}
+</script>
+</body>
+</html>
