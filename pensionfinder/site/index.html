@@ -142,6 +142,8 @@ button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data
     <p class="lead" style="margin-bottom:12px">One line per job or spell of work. Overlaps and gaps are fine.</p>
     <div class="rows" id="rows"></div>
     <div class="acts"><button class="pri" id="add">+ Add a country</button><button id="clear">Start blank</button><button id="sample">Show example</button></div>
+    <div class="acts"><button id="saveFile">Save to a file</button><button id="openFile">Open a saved file</button><input type="file" id="fileIn" accept=".json,application/json" hidden></div>
+    <p class="note" id="fileMsg" aria-live="polite">Save to a file keeps everything you have entered (countries and dates, citizenship, where you live, and your tracker dates and notes) on your own device. Open it later in any browser to carry on. Your access key is not included. The file holds personal details, so keep it somewhere safe.</p>
     <div class="prof">
       <div><label for="pc1">Citizenship</label><select id="pc1"></select></div>
       <div><label for="pc2">Second citizenship</label><select id="pc2"></select></div>
@@ -610,6 +612,21 @@ $('sample').onclick=()=>{rows=SAMPLE.map(r=>r.slice());isSample=true;PROF={c:['I
 $('lto').onchange=()=>{$('llang').value='';langs();letter()};
 $('llang').onchange=letter;
 $('copy').onclick=async()=>{const t=$('letter').value;try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied'}catch(e){$('letter').select();$('copied').textContent='Press Ctrl/Cmd+C to copy'}setTimeout(()=>$('copied').textContent='',2500)};
+/* Save to / open from a file: everything the user entered, kept on their own device */
+$('saveFile').onclick=()=>{const d={tool:'Tosú Global Pension Finder',format:1,saved:new Date().toISOString(),career:isSample?[]:rows,profile:PROF,tracker:TR};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));
+  a.download='Pension-Finder-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  $('fileMsg').textContent=isSample?'Saved, but only the example is showing: add your own countries first, then save again.':'Saved. Look for the file in your Downloads folder.'};
+$('openFile').onclick=()=>$('fileIn').click();
+$('fileIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||d.format!==1||!Array.isArray(d.career))throw 0;
+    const cr=d.career.filter(x=>Array.isArray(x)&&C[x[0]]).map(x=>[x[0],String(x[1]||''),String(x[2]||'')]);
+    rows=cr.length?cr:[['IE','','']];isSample=false;
+    const pr=d.profile||{};PROF={c:(Array.isArray(pr.c)?pr.c:[]).filter(k=>C[k]).slice(0,2),l:C[pr.l]?pr.l:''};
+    TR={};for(const k in (d.tracker||{}))if(C[k]&&typeof d.tracker[k]==='object')TR[k]=d.tracker[k];
+    save();saveProf();saveTR();OPEN_ED=null;drawProf();drawRows();render();
+    $('fileMsg').textContent=`Opened your file from ${new Date(d.saved).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}: ${cr.length} line${cr.length===1?'':'s'} of work restored.`}
+  catch(_){$('fileMsg').textContent='That file could not be opened. Choose a file saved from this tool (it ends in .json).'}};r.readAsText(f)};
 if(isSample&&!PROF.c.length&&!PROF.l)PROF={c:['IE','US'],l:'IE'};
 if(isSample&&!Object.keys(TR).length)TR={IE:{sent:'2026-10-06',via:'email',resp:'2026-11-02',cy:'14',cm:'10'},UK:{sent:'2026-10-13',via:'form'},US:{sent:'2026-11-03',via:'post',resp:'2026-12-01',cy:'3',cm:'11'}};drawProf();drawRows();render();
 /* Interest form (Netlify Forms; falls back to email) */
