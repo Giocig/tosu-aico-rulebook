@@ -44,8 +44,9 @@ button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data
   <div class="brand"><b>Tosú <span>Advisory</span></b><span>Global Pension Finder · Beta</span></div>
   <h1>Worked in more than one country? Find the pensions you may be owed.</h1>
   <div class="rule"></div>
-  <p>Pension rights earned abroad are easy to lose track of. Below: how big the problem is, how the rules work, and then a free tool. Add each country and the months you worked there (Europe, the Americas, Australia and New Zealand, Japan, Korea or India) to see which countries are likely to pay you, who to contact, and a letter you can send today.</p>
-  <p style="margin-top:14px"><a href="#tool" style="color:var(--gold);font-weight:600">Skip to the tool ↓</a></p>
+  <p>Add the countries you worked in. See which are likely to pay you, who to contact, and get a letter to send today.</p>
+  <div class="chips"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>33 countries in Europe and worldwide</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 21V7M12 7c-1.5-3-5-3-5-1s5 1 5 1zm0 0c1.5-3 5-3 5-1s-5 1-5 1z"/></svg>Free full access until 7 January</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Your details stay in your browser</span></div>
+  <p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="hbtn" href="#tool" style="background:var(--gold);color:#0a1f44">Start with your countries ↓</a><a class="hbtn" href="#rules" style="color:#fff;border:1px solid rgba(255,255,255,.4)">How the rules work</a></p>
 </div></header>
 
 <style>
@@ -76,7 +77,14 @@ button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data
 <div aria-hidden="true" style="background:var(--navy)"><div class="wrap"><div style="height:2px;background:var(--gold);opacity:.85"></div></div></div>
 <section class="band dark" id="numbers"><div class="wrap">
   <h2>The problem in numbers</h2>
-  <p class="lead">Millions of people have pension rights spread across several national systems, and no single place shows them all — inside Europe or between Europe and the rest of the world.</p>
+  <p class="lead">Millions have pension rights in several countries, and no single place shows them all.</p>
+  <div class="stats">
+    <div class="stat"><strong>10.1m</strong><span>EU citizens of working age living in another EU country</span></div>
+    <div class="stat"><strong>4.7m</strong><span>people born in Europe living in the United States</span></div>
+    <div class="stat"><strong>£18.7bn+</strong><span>in lost workplace pensions in the UK alone</span></div>
+    <div class="stat"><strong>15–20m</strong><span>Europeans likely to hold pension rights in two or more countries (Tosú estimate)</span></div>
+  </div>
+  <details class="more"><summary>More numbers, why it goes wrong, and sources</summary>
   <h3 class="sub">Inside Europe</h3>
   <div class="stats">
     <div class="stat"><strong>10.1m</strong><span>working-age EU citizens living in another member state (2024 data)</span></div>
@@ -109,16 +117,13 @@ button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data
     </div>
   </div>
   <p class="src">Sources: European Commission, <a href="https://employment-social-affairs.ec.europa.eu/annual-report-intra-eu-labour-mobility_en">Annual report on intra-EU labour mobility 2025</a> (Feb 2026), as summarised by EURES Sweden and the Commission's 2026 labour-mobility communication; <a href="https://www.europeanpensions.net/ep/images/EP_Spring_ETS_PDF.pdf">European Pensions, Spring 2026</a> and <a href="https://kpmg.com/xx/en/our-insights/gms-flash-alert/2026/flash-alert-2026-226.html">KPMG GMS Flash Alert 2026-226</a>; <a href="https://eur-lex.europa.eu/eli/reco/2025/2384/oj/eng">Commission Recommendation (EU) 2025/2384</a>; <a href="https://www.migrationpolicy.org/article/european-immigrants-united-states-2022">Migration Policy Institute</a>; <a href="https://ine.es/dyngs/Prensa/PERE2026.htm">INE Spain (PERE 2026)</a>; AIMA Relatório de Migrações e Asilo 2025, as reported by <a href="https://dnbrasil.dn.pt/brasileiros-receberam-115709-novas-autorizaes-de-residncia-em-portugal-em-2025">DN Brasil</a>; <a href="https://devpolicy.org/?p=98651">Devpolicy</a> and <a href="https://homeaffairs.gov.au//research-and-statistics/statistics/country-profiles/profiles/united-kingdom">Home Affairs</a> on working-holiday visas; <a href="https://www.ato.gov.au/tax-and-super-professionals/for-superannuation-professionals/super-funds-newsroom/there-is-21-billion-dollars-lost-and-ato-held-super">ATO</a>; <a href="https://www.irishtimes.com/your-money/2024/07/27/workers-losing-out-on-lost-pension-benefits-of-more-than-500m">Irish Times</a>; Pensions Policy Institute, Lost Pensions 2026, as reported by <a href="https://www.clearscore.com/learn/managing-money/pensions-lost-pension-pot-how-to-find">ClearScore</a>.</p>
+
+  </details>
 </div></section>
-<section class="band"><div class="wrap">
+<section class="band" id="rules"><div class="wrap">
   <h2>How the rules work</h2>
-  <div class="rules" style="margin-top:14px">
-    <div><h3>One pension per country</h3><p>Every EU/EEA country, Switzerland and (under post-Brexit arrangements) the UK where you were insured for at least a year pays its own old-age pension, sized to your time there, at its own pension age.</p></div>
-    <div><h3>Years add up in Europe</h3><p>If a European country needs a minimum number of years, it must count your years in the other European countries too ("aggregation"). Spells under a year are usually counted by the other countries instead of paid separately.</p></div>
-    <div><h3>Outside Europe: treaties</h3><p>The US, Canada, Australia, Japan, Korea, India and Latin American countries have bilateral agreements with some European countries, and Spain, Portugal and much of Latin America share an Ibero-American convention. Where an agreement exists, years can usually be added together; where none does, each country's own minimum applies.</p></div>
-    <div><h3>Claim once, early</h3><p>Within Europe, and usually under an agreement, apply to the pension body where you live; it contacts the others. Start at least six months before you want to retire. Watch refund deadlines in Australia, Japan and Korea.</p></div>
-  </div>
-  <p class="note" style="margin-top:20px">General information only, not financial, tax or legal advice. Agreement lists come from each government's published list (US SSA, Canada, Australia DSS, Japan JPS, Korea NPS, Brazil, Argentina, Chile, Mexico IMSS, India MEA, NZ Work and Income) and can change; each agreement covers different benefits. Confirm every entitlement with the pension body concerned. Workplace and private pensions are generally not covered by EU aggregation or bilateral agreements.</p>
+  <div class="rules" style="margin-top:14px"><div class="rcard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><h3>One pension per country</h3><p class="one">Each country where you worked a year or more pays its own share.</p><details class="more"><summary>More</summary><p>Every EU/EEA country, Switzerland and (under post-Brexit arrangements) the UK where you were insured for at least a year pays its own old-age pension, sized to your time there, at its own pension age.</p></details></div><div class="rcard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M6 17v-3M10 17v-6M14 17V8M18 17V4"/></svg><h3>Years add up in Europe</h3><p class="one">Your years across Europe count together towards each country's minimum.</p><details class="more"><summary>More</summary><p>If a European country needs a minimum number of years, it must count your years in the other European countries too ("aggregation"). Spells under a year are usually counted by the other countries instead of paid separately.</p></details></div><div class="rcard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg><h3>Outside Europe: treaties</h3><p class="one">An agreement lets years count together. Without one, each country's own rules apply.</p><details class="more"><summary>More</summary><p>The US, Canada, Australia, Japan, Korea, India and Latin American countries have bilateral agreements with some European countries, and Spain, Portugal and much of Latin America share an Ibero-American convention. Where an agreement exists, years can usually be added together; where none does, each country's own minimum applies.</p></details></div><div class="rcard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/></svg><h3>Claim once, early</h3><p class="one">Apply where you live, at least six months before you want to retire.</p><details class="more"><summary>More</summary><p>Within Europe, and usually under an agreement, apply to the pension body where you live; it contacts the others. Start at least six months before you want to retire. Watch refund deadlines in Australia, Japan and Korea.</p></details></div></div>
+  <details class="more" style="margin-top:18px"><summary>About these rules</summary><p class="note" style="margin:0">General information only, not financial, tax or legal advice. Agreement lists come from each government's published list (US SSA, Canada, Australia DSS, Japan JPS, Korea NPS, Brazil, Argentina, Chile, Mexico IMSS, India MEA, NZ Work and Income) and can change; each agreement covers different benefits. Confirm every entitlement with the pension body concerned. Workplace and private pensions are generally not covered by EU aggregation or bilateral agreements.</p></details>
   <p style="margin-top:22px"><a href="#tool" style="display:inline-block;background:var(--navy);color:#fff;text-decoration:none;padding:12px 20px;border-radius:6px;font-weight:600">Find your pensions: start with your countries ↓</a></p>
 </div></section>
 <style>
@@ -128,6 +133,19 @@ button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data
 #accDlg{border:0;border-radius:10px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .smenu{position:relative}.sm{position:absolute;left:0;top:calc(100% + 6px);z-index:30;background:var(--bg);border:1px solid var(--gold);border-radius:8px;min-width:290px;padding:4px 0;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .sm button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:10px 16px;min-height:44px;background:transparent}.sm button b{display:block}.sm button span{display:block;font-size:13px;color:var(--mut);font-weight:400}.sm button:hover,.sm button:focus-visible{background:var(--pan)}
+details.more{margin-top:10px}details.more>summary{cursor:pointer;list-style:none;color:var(--navy);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;min-height:32px}
+:root[data-theme=dark] details.more>summary{color:var(--gold)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) details.more>summary{color:var(--gold)}}
+details.more>summary::-webkit-details-marker{display:none}details.more>summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-3px 0 0 2px;transition:transform .15s}
+details.more[open]>summary::after{transform:rotate(-135deg);margin-top:3px}details.more[open]>summary{margin-bottom:8px}.dark details.more>summary{color:var(--gold)}
+.ic{width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.chips span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(201,168,76,.45);border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;color:#fff}.chips .ic{width:22px;height:22px}
+.hbtn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none}
+.rcard{display:flex;flex-direction:column;gap:8px}.rcard p.one{color:var(--ink)!important;font-size:16px!important;margin:0!important}
+.qa{display:flex;gap:8px;flex-wrap:wrap}.qa a,.qa button{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:6px;font-size:14px;font-weight:500;text-decoration:none;background:var(--bg);color:var(--ink);cursor:pointer}
+.qa a:hover,.qa button:hover{border-color:var(--gold)}.obc{font-size:13px;font-weight:600;color:var(--warn)}
+details.step>summary{cursor:pointer;list-style:none}details.step>summary::-webkit-details-marker{display:none}details.step>summary b{display:inline!important}details.step>summary::after{content:" +";color:var(--gold);font-weight:700}details.step[open]>summary::after{content:" −"}details.step p{margin:6px 0 0;color:var(--mut);font-size:15px}
+#mSave{background:var(--gold);color:#0a1f44;border-color:var(--gold);font-weight:600}#mSave:hover{filter:brightness(1.07)}
+#openFile{background:light-dark(#f7f0dc,#2b2513);border-color:var(--gold);color:var(--ink);font-weight:600}#openFile:hover{background:light-dark(#f1e5c3,#3a321a)}
 #accDlg::backdrop{background:rgba(10,31,68,.55)}#accDlg form{padding:22px}#accDlg label{display:block;font-size:13px;color:var(--mut);margin:12px 0 3px}
 #accDlg input{width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;text-transform:uppercase;letter-spacing:.04em}
 </style>
@@ -145,7 +163,7 @@ button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data
     <div class="rows" id="rows"></div>
     <div class="acts"><button class="pri" id="add">+ Add a country</button><button id="clear">Start blank</button><button id="sample">Show example</button></div>
     <div class="acts"><div class="smenu"><button id="mSave" aria-haspopup="true" aria-expanded="false">Save to a file ▾</button><div class="sm" id="saveMenu" hidden><button data-sv="pdf"><b>PDF</b><span>A summary to read, print or send</span></button><button data-sv="word"><b>Word</b><span>A summary you can edit (.docx)</span></button><button data-sv="data"><b>Data file</b><span>To open again in this tool and carry on (.json)</span></button></div></div><button id="openFile">Open a saved file</button><input type="file" id="fileIn" accept=".json,application/json" hidden></div>
-    <p class="note" id="fileMsg" aria-live="polite">Save everything you have entered on your own device. PDF and Word give you a summary to keep, print or edit: your career, what each country means for you, contacts, obligations, your tracker and your letter. The data file is the one you can open here later, in any browser, to carry on. Your access key is not included. These files hold personal details, so keep them somewhere safe.</p>
+    <p class="note" id="fileMsg" aria-live="polite">Keep a copy: PDF or Word to read and print, or a data file to open here later.</p><details class="more"><summary>About saving</summary><p class="note" style="margin:0">PDF and Word give you a summary to keep, print or edit: your career, what each country means for you, contacts, obligations, your tracker and your letter. The data file is the one you can open here later, in any browser, to carry on. Your access key is not included. These files hold personal details, so keep them somewhere safe.</p></details>
     <div class="prof">
       <div><label for="pc1">Citizenship</label><select id="pc1"></select></div>
       <div><label for="pc2">Second citizenship</label><select id="pc2"></select></div>
@@ -181,7 +199,7 @@ button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data
 </style>
 <section class="band" style="background:var(--pan)"><div class="wrap">
   <h2>Country by country</h2>
-  <p class="lead">Each country keeps its own record of your contributions until you reach its pension age. Here is what each of yours is likely to mean, and where to get the record.</p>
+  <p class="lead">What each country is likely to mean for you, and how to reach it. Open <b>More details</b> for the full picture.</p>
   <div class="cards" id="cards"></div>
 </div></section>
 
@@ -224,20 +242,21 @@ textarea{width:100%;min-height:360px;padding:12px;border:1px solid var(--line);b
 <section class="band"><div class="wrap two">
   <div>
     <h2>General steps</h2>
+    <p class="lead" style="margin-bottom:6px">Tap a step for the detail.</p>
     <ol class="plan" id="plan"></ol>
   </div>
   <div>
     <h2>Request your record</h2>
-    <p class="lead" style="margin-bottom:12px">An editable letter asking a pension body for your insurance record, in the local language with an English version underneath. Fill in the bracketed details, then copy it into an email, a portal message or a printed letter.</p>
+    <p class="lead" style="margin-bottom:12px">A ready-made request in the local language, with English underneath. Fill in the [brackets], then send it.</p>
     <div class="lsel"><label for="lto">Address it to</label><select id="lto"></select><label for="llang">Language</label><select id="llang"></select><button id="copy">Copy letter</button><span id="copied" class="note" style="margin:0"></span></div>
     <textarea id="letter" aria-label="Request letter"></textarea>
-    <p class="note">The letter is in the recipient's language first, with the English text below it so they can check it. Translations are provided as a convenience and may contain errors: ask a fluent speaker to read the letter before you send it, and fill in the bracketed fields in both versions.</p>
-    <p class="note"><b>Sending it safely.</b> Only email your ID number and dates where the card says "Email accepted". Where it says "Secure form / portal only", paste the letter into that form; otherwise post it. We check contacts against official sources in rotation, covering every country about every six weeks (latest weekly review: <span class="rv">14 Dec 2026</span>). They can change at short notice, so confirm on the body's own website before you send personal details.</p>
+    <details class="more"><summary>Before you send</summary><p class="note">The letter is in the recipient's language first, with the English text below it so they can check it. Translations are provided as a convenience and may contain errors: ask a fluent speaker to read the letter before you send it, and fill in the bracketed fields in both versions.</p>
+    <p class="note"><b>Sending it safely.</b> Only email your ID number and dates where the card says "Email accepted". Where it says "Secure form / portal only", paste the letter into that form; otherwise post it. We check contacts against official sources in rotation, covering every country about every six weeks (latest weekly review: <span class="rv">14 Dec 2026</span>). They can change at short notice, so confirm on the body's own website before you send personal details.</p></details>
   </div>
 </div></section>
 <section class="band" id="tracker"><div class="wrap">
   <h2>Your tracker</h2>
-  <p class="lead" style="margin:0">Follow each country from first contact to a confirmed record. Press <b>Update</b> as things happen; it stays in this browser.</p>
+  <p class="lead" style="margin:0">From request to confirmed record, country by country. Press <b>Update</b> as things happen.</p>
   <div class="trk-sum" id="tsum"></div>
   <div class="trk" id="trk"></div>
 </div></section>
@@ -299,7 +318,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div id="notices"></div>
   <div class="upd">
     <div><h2 style="margin-top:0">Kept up to date</h2>
-      <p class="lead" style="margin:6px 0 0">Every week, Tosú Advisory looks for changes to pension rules and social security agreements, and checks a group of countries in detail against official sources. Each country's contacts, links and listed obligations are checked about every six weeks. Any change is published here.</p>
+      <p class="lead" style="margin:6px 0 0">Checked every week against official sources.</p><details class="more"><summary>How we check</summary><p class="note" style="margin:0">Every week, Tosú Advisory looks for changes to pension rules and social security agreements, and checks a group of countries in detail against official sources. Each country's contacts, links and listed obligations are checked about every six weeks. Any change is published here.</p></details>
       <p class="note">Content version <span id="cv">2026.12.14</span> · latest weekly review <span class="rv">14 Dec 2026</span> · next review <span id="nr">17 Dec 2026</span></p></div>
     <div><h3 style="margin:0">What's changed</h3><ul id="changes"><li><b>14 Dec 2026.</b> Weekly content feed launched. Official contact routes added for all 34 countries.</li></ul>
       <h3 style="margin:18px 0 0">Tell us what you think</h3><p style="margin:6px 0 0;font-size:15px">Something wrong, unclear or missing? <a href="mailto:info@tosuadvisory.com?subject=Global%20Pension%20Finder%20feedback">Email info@tosuadvisory.com</a>. Your career details never leave your browser, so please don't include them unless you want to.</p></div>
@@ -396,14 +415,14 @@ function verdict(k,keys,per){
   if(isEur(k)){
     const out=others.filter(x=>!isEur(x)&&C[x].g!=='ot'&&agr(k,x)).map(x=>C[x].n);
     const extra=out.length?` It also has an agreement with ${list(out)}, so those years can count too.`:'';
-    return m>=12?['ok','Likely pension from here','You were insured here for a year or more, so this country should pay its own pension at its pension age, sized to your time here. Your years elsewhere in Europe count towards any minimum it sets.'+extra]
-      :['lo','Counted elsewhere','Under a year here: this country usually does not pay a separate pension, but the months must be added to your record in the other European countries. Make sure they are on file.'+extra];
+    return m>=12?['ok','Likely pension from here','You were insured here for a year or more, so this country should pay its own pension at its pension age, sized to your time here. Your years elsewhere in Europe count towards any minimum it sets.'+extra,'Should pay you its own pension for your time here.']
+      :['lo','Counted elsewhere','Under a year here: this country usually does not pay a separate pension, but the months must be added to your record in the other European countries. Make sure they are on file.'+extra,'Under a year: added to your record in your other European countries.'];
   }
-  if(C[k].g==='ot')return['na','Check agreement','Whether these years count depends on whether that country has a social security agreement with the others you worked in. Ask its pension body.'];
+  if(C[k].g==='ot')return['na','Check agreement','Whether these years count depends on whether that country has a social security agreement with the others you worked in. Ask its pension body.','Depends on whether it has an agreement with your other countries.'];
   const ok=others.filter(x=>agr(k,x)).map(x=>C[x].n),no=others.filter(x=>!agr(k,x)&&x!=='OT'&&x!=='OE').map(x=>C[x].n);
   const oe=others.includes('OE')?' For the "other EU/EEA country", check that country\'s agreement list.':'';
-  if(ok.length)return['ok','Agreement applies',`${C[k].n} has a social security agreement with ${list(ok)}: years there can usually be added together to qualify, and each country pays for its own share. Its own rule: ${C[k].min}.`+(no.length?` No agreement with ${list(no)}, so those years will not help here.`:'')+oe];
-  return['lo','Own rules only',`No social security agreement with the other countries you entered, so only your time here counts. Its own rule: ${C[k].min}.`+oe];
+  if(ok.length)return['ok','Agreement applies',`${C[k].n} has a social security agreement with ${list(ok)}: years there can usually be added together to qualify, and each country pays for its own share. Its own rule: ${C[k].min}.`+(no.length?` No agreement with ${list(no)}, so those years will not help here.`:'')+oe,`Years here can count together with ${list(ok)}.`];
+  return['lo','Own rules only',`No social security agreement with the other countries you entered, so only your time here counts. Its own rule: ${C[k].min}.`+oe,'No agreement with your other countries: only your time here counts.'];
 }
 /* ===== Access: free full access until 7 Jan 2027, then one country free; a 12-month key unlocks all ===== */
 const ACCESS={freeUntil:'2027-01-07',price:'€29',shopUrl:'https://buy.stripe.com/3cIaEZc4w8Pp4iE8AMaAw03',salt:'tosu-pf-2026'}; /* Stripe one-off payment link, 12-month key */
@@ -482,10 +501,12 @@ function renderTracker(keys,per,ok){const ks=keys.filter(ok);
       <div><label>They confirmed (years · months)</label><div class="yr"><input type="number" min="0" max="60" data-f="cy" value="${esc(t.cy??'')}" placeholder="yrs"><input type="number" min="0" max="11" data-f="cm" value="${esc(t.cm??'')}" placeholder="mo"></div></div>
       <div class="full"><label>Notes (reference number, who you spoke to)</label><input data-f="note" value="${esc(t.note||'')}"></div></div>`:'';
     return `<div class="trow"><div class="tc"><b>${esc(C[k].n)}</b><span>You entered ${fy(e)}</span>${t.note?`<span>${esc(t.note)}</span>`:''}</div><ol class="stp">${steps}</ol><button data-ed="${k}">${OPEN_ED===k?'Done':'Update'}</button>${ed}</div>`}).join('');}
+$('cards').addEventListener('click',e=>{const l=e.target.closest('[data-letter]');if(l){$('lto').value=l.dataset.letter;$('lto').dispatchEvent(new Event('change'));$('letter').scrollIntoView({behavior:'smooth',block:'center'})}});
 $('trk').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(b){OPEN_ED=OPEN_ED===b.dataset.ed?null:b.dataset.ed;render();return}
   const l=e.target.closest('[data-letter]');if(l){$('lto').value=l.dataset.letter;$('lto').dispatchEvent(new Event('change'));$('letter').scrollIntoView({behavior:'smooth',block:'center'})}});
 $('trk').addEventListener('change',e=>{const f=e.target.dataset.f,box=e.target.closest('.ted');if(!f||!box)return;const k=box.dataset.k;(TR[k]=TR[k]||{})[f]=e.target.value;saveTR();
   const pos=e.target.dataset.f;render();const el=document.querySelector(`.ted[data-k="${k}"] [data-f="${pos}"]`);if(el)el.focus()});
+let PLAN=[];
 function render(){
   const per=calc(),keys=Object.keys(per),open=k=>full()||k===keys[0],ukeys=keys.filter(open);accBar(keys.length);renderTracker(keys,per,open);
   const tot=keys.reduce((s,k)=>s+per[k].m,0),pay=keys.filter(k=>isEur(k)?per[k].m>=12:C[k].g!=='ot'&&verdict(k,keys,per)[0]==='ok').length;
@@ -499,11 +520,13 @@ function render(){
   }
   $('cards').innerHTML=keys.length?keys.map(k=>{const c=C[k],m=per[k].m;
     if(!open(k))return `<article class="card locked"><header><h3>${esc(c.n)}</h3><span class="yrs">${fy(m)}</span></header><span class="tag lk">Locked</span><p>Whether ${esc(c.n)} pays you a pension, who to contact and your request letter are included with a 12-month key.</p><div class="acts"><button type="button" class="cta ak">Unlock all countries</button></div></article>`;
-    const [cls,tag,txt]=verdict(k,keys,per);
-    return `<article class="card"><header><h3>${esc(c.n)}</h3><span class="yrs">${fy(m)}</span></header><span class="tag ${cls}">${tag}</span><p>${txt}</p>${c.dl?`<p class="dl">${esc(c.dl)}</p>`:''}<dl>
+    const [cls,tag,txt,one]=verdict(k,keys,per),t=CT[k]||{},nob=obFor(k,true).filter(o=>o.k!=='info').length;
+    const qa=[t.m==='e'&&t.e&&t.e.includes('@')&&!t.e.includes(' ')?`<a href="mailto:${t.e}">✉ Email</a>`:'',t.f?`<a href="${t.f}" target="_blank" rel="noopener">⌂ Online form</a>`:'',c.u?`<a href="${c.u}" target="_blank" rel="noopener">↗ Website</a>`:'',`<button type="button" data-letter="${k}">✎ Letter</button>`].join('');
+    return `<article class="card"><header><h3>${esc(c.n)}</h3><span class="yrs">${fy(m)}</span></header><span class="tag ${cls}">${tag}</span><p>${esc(one)}</p>${c.dl?`<p class="dl">${esc(c.dl)}</p>`:''}${nob?`<span class="obc">⚑ ${nob} ${nob===1?'thing':'things'} to act on, see More details</span>`:''}<div class="qa">${qa}</div>
+    <details class="more"><summary>More details</summary><p style="margin:0 0 10px">${txt}</p><dl>
     <dt>State pension record</dt><dd>${c.u?`<a href="${c.u}" target="_blank" rel="noopener">${esc(c.b)}</a>`:esc(c.b)} — ask for: ${esc(c.a)}</dd>
     <dt>Workplace &amp; private pensions</dt><dd>${esc(c.t)}${c.tu?` <a href="${c.tu}" target="_blank" rel="noopener">${esc(c.tn)}</a>`:''}</dd>
-    ${ctHtml(k)}<dt>Have ready</dt><dd>Your ${esc(c.id)}, employer names and dates</dd></dl>${obHtml(k,true)}</article>`}).join('')+citCards(keys):'<p class="note">Your countries will appear here.</p>';
+    ${ctHtml(k)}<dt>Have ready</dt><dd>Your ${esc(c.id)}, employer names and dates</dd></dl>${obHtml(k,true)}</details></article>`}).join('')+citCards(keys):'<p class="note">Your countries will appear here.</p>';
   const names=ukeys.filter(k=>C[k].g!=='ot').map(k=>C[k].n);
   const dls=ukeys.filter(k=>C[k].dl).map(k=>C[k].dl);
   const obl=[...ukeys.flatMap(k=>obFor(k,true).filter(o=>o.k!=='info'&&!(o.k==='act'&&C[k].dl)).map(o=>C[k].n+': '+o.h)),...PROF.c.filter(k=>!keys.includes(k)).flatMap(k=>obFor(k,false).filter(o=>o.k!=='info').map(o=>C[k].n+': '+o.h))];
@@ -516,7 +539,7 @@ function render(){
     ...(keys.some(isEur)?[['Try Find Your Pension','The European Tracking Service already shows personal data for Belgium and France, with more countries joining: findyourpension.eu.']]:[]),
     ['Keep one file','Note each country\'s ID number, login, contact and the date you asked. The tool remembers your career in this browser.'],
     ['Claim once, at least six months ahead','When retirement nears, apply in the country where you live (or last worked). Within Europe, and under most agreements, it requests the records from the others. Where no agreement exists, claim from that country directly. Each country pays at its own pension age, which can be years apart.']];
-  $('plan').innerHTML=plan.map(p=>`<li><div><b>${esc(p[0])}</b>${esc(p[1])}</div></li>`).join('');
+  PLAN=plan;$('plan').innerHTML=plan.map(p=>`<li><details class="step"><summary><b>${esc(p[0])}</b></summary><p>${esc(p[1])}</p></details></li>`).join('');
   const cur=$('lto').value;$('lto').innerHTML=ukeys.map(k=>`<option value="${k}">${esc(C[k].n)}</option>`).join('');
   if(ukeys.includes(cur))$('lto').value=cur;langs();letter();
 }
@@ -639,7 +662,7 @@ function report(){
         how:t.m?MDL[t.m]:'',ct:[t.w,t.e&&'Email: '+t.e,t.f&&'Online form or portal: '+t.f,t.p&&'Phone: '+t.p,t.a&&'Post: '+t.a,t.x].filter(Boolean),id:c.id,ob:obs(k,true)}}),
     cit:PROF.c.filter(k=>!keys.includes(k)).map(k=>({n:nm(k),ob:obs(k,false)})).filter(x=>x.ob.length),
     tracker:uk.map(k=>{const x=trState(k,per[k].m),t=x.t;return [nm(k),t.sent?fdt(t.sent)+(t.via?', by '+VIA[t.via]:''):'Not yet',t.resp?fdt(t.resp):'No reply yet',x.conf==null?'Not entered':fy(x.conf),x.steps[2][1],x.steps[3][1],t.note||'']}),
-    plan:[...document.querySelectorAll('#plan li')].map(li=>{const b=li.querySelector('b').textContent;return [b,li.querySelector('div').textContent.slice(b.length)]}),
+    plan:PLAN.map(p=>[p[0],p[1]]),
     letterTo:$('lto').selectedOptions[0]?.textContent||'',letter:$('letter').value};
 }
 const DISC='General information only, not financial, tax or legal advice. Rules, agreements and contact details can change: confirm every entitlement with the pension body concerned before you act or send personal details.';
