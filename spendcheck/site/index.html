@@ -30,6 +30,8 @@ button{cursor:pointer}
 .mtools{display:flex;gap:8px;flex-wrap:wrap}
 .mtools button{background:transparent;border:1px solid #454C61;color:#F3E6CF;border-radius:2px;padding:9px 13px;font-size:14px;min-height:42px}
 .mtools button:hover{border-color:#D9A55B}
+.smenu{position:relative}.sm{position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:#121A2E;border:1px solid #A8752F;min-width:260px;padding:4px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.mtools .sm button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:10px 16px;min-height:44px}.sm button span{display:block;font-size:13px;color:#A6A196}.sm button:hover,.sm button:focus-visible{background:#19233B}
 
 .shell{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 82px)}
 .docket{background:var(--panel);color:#F3E6CF;padding:24px 24px 40px;border-top:1px solid #232A3A}
@@ -117,6 +119,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 td small{display:block;color:var(--muted);font-size:14px}
 .list{list-style:none;margin:0;padding:0}
 .list li{padding:10px 0;border-bottom:1px solid var(--line)}
+.pdfbox td,.pdfbox th{overflow-wrap:normal}
 .foot{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:34px;padding-top:14px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--panel);color:#F6E7CF;padding:11px 18px;border-radius:2px;font-size:15px;z-index:20;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 32px)}
 .toast button{background:none;border:0;color:#E5B873;text-decoration:underline;padding:6px}
@@ -161,7 +164,7 @@ td small{display:block;color:var(--muted);font-size:14px}
   <div class="mtools">
     <button id="mNew">New client</button>
     <button id="mOpen">Open a file</button>
-    <button id="mSave">Save to a file</button>
+    <div class="smenu"><button id="mSave" aria-haspopup="true" aria-expanded="false">Save to a file ▾</button><div class="sm" id="saveMenu" hidden><button id="sPdf"><b>Report as PDF</b><span>To send or print</span></button><button id="sWord"><b>Report as Word</b><span>To edit before sending (.docx)</span></button><button id="sJson"><b>Working file</b><span>To open again in Spend Check (.json)</span></button></div></div>
   </div>
 </header>
 <div class="shell">
@@ -296,8 +299,8 @@ function toast(m,fn){const e=$('toast');e.textContent=m;if(fn){const b=document.
 /* ---------- saving and copying ---------- */
 async function save(name,data,type){
   try{
-    if(window.claude?.use){const d=await window.claude.use('downloads');if(!d) throw Error('none');await d.save({filename:name,data:new Blob([data],{type})});toast('Saved')}
-    else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Saved to your downloads')}
+    if(window.claude?.use){const d=await window.claude.use('downloads');if(!d) throw Error('none');await d.save({filename:name,data:data instanceof Blob?data:new Blob([data],{type})});toast('Saved')}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Saved to your downloads')}
   }catch(e){toast('The file was not saved. Use Copy report text instead.')}
 }
 const slug=()=>(S.client||'client').normalize('NFD').replace(/[^\w ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()||'client';
@@ -404,7 +407,7 @@ function vReport(){
   const c=calc(),n=c.checks.length;
   $('view').innerHTML=`${n?`<div class="ask noprint"><p><b>Draft: ${plural(n,'check')} still open.</b></p><ul class="warns" style="margin:0">${c.checks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
   <div id="report">${reportHTML(c)}</div>
-  <div class="row top noprint"><button class="btn" id="saveReport">Save the report</button><button class="btn ghost" id="copyReport">Copy report text</button>${window.claude?.use?'':'<button class="btn ghost" id="print">Print or save as PDF</button>'}</div>`;
+  <div class="row top noprint"><button class="btn" id="sPdf2">Save as PDF</button><button class="btn ghost" id="sWord2">Save as Word</button><button class="btn ghost" id="copyReport">Copy report text</button>${window.claude?.use?'':'<button class="btn ghost" id="print">Print or save as PDF</button>'}</div>`;
 }
 function render(){
   document.querySelectorAll('#rail [data-go]').forEach(b=>b.dataset.go===S.step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
@@ -412,6 +415,49 @@ function render(){
 }
 function go(s){S.step=s;$('ask').innerHTML='';render();window.scrollTo(0,0)}
 function replace(n,msg){const old=S;S=n;open=new Set();$('ask').innerHTML='';render();window.scrollTo(0,0);toast(msg,()=>{S=old;render()})}
+
+/* ---------- Word and PDF ---------- */
+const LIBS={docx:['https://cdn.jsdelivr.net/npm/docx@9.16.2/dist/index.iife.js','docx'],pdf:['https://cdn.jsdelivr.net/npm/html2pdf.js@0.14.0/dist/html2pdf.bundle.min.js','html2pdf']},got={};
+function lib(k){const [src,g]=LIBS[k];if(window[g]) return Promise.resolve(window[g]);
+  return got[k]||(got[k]=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=src;sc.onload=()=>window[g]?ok(window[g]):no(Error('load'));sc.onerror=()=>{delete got[k];no(Error('load'))};document.head.append(sc)}))}
+function menu(on){$('saveMenu').hidden=!on;$('mSave').setAttribute('aria-expanded',on);if(on) $('sPdf').focus()}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.smenu')) menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('saveMenu').hidden){menu(false);$('mSave').focus()}});
+async function busy(b,label,fn){const t=b.innerHTML;b.disabled=true;b.textContent=label;try{await fn()}catch(x){toast(x.message==='load'?'The export could not load. Check your connection and try again.':'The file could not be made. Use Copy report text instead.')}finally{b.disabled=false;b.innerHTML=t}}
+const fname=ext=>`spend-check-${slug()}.${ext}`;
+function exportPdf(b){busy(b.id==='sPdf'?$('mSave'):b,'Preparing PDF…',async()=>{
+  const h=await lib('pdf'),box=document.createElement('div');
+  box.className='main pdfbox';box.style.cssText='width:700px;max-width:700px;padding:0;margin:0;background:#fff';box.innerHTML=reportHTML(calc());
+  const blob=await h().set({margin:[12,12,14,12],filename:fname('pdf'),image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff'},
+    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['tr','li','.bar','.tiles','.verdict','.sec']}}).from(box).outputPdf('blob');
+  await save(fname('pdf'),blob,'application/pdf')})}
+function exportWord(b){busy(b.id==='sWord'?$('mSave'):b,'Preparing Word file…',async()=>{
+  const D=await lib('docx'),c=calc(),{cut,ren,keep}=parts(c),NAVY='0D1B3D',GOLD='7F5F22',GREY='5C6478';
+  const R=(t,o={})=>new D.TextRun({text:String(t??''),font:'Arial',size:21,...o});
+  const P=(runs,o={})=>new D.Paragraph({children:[].concat(runs).map(x=>typeof x==='string'?R(x):x),spacing:{after:120},...o});
+  const H=(t,l=2)=>new D.Paragraph({children:[new D.TextRun({text:t,font:'Georgia',size:l===1?40:28,bold:true,color:NAVY})],heading:l===1?D.HeadingLevel.HEADING_1:D.HeadingLevel.HEADING_2,spacing:{before:l===1?120:300,after:120}});
+  const B=t=>P(t,{bullet:{level:0}});
+  const cell=(t,o={})=>new D.TableCell({children:[].concat(t).map(x=>x instanceof D.Paragraph?x:P(x,{spacing:{after:0}})),margins:{top:80,bottom:80,left:100,right:100},...o});
+  const head=t=>cell(new D.Paragraph({children:[R(t,{bold:true,color:'FFFFFF'})]}),{shading:{fill:NAVY,type:D.ShadingType.CLEAR,color:'auto'}});
+  const right=t=>new D.Paragraph({children:[R(t)],alignment:D.AlignmentType.RIGHT});
+  const table=(rows,widths)=>new D.Table({rows,width:{size:100,type:D.WidthType.PERCENTAGE},columnWidths:widths});
+  const kids=[
+    P(R('Confidential'+(S.sample?'. Sample: the client, people and figures are fictional.':''),{bold:true,color:GOLD})),
+    H(`${S.client||'The client'} ${c.saving?'could save '+eur(c.saving)+' a year':'has no saving counted yet'}`,1),
+    P(lead(c)),
+    table([['Software reviewed',eur(c.total)+' (of which '+eur(c.ai)+' is AI)'],['Savings identified, a year',eur(c.saving)],['Could fall in the first 12 months',eur(c.firstYear)],['Confirmed so far, a year',eur(c.confirmed)]]
+      .map(([k,v])=>new D.TableRow({children:[cell(k),cell(right(v))]})),[5600,3400])];
+  if(cut.length){kids.push(H(cut.length===1?'One action to approve':cut.length+' actions to approve'),
+    table([new D.TableRow({tableHeader:true,children:['Decision','Tool and next step','Owner','Saving a year','Act by'].map(head)}),
+      ...cut.map(r=>new D.TableRow({cantSplit:true,children:[cell(R(r.t.decision,{bold:true})),cell([P(R(r.t.name,{bold:true}),{spacing:{after:40}}),P(R(r.t.reason,{color:GREY,size:19}),{spacing:{after:0}})]),cell(r.t.owner||'To name'),cell(right(eur(r.saving))),cell(when(r))]}))],[1300,3900,1400,1300,1200]))}
+  if(ren.length){kids.push(H('To renegotiate'));ren.forEach(r=>kids.push(B([R(r.t.name,{bold:true}),R(` (${eur(r.cost)} a year). ${r.t.reason} ${r.deadline?'Act by '+when(r)+'.':''} ${r.saving?'Estimated saving: '+eur(r.saving)+'.':'No saving is counted until the supplier quotes.'}`)])))}
+  if(keep.length){kids.push(H('To keep'));keep.forEach(r=>kids.push(B([R(r.t.name,{bold:true}),R(` (${r.cost?eur(r.cost)+' a year':'no cost'}). ${r.t.reason}`)])))}
+  kids.push(H('Notes'),P(R(`Unused seats cost ${eur(c.unused)} a year. That figure is not added to the saving, because some seats may be reused. A saving is confirmed only when there is a cancelled bill, a credit or a new contract. No saving is guaranteed. Figures exclude VAT and come from the records supplied. Check the contract terms before giving notice.`,{color:GREY,size:19})),
+    P(R(relLine(),{color:GREY,size:19})),P(R(`Review date ${fmt(S.date)||'not set'}. Prepared by ${S.prepared||'Tosú Advisory'}, independent AI investment advice. info@tosuadvisory.com, +353 87 639 2269.`,{color:GREY,size:19})));
+  const foot=new D.Footer({children:[new D.Paragraph({children:[R('Confidential · © 2026 Tosú Advisory. All rights reserved. · Page ',{size:16,color:GREY}),new D.TextRun({children:[D.PageNumber.CURRENT],font:'Arial',size:16,color:GREY})]})]});
+  const doc=new D.Document({creator:'Tosú Advisory',title:'Spend Check: '+(S.client||'client'),sections:[{properties:{page:{margin:{top:1134,bottom:1134,left:1134,right:1134}}},footers:{default:foot},
+    headers:{default:new D.Header({children:[new D.Paragraph({children:[new D.TextRun({text:'Tosú Advisory',font:'Georgia',size:22,bold:true,color:GOLD}),R('   Spend Check: AI and software',{size:18,color:GREY})]})]})},children:kids}]});
+  await save(fname('docx'),await D.Packer.toBlob(doc),'application/vnd.openxmlformats-officedocument.wordprocessingml.document')})}
 
 /* ---------- paste ---------- */
 function rowsOf(txt){
@@ -475,10 +521,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b) 
     case 'pasteClose':$('pasteBox').hidden=true;break;
     case 'pasteAdd':try{const p=paste($('pasteText').value);if(!p.list.length) throw Error('No tools were found in that text.');S.tools.push(...p.list);render();
         toast(plural(p.list.length,'tool')+' added.'+(p.bad?' '+plural(p.bad,'renewal date')+' could not be read.':'')+(p.list.some(t=>!t.type)?' Choose a category for each.':''))}catch(x){toast(x.message)}break;
-    case 'saveReport':save(`spend-check-${slug()}.html`,`<!DOCTYPE html><html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spend Check: ${esc(S.client)||'client'}</title><style>${document.querySelector('style').textContent}</style></head><body><main class="main" style="margin:auto">${reportHTML(calc())}</main></body></html>`,'text/html');break;
+    case 'sPdf':case 'sPdf2':menu(false);exportPdf(b);break;
+    case 'sWord':case 'sWord2':menu(false);exportWord(b);break;
+    case 'sJson':menu(false);save(`spend-check-${slug()}.json`,JSON.stringify(S,null,1),'application/json');break;
     case 'copyReport':copy(reportText());break;
     case 'print':window.print();break;
-    case 'mSave':save(`spend-check-${slug()}.json`,JSON.stringify(S,null,1),'application/json');break;
+    case 'mSave':menu($('saveMenu').hidden);break;
     case 'mOpen':$('picker').click();break;
     case 'mNew':$('ask').innerHTML=`<div class="ask"><p><b>Start a new client?</b> This clears ${S.sample?'the sample':'the current entries. Save them to a file first if you need them'}.</p><div class="row"><button class="btn small" id="newYes">Start blank</button><button class="btn small ghost" id="newSample">Load the sample</button><button class="btn small ghost" id="newNo">Cancel</button></div></div>`;$('newYes').focus();break;
     case 'newYes':replace(BLANK(),'Blank check ready');break;
