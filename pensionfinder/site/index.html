@@ -126,6 +126,8 @@ button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data
 .accbar .acb{display:flex;gap:8px;flex-wrap:wrap}.gbtn{background:var(--gold);color:#0a1f44;border:0;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px}
 .card.locked{opacity:.92}.card.locked p{color:var(--mut)}.tag.lk{background:var(--pan);color:var(--mut)}
 #accDlg{border:0;border-radius:10px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.smenu{position:relative}.sm{position:absolute;left:0;top:calc(100% + 6px);z-index:30;background:var(--bg);border:1px solid var(--gold);border-radius:8px;min-width:290px;padding:4px 0;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.sm button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:10px 16px;min-height:44px;background:transparent}.sm button b{display:block}.sm button span{display:block;font-size:13px;color:var(--mut);font-weight:400}.sm button:hover,.sm button:focus-visible{background:var(--pan)}
 #accDlg::backdrop{background:rgba(10,31,68,.55)}#accDlg form{padding:22px}#accDlg label{display:block;font-size:13px;color:var(--mut);margin:12px 0 3px}
 #accDlg input{width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;text-transform:uppercase;letter-spacing:.04em}
 </style>
@@ -142,8 +144,8 @@ button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data
     <p class="lead" style="margin-bottom:12px">One line per job or spell of work. Overlaps and gaps are fine.</p>
     <div class="rows" id="rows"></div>
     <div class="acts"><button class="pri" id="add">+ Add a country</button><button id="clear">Start blank</button><button id="sample">Show example</button></div>
-    <div class="acts"><button id="saveFile">Save to a file</button><button id="openFile">Open a saved file</button><input type="file" id="fileIn" accept=".json,application/json" hidden></div>
-    <p class="note" id="fileMsg" aria-live="polite">Save to a file keeps everything you have entered (countries and dates, citizenship, where you live, and your tracker dates and notes) on your own device. Open it later in any browser to carry on. Your access key is not included. The file holds personal details, so keep it somewhere safe.</p>
+    <div class="acts"><div class="smenu"><button id="mSave" aria-haspopup="true" aria-expanded="false">Save to a file ▾</button><div class="sm" id="saveMenu" hidden><button data-sv="pdf"><b>PDF</b><span>A summary to read, print or send</span></button><button data-sv="word"><b>Word</b><span>A summary you can edit (.docx)</span></button><button data-sv="data"><b>Data file</b><span>To open again in this tool and carry on (.json)</span></button></div></div><button id="openFile">Open a saved file</button><input type="file" id="fileIn" accept=".json,application/json" hidden></div>
+    <p class="note" id="fileMsg" aria-live="polite">Save everything you have entered on your own device. PDF and Word give you a summary to keep, print or edit: your career, what each country means for you, contacts, obligations, your tracker and your letter. The data file is the one you can open here later, in any browser, to carry on. Your access key is not included. These files hold personal details, so keep them somewhere safe.</p>
     <div class="prof">
       <div><label for="pc1">Citizenship</label><select id="pc1"></select></div>
       <div><label for="pc2">Second citizenship</label><select id="pc2"></select></div>
@@ -613,10 +615,90 @@ $('lto').onchange=()=>{$('llang').value='';langs();letter()};
 $('llang').onchange=letter;
 $('copy').onclick=async()=>{const t=$('letter').value;try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied'}catch(e){$('letter').select();$('copied').textContent='Press Ctrl/Cmd+C to copy'}setTimeout(()=>$('copied').textContent='',2500)};
 /* Save to / open from a file: everything the user entered, kept on their own device */
-$('saveFile').onclick=()=>{const d={tool:'Tosú Global Pension Finder',format:1,saved:new Date().toISOString(),career:isSample?[]:rows,profile:PROF,tracker:TR};
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));
-  a.download='Pension-Finder-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  $('fileMsg').textContent=isSample?'Saved, but only the example is showing: add your own countries first, then save again.':'Saved. Look for the file in your Downloads folder.'};
+/* ---------- Save as PDF, Word or data file ---------- */
+const LIBS={docx:['https://cdn.jsdelivr.net/npm/docx@9.16.2/dist/index.iife.js','docx'],pdf:['https://cdn.jsdelivr.net/npm/html2pdf.js@0.14.0/dist/html2pdf.bundle.min.js','html2pdf']},got={};
+function lib(k){const [src,g]=LIBS[k];if(window[g])return Promise.resolve(window[g]);
+  return got[k]||(got[k]=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=src;sc.onload=()=>window[g]?ok(window[g]):no(Error('load'));sc.onerror=()=>{delete got[k];no(Error('load'))};document.head.append(sc)}))}
+async function saveBlob(name,blob){
+  if(window.claude?.use){const d=await window.claude.use('downloads');if(!d)throw Error('none');await d.save({filename:name,data:blob});return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+const fname=ext=>'Pension-Finder-'+new Date().toISOString().slice(0,10)+'.'+ext;
+const fm=x=>{const m=mi(x);return m==null?'':new Date(Date.UTC(Math.floor(m/12),m%12,1)).toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'})};
+const fdt=x=>{const d=new Date(x+'T12:00:00Z');return isNaN(d)?x:d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})};
+const MDL={e:'Email accepted',f:'Secure form or portal only',p:'Post or phone'};
+function report(){
+  const per=calc(),keys=Object.keys(per),open=k=>full()||k===keys[0],uk=keys.filter(open),nm=k=>C[k]?C[k].n:k;
+  const tot=keys.reduce((a,k)=>a+per[k].m,0),pay=keys.filter(k=>isEur(k)?per[k].m>=12:C[k].g!=='ot'&&verdict(k,keys,per)[0]==='ok').length;
+  const obs=(k,w)=>obFor(k,w).map(o=>({k:OBK[o.k],h:o.h,t:o.t,s:o.s}));
+  return {sample:isSample,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),
+    summary:[['Countries with a record',String(keys.length)],['Years of work entered',String(Math.floor(tot/12))],['Countries where your time should count',String(pay)],['Citizenship',PROF.c.map(nm).join(' and ')||'Not given'],['Where you live now',PROF.l?nm(PROF.l):'Not given']],
+    career:rows.filter(r=>mi(r[1])!=null&&mi(r[2])!=null&&mi(r[2])>=mi(r[1])).map(r=>[nm(r[0]),fm(r[1]),fm(r[2]),fy(mi(r[2])-mi(r[1])+1)]),
+    locked:keys.filter(k=>!open(k)).map(nm),
+    countries:uk.map(k=>{const c=C[k],t=CT[k]||{},v=verdict(k,keys,per);
+      return {n:c.n,time:fy(per[k].m),tag:v[1],txt:v[2],dl:c.dl||'',rec:c.b+(c.u?' ('+c.u+')':''),ask:c.a,wp:c.t+(c.tu?' '+(c.tn||'')+': '+c.tu:''),
+        how:t.m?MDL[t.m]:'',ct:[t.w,t.e&&'Email: '+t.e,t.f&&'Online form or portal: '+t.f,t.p&&'Phone: '+t.p,t.a&&'Post: '+t.a,t.x].filter(Boolean),id:c.id,ob:obs(k,true)}}),
+    cit:PROF.c.filter(k=>!keys.includes(k)).map(k=>({n:nm(k),ob:obs(k,false)})).filter(x=>x.ob.length),
+    tracker:uk.map(k=>{const x=trState(k,per[k].m),t=x.t;return [nm(k),t.sent?fdt(t.sent)+(t.via?', by '+VIA[t.via]:''):'Not yet',t.resp?fdt(t.resp):'No reply yet',x.conf==null?'Not entered':fy(x.conf),x.steps[2][1],x.steps[3][1],t.note||'']}),
+    plan:[...document.querySelectorAll('#plan li')].map(li=>{const b=li.querySelector('b').textContent;return [b,li.querySelector('div').textContent.slice(b.length)]}),
+    letterTo:$('lto').selectedOptions[0]?.textContent||'',letter:$('letter').value};
+}
+const DISC='General information only, not financial, tax or legal advice. Rules, agreements and contact details can change: confirm every entitlement with the pension body concerned before you act or send personal details.';
+const TRH=['Country','Request sent','Reply','Confirmed','Record check','Next step','Notes'];
+function repHTML(R){const e=esc,tb=(h,rs)=>`<table><tr>${h.map(x=>`<th>${e(x)}</th>`).join('')}</tr>${rs.map(r=>`<tr>${r.map(x=>`<td>${e(x)}</td>`).join('')}</tr>`).join('')}</table>`;
+  return `<style>.pr{font:11.5px/1.5 Inter,Arial,sans-serif;color:#0c1a33}.pr h1,.pr h2,.pr h3{font-family:'Source Serif 4',Georgia,serif;color:#0a1f44;margin:0}.pr h1{font-size:24px;margin:4px 0 6px}.pr h2{font-size:17px;margin:20px 0 8px;padding-top:8px;border-top:2px solid #c9a84c}.pr h3{font-size:14px;margin:0 0 4px}
+  .pr .ph{background:#0a1f44;color:#fff;padding:14px 16px}.pr .ph b{font-family:Georgia,serif;font-size:15px}.pr .ph b span{color:#c9a84c}.pr .ph small{float:right;color:#c9d3e6}.pr .pg{color:#8a6a1f;font-weight:600}
+  .pr table{width:100%;border-collapse:collapse;margin:4px 0 8px}.pr th{background:#0a1f44;color:#fff;text-align:left;padding:5px 6px;font-weight:600}.pr td{border-bottom:1px solid #d9dfea;padding:5px 6px;vertical-align:top}
+  .pr .pc{border:1px solid #d9dfea;border-left:4px solid #c9a84c;padding:10px 12px;margin:0 0 10px}.pr .pt{display:inline-block;background:#f3f5f9;padding:1px 8px;border-radius:10px;font-weight:600;font-size:11px;margin-bottom:4px}
+  .pr dl{margin:6px 0 0;font-size:11.5px}.pr p{font-size:11.5px}.pr dt{font-weight:600;color:#4d5b73;font-size:10.5px;margin-top:5px}.pr dd{margin:0}.pr .po{margin-top:6px;padding-left:8px;border-left:2px solid #c9a84c}.pr .pm{color:#4d5b73}.pr pre{white-space:pre-wrap;font:inherit;background:#f3f5f9;padding:10px;margin:0}.pr ol{padding-left:18px;margin:0}.pr li{margin-bottom:5px}</style>
+  <div class="pr"><div class="ph"><b>Tosú <span>Advisory</span></b><small>Global Pension Finder</small></div>
+  <p class="pg">Confidential: your personal pension summary${R.sample?'. Example career, not your own.':''}</p><h1>My pensions across ${R.countries.length+R.locked.length} ${R.countries.length+R.locked.length===1?'country':'countries'}</h1><p class="pm">Saved on ${e(R.date)}. Open the data file in the Global Pension Finder at pensionfinder.tosuadvisory.com to update it.</p>
+  ${tb(['Summary',''],R.summary)}<h2>My working life</h2>${tb(['Country','From','To','Time'],R.career)}
+  ${R.locked.length?`<p class="pm">Not included: ${e(R.locked.join(', '))}. A 12-month key unlocks every country.</p>`:''}
+  <h2>Country by country</h2>${R.countries.map(c=>`<div class="pc"><h3>${e(c.n)} <span class="pm" style="font-weight:400">· ${e(c.time)}</span></h3><span class="pt">${e(c.tag)}</span><div>${e(c.txt)}</div>${c.dl?`<p class="pg" style="margin:6px 0 0">${e(c.dl)}</p>`:''}
+    <dl><dt>State pension record</dt><dd>${e(c.rec)}. Ask for: ${e(c.ask)}</dd><dt>Workplace and private pensions</dt><dd>${e(c.wp)}</dd>${c.ct.length?`<dt>How to contact · ${e(c.how)}</dt><dd>${c.ct.map(e).join('<br>')}</dd>`:''}<dt>Have ready</dt><dd>Your ${e(c.id)}, employer names and dates</dd></dl>
+    ${c.ob.map(o=>`<div class="po"><b>${e(o.k)}: ${e(o.h)}</b><br>${e(o.t)} <span class="pm">Source: ${e(o.s)}</span></div>`).join('')}</div>`).join('')}
+  ${R.cit.map(c=>`<div class="pc"><h3>${e(c.n)} <span class="pm" style="font-weight:400">· because of your citizenship</span></h3>${c.ob.map(o=>`<div class="po"><b>${e(o.k)}: ${e(o.h)}</b><br>${e(o.t)} <span class="pm">Source: ${e(o.s)}</span></div>`).join('')}</div>`).join('')}
+  <h2>My tracker</h2>${tb(TRH,R.tracker)}<h2>Steps</h2><ol>${R.plan.map(p=>`<li><b>${e(p[0])}.</b> ${e(p[1])}</li>`).join('')}</ol>
+  ${R.letter?`<h2>My request letter${R.letterTo?': '+e(R.letterTo):''}</h2><pre>${e(R.letter)}</pre>`:''}
+  <p class="pm" style="margin-top:16px;border-top:1px solid #d9dfea;padding-top:8px">${DISC}<br>Confidential · © 2026 Tosú Advisory. All rights reserved. · tosuadvisory.com · info@tosuadvisory.com</p></div>`}
+async function busy(label,fn){const b=$('mSave'),t=b.textContent;b.disabled=true;b.textContent=label;
+  try{await fn()}catch(x){$('fileMsg').textContent=x.message==='load'?'The file could not be prepared. Check your internet connection and try again.':'The file could not be saved. Try again, or use the data file instead.'}finally{b.disabled=false;b.textContent=t}}
+const done=()=>{$('fileMsg').textContent=isSample?'Saved, but only the example is showing: add your own countries first, then save again.':'Saved. Look for the file in your Downloads folder.'};
+function savePdf(){busy('Preparing PDF…',async()=>{const h=await lib('pdf'),box=document.createElement('div');box.style.cssText='width:700px;background:#fff';box.innerHTML=repHTML(report());
+  const blob=await h().set({margin:[12,12,14,12],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+    pagebreak:{mode:['css','legacy'],avoid:['tr','li','.po','h3','.pr dl']}}).from(box).outputPdf('blob');await saveBlob(fname('pdf'),blob);done()})}
+function saveWord(){busy('Preparing Word file…',async()=>{const D=await lib('docx'),R=report(),NAVY='0A1F44',GOLD='8A6A1F',GREY='4D5B73';
+  const T=(t,o={})=>new D.TextRun({text:String(t??''),font:'Arial',size:20,...o});
+  const P=(runs,o={})=>new D.Paragraph({children:[].concat(runs).map(x=>typeof x==='string'?T(x):x),spacing:{after:100},...o});
+  const H=(t,l=2)=>new D.Paragraph({children:[new D.TextRun({text:t,font:'Georgia',size:l===1?36:l===2?28:24,bold:true,color:NAVY})],heading:[0,D.HeadingLevel.HEADING_1,D.HeadingLevel.HEADING_2,D.HeadingLevel.HEADING_3][l],spacing:{before:l===3?200:300,after:100},keepNext:true});
+  const cell=(t,hd)=>new D.TableCell({children:[P(T(t,hd?{bold:true,color:'FFFFFF',size:18}:{size:18}),{spacing:{after:0}})],margins:{top:60,bottom:60,left:80,right:80},...(hd?{shading:{fill:NAVY,type:D.ShadingType.CLEAR,color:'auto'}}:{})});
+  const tbl=(h,rs)=>new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},rows:[new D.TableRow({tableHeader:true,children:h.map(x=>cell(x,true))}),...rs.map(r=>new D.TableRow({cantSplit:true,children:r.map(x=>cell(x))}))]});
+  const lab=(l,v)=>P([T(l+': ',{bold:true,color:GREY}),T(v)]);
+  const ob=o=>P([T(o.k+': '+o.h,{bold:true}),T('. '+o.t+' '),T('Source: '+o.s,{color:GREY,size:18})],{indent:{left:280},border:{left:{style:D.BorderStyle.SINGLE,size:12,color:'C9A84C',space:6}}});
+  const k=[P(T('Confidential: your personal pension summary'+(R.sample?'. Example career, not your own.':''),{bold:true,color:GOLD})),
+    H(`My pensions across ${R.countries.length+R.locked.length} ${R.countries.length+R.locked.length===1?'country':'countries'}`,1),
+    P(T(`Saved on ${R.date}. Open the data file in the Global Pension Finder at pensionfinder.tosuadvisory.com to update it.`,{color:GREY})),
+    tbl(['Summary',''],R.summary),H('My working life'),tbl(['Country','From','To','Time'],R.career)];
+  if(R.locked.length)k.push(P(T(`Not included: ${R.locked.join(', ')}. A 12-month key unlocks every country.`,{color:GREY})));
+  k.push(H('Country by country'));
+  R.countries.forEach(c=>{k.push(H(`${c.n} · ${c.time}`,3),P(T(c.tag,{bold:true,color:GOLD})),P(c.txt));if(c.dl)k.push(P(T(c.dl,{bold:true,color:GOLD})));
+    k.push(lab('State pension record',`${c.rec}. Ask for: ${c.ask}`),lab('Workplace and private pensions',c.wp));
+    if(c.ct.length)k.push(lab('How to contact',c.how+'. '+c.ct.join('. ')));k.push(lab('Have ready',`Your ${c.id}, employer names and dates`),...c.ob.map(ob))});
+  R.cit.forEach(c=>k.push(H(`${c.n} · because of your citizenship`,3),...c.ob.map(ob)));
+  k.push(H('My tracker'),tbl(TRH,R.tracker),H('Steps'),...R.plan.map((p,i)=>P([T(`${i+1}. ${p[0]}. `,{bold:true}),T(p[1])])));
+  if(R.letter)k.push(H('My request letter'+(R.letterTo?': '+R.letterTo:'')),...R.letter.split('\n').map(l=>P(l,{spacing:{after:0}})));
+  k.push(P(T(DISC,{color:GREY,size:18}),{spacing:{before:300}}));
+  const foot=new D.Footer({children:[new D.Paragraph({children:[T('Confidential · © 2026 Tosú Advisory. All rights reserved. · Page ',{size:16,color:GREY}),new D.TextRun({children:[D.PageNumber.CURRENT],font:'Arial',size:16,color:GREY})]})]});
+  const head=new D.Header({children:[new D.Paragraph({children:[new D.TextRun({text:'Tosú Advisory',font:'Georgia',size:22,bold:true,color:GOLD}),T('   Global Pension Finder',{size:18,color:GREY})]})]});
+  const doc=new D.Document({creator:'Tosú Advisory',title:'My pension summary',sections:[{properties:{page:{margin:{top:1134,bottom:1134,left:1134,right:1134}}},headers:{default:head},footers:{default:foot},children:k}]});
+  await saveBlob(fname('docx'),await D.Packer.toBlob(doc));done()})}
+function saveData(){busy('Saving…',async()=>{const d={tool:'Tosú Global Pension Finder',format:1,saved:new Date().toISOString(),career:isSample?[]:rows,profile:PROF,tracker:TR};
+  await saveBlob(fname('json'),new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));done()})}
+function menu(on){$('saveMenu').hidden=!on;$('mSave').setAttribute('aria-expanded',on);if(on)$('saveMenu').querySelector('button').focus()}
+$('mSave').onclick=()=>menu($('saveMenu').hidden);
+$('saveMenu').onclick=e=>{const b=e.target.closest('[data-sv]');if(!b)return;menu(false);({pdf:savePdf,word:saveWord,data:saveData})[b.dataset.sv]()};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.smenu'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('saveMenu').hidden){menu(false);$('mSave').focus()}});
 $('openFile').onclick=()=>$('fileIn').click();
 $('fileIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();
   r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||d.format!==1||!Array.isArray(d.career))throw 0;
