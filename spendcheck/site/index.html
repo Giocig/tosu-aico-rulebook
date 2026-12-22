@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tosú Spend Check: AI and software</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="claude:search" content="An interactive tool that reviews everything a company pays for in software, including AI. You list each tool or subscription with its cost, seats and contract dates, choose cancel, reduce, renegotiate or keep, and it builds a client report with savings and notice deadlines. Navy and gold on cream, with a live summary panel. Also known as a software spend audit, licence review or SaaS savings calculator.">
+<meta name="claude:search" content="An interactive tool that reviews everything a company pays for in software, including AI. You import invoices, accounting exports and licence reports, or list each tool or subscription with its cost, seats and contract dates, choose cancel, reduce, renegotiate or keep, and it builds a client report with savings and notice deadlines. Navy and gold on cream, with a live summary panel. Also known as a software spend audit, licence review or SaaS savings calculator.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap');
 :root{color-scheme:light;
@@ -95,6 +95,15 @@ details.tool[open]>summary::after{transform:rotate(225deg);margin-top:4px}
 .paste textarea{min-height:130px;font-size:16px}
 .cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}.cat{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.cat b{display:block;font-weight:600;font-size:15px}.cat small{color:var(--muted);font-size:13.5px}label.none{font-size:14px;white-space:nowrap;display:flex;gap:6px;align-items:center;min-height:40px}label.none{flex:none}label.none input{flex:none;width:18px;height:18px;accent-color:var(--navy)}
 @media(max-width:640px){.cats{grid-template-columns:minmax(0,1fr)}}
+.drop{display:block;position:relative;border:2px dashed var(--field);background:#fff;padding:22px;text-align:center;cursor:pointer;margin:14px 0 10px}.drop.over{border-color:var(--navy);background:var(--soft)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop b{display:block;font-size:17px;margin-bottom:4px}.drop span{font-size:14px;color:var(--muted)}.drop:focus-within{outline:2px solid var(--gold)}
+.pd{margin:10px 0}.pd summary{cursor:pointer;color:var(--navy);font-weight:500;min-height:40px;display:flex;align-items:center}
+.ic{background:#fff;border:1px solid var(--line);padding:12px 14px;margin-bottom:10px}.ic.off{opacity:.6}
+.ih{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(0,230px);gap:10px;align-items:center}.ih input[type=checkbox]{width:20px;height:20px;accent-color:var(--navy)}
+.ic input:not([type=checkbox]),.ic select{width:100%;min-height:42px;padding:7px 9px;border:1px solid var(--field);border-radius:2px;background:#fff;font-size:16px}.ic .in{font-weight:600}
+.ig{display:grid;grid-template-columns:1.5fr 1fr 1fr .8fr .8fr;gap:10px;margin:10px 0 6px}.ig label{font-size:13px}
+.ic small{display:block;font-size:13px;color:var(--muted);margin-top:2px}.ic small.iw{color:var(--rust)}
+@media(max-width:640px){.ih{grid-template-columns:22px minmax(0,1fr)}.ih select{grid-column:1/-1}.ig{grid-template-columns:1fr 1fr}}
 .empty{border:1px dashed var(--field);padding:30px 24px;text-align:center;color:var(--muted);margin-bottom:14px}
 
 .verdict{background:var(--sheet);border:1px solid var(--line);border-top:4px solid var(--navy);padding:26px;margin-bottom:18px}
@@ -364,10 +373,16 @@ function vSpend(){
   <div class="card"><h2 style="font-size:22px;margin-bottom:4px">Have you looked in every category?</h2><p class="tm" style="margin-bottom:12px">Check the invoices and card statements for each one. Tick a category once you have checked it and there is nothing more to add.</p>
   <div class="cats">${CATS.map(([c,l,ex])=>{const n=S.tools.filter(t=>t.type===c).length;return `<div class="cat"><div><b>${l}</b><small>${ex}</small></div>${n?`<span class="pill Keep">${plural(n,'tool')}</span>`:`<label class="none"><input type="checkbox" data-none="${c}"${S.none.includes(c)?' checked':''}> Checked</label>`}</div>`}).join('')}</div></div>
   ${S.sample?'<div class="note">This is a fictional sample. Choose New client to start a real check.</div>':''}
-  <div id="list">${c.rows.map(toolCard).join('')||'<div class="empty">No tools yet. Add the first one, or paste a list from a spreadsheet.</div>'}</div>
-  <div class="row"><button class="btn" id="add">Add a tool</button><button class="btn ghost" id="pasteOpen">Paste from a spreadsheet</button><button class="btn ghost" data-go="report">See the report</button></div>
-  <div class="card paste" id="pasteBox" hidden>${fld('pasteText','Copy the rows with their headings and paste them here. Tool and Annual cost are needed. Seats paid, Seats used, Billing, Renewal date and Notice period are read if present.',`<textarea id="pasteText" placeholder="Tool&#9;Annual cost&#9;Seats paid&#9;Seats used"></textarea>`)}
-  <div class="row top"><button class="btn" id="pasteAdd">Add these tools</button><button class="btn ghost" id="pasteClose">Close</button></div></div>`;
+  <div id="list">${c.rows.map(toolCard).join('')||'<div class="empty">No tools yet. Add the first one, or import invoices and reports.</div>'}</div>
+  <div class="row"><button class="btn" id="add">Add a tool</button><button class="btn ghost" id="impOpen">Import invoices or reports</button><button class="btn ghost" data-go="report">See the report</button></div>
+  <div class="card paste" id="impBox"${IMP.length?'':' hidden'}><h2 style="font-size:22px;margin-bottom:4px">Import invoices or reports</h2>
+  <p class="tm">Files are read in this browser. Nothing is uploaded to Tosú or anyone else.</p>
+  <label class="drop" id="drop"><input type="file" id="impFiles" multiple accept=".csv,.tsv,.txt,.xlsx,.xls,.xlsm,.ods,.pdf,.png,.jpg,.jpeg,.webp,image/*"><b>Choose files or drop them here</b>
+  <span>Spreadsheets of tools or invoices · bills or transactions exported from Xero, QuickBooks or Sage · user reports from Microsoft 365 or Google Workspace · PDF invoices · photos of invoices (test feature)</span></label>
+  <div id="impStatus" class="tm" role="status" aria-live="polite"></div>
+  <details class="pd"><summary>Or paste rows from a spreadsheet</summary>${fld('pasteText','Copy the rows with their headings and paste them here.',`<textarea id="pasteText" placeholder="Tool&#9;Annual cost&#9;Seats paid&#9;Seats used"></textarea>`)}
+  <div class="row top"><button class="btn small" id="pasteAdd">Read these rows</button></div></details>
+  <div id="impReview"></div><div class="row top"><button class="btn small ghost" id="impClose">Close</button></div></div>`;
 }
 function relLine(){return S.relation==='none'?'Tosú Advisory has no relationship with the suppliers in this report.':S.relation==='disclose'&&S.relationNote.trim()?'Supplier relationship: '+S.relationNote.trim():'Supplier relationships have not been checked yet.'}
 function lead(c){
@@ -409,7 +424,7 @@ function vReport(){
   <div id="report">${reportHTML(c)}</div>
   <div class="row top noprint"><button class="btn" id="sPdf2">Save as PDF</button><button class="btn ghost" id="sWord2">Save as Word</button><button class="btn ghost" id="copyReport">Copy report text</button>${window.claude?.use?'':'<button class="btn ghost" id="print">Print or save as PDF</button>'}</div>`;
 }
-function render(){
+function render(){setTimeout(()=>renderImp(),0);
   document.querySelectorAll('#rail [data-go]').forEach(b=>b.dataset.go===S.step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
   ({client:vClient,spend:vSpend,report:vReport})[S.step]();docket();store();
 }
@@ -458,6 +473,172 @@ function exportWord(b){busy(b.id==='sWord'?$('mSave'):b,'Preparing Word file…'
   const doc=new D.Document({creator:'Tosú Advisory',title:'Spend Check: '+(S.client||'client'),sections:[{properties:{page:{margin:{top:1134,bottom:1134,left:1134,right:1134}}},footers:{default:foot},
     headers:{default:new D.Header({children:[new D.Paragraph({children:[new D.TextRun({text:'Tosú Advisory',font:'Georgia',size:22,bold:true,color:GOLD}),R('   Spend Check: AI and software',{size:18,color:GREY})]})]})},children:kids}]});
   await save(fname('docx'),await D.Packer.toBlob(doc),'application/vnd.openxmlformats-officedocument.wordprocessingml.document')})}
+
+/* ---------- import: spreadsheets, exports, usage reports, invoices ---------- */
+const CDN='https://cdn.jsdelivr.net/npm/';
+LIBS.xlsx=[CDN+'@e965/xlsx@0.20.3/dist/xlsx.full.min.js','XLSX'];
+LIBS.ocr=[CDN+'tesseract.js@7.0.0/dist/tesseract.min.js','Tesseract'];
+const PDFJS=CDN+'pdfjs-dist@6.5.438/build/pdf.min.mjs',PDFW=CDN+'pdfjs-dist@6.5.438/build/pdf.worker.min.mjs';
+const VENDORS=[[/github copilot/,'GitHub Copilot','AI'],[/copilot/,'Microsoft 365 Copilot','AI'],[/openai|chatgpt/,'ChatGPT','AI'],[/anthropic|claude\.ai|\bclaude\b/,'Claude','AI'],[/gemini/,'Google Gemini','AI'],
+ [/perplexity/,'Perplexity','AI'],[/midjourney/,'Midjourney','AI'],[/otter\.ai|otter ai/,'Otter.ai','AI'],[/fireflies/,'Fireflies.ai','AI'],[/fathom/,'Fathom','AI'],[/jasper/,'Jasper','AI'],[/grammarly/,'Grammarly','AI'],
+ [/mailchimp/,'Mailchimp','Marketing'],[/adobe sign|acrobat sign/,'Adobe Acrobat Sign','Projects and files'],[/azure/,'Microsoft Azure','IT and security'],
+ [/microsoft 365|office 365|\bo365\b|microsoft/,'Microsoft 365','Office and email'],[/google workspace|g suite|gsuite|google/,'Google Workspace','Office and email'],
+ [/xero/,'Xero','Accounting and finance'],[/quickbooks|intuit/,'QuickBooks','Accounting and finance'],[/\bsage\b/,'Sage','Accounting and finance'],[/freeagent/,'FreeAgent','Accounting and finance'],[/\bdext\b|receipt bank/,'Dext','Accounting and finance'],
+ [/autoentry/,'AutoEntry','Accounting and finance'],[/hubdoc/,'Hubdoc','Accounting and finance'],[/big red cloud/,'Big Red Cloud','Accounting and finance'],[/surf accounts/,'Surf Accounts','Accounting and finance'],
+ [/brightpay/,'BrightPay','Payroll and HR'],[/thesaurus/,'Thesaurus Payroll','Payroll and HR'],[/collsoft/,'Collsoft','Payroll and HR'],[/bamboohr/,'BambooHR','Payroll and HR'],[/personio/,'Personio','Payroll and HR'],
+ [/breathe ?hr/,'BreatheHR','Payroll and HR'],[/deputy/,'Deputy','Payroll and HR'],[/workday/,'Workday','Payroll and HR'],[/indeed/,'Indeed','Payroll and HR'],
+ [/hubspot/,'HubSpot','Sales and CRM'],[/salesforce/,'Salesforce','Sales and CRM'],[/pipedrive/,'Pipedrive','Sales and CRM'],[/zoho/,'Zoho','Sales and CRM'],[/shopify/,'Shopify','Sales and CRM'],[/linkedin/,'LinkedIn','Sales and CRM'],[/apollo\.io/,'Apollo.io','Sales and CRM'],
+ [/adobe/,'Adobe Creative Cloud','Marketing'],[/canva/,'Canva','Marketing'],[/hootsuite/,'Hootsuite','Marketing'],[/buffer\.com|buffer inc/,'Buffer','Marketing'],[/godaddy/,'GoDaddy','Marketing'],[/\bwix\b/,'Wix','Marketing'],
+ [/squarespace/,'Squarespace','Marketing'],[/semrush/,'Semrush','Marketing'],[/figma/,'Figma','Marketing'],
+ [/zoom/,'Zoom','Communication'],[/slack/,'Slack','Communication'],[/ringcentral/,'RingCentral','Communication'],[/vonage/,'Vonage','Communication'],[/\b3cx\b/,'3CX','Communication'],[/aircall/,'Aircall','Communication'],
+ [/blueface/,'Blueface','Communication'],[/calendly/,'Calendly','Communication'],[/\bloom\b/,'Loom','Communication'],
+ [/dropbox/,'Dropbox','Projects and files'],[/box\.com|box inc/,'Box','Projects and files'],[/docusign/,'DocuSign','Projects and files'],[/asana/,'Asana','Projects and files'],[/monday\.com/,'monday.com','Projects and files'],
+ [/atlassian|jira|confluence|trello/,'Atlassian','Projects and files'],[/notion/,'Notion','Projects and files'],[/clickup/,'ClickUp','Projects and files'],[/smartsheet/,'Smartsheet','Projects and files'],[/\bmiro\b/,'Miro','Projects and files'],
+ [/pandadoc/,'PandaDoc','Projects and files'],[/icloud/,'iCloud','Projects and files'],
+ [/1password/,'1Password','IT and security'],[/lastpass/,'LastPass','IT and security'],[/bitdefender/,'Bitdefender','IT and security'],[/\beset\b/,'ESET','IT and security'],[/norton/,'Norton','IT and security'],
+ [/sophos/,'Sophos','IT and security'],[/malwarebytes/,'Malwarebytes','IT and security'],[/acronis/,'Acronis','IT and security'],[/datto/,'Datto','IT and security'],[/ninjaone|ninjarmm/,'NinjaOne','IT and security'],
+ [/mimecast/,'Mimecast','IT and security'],[/backblaze/,'Backblaze','IT and security'],[/teamviewer/,'TeamViewer','IT and security'],[/amazon web services|\baws\b/,'Amazon Web Services','IT and security'],
+ [/netlify/,'Netlify','IT and security'],[/github/,'GitHub','IT and security'],
+ [/karbon/,'Karbon','Industry software'],[/\bcch\b|wolters kluwer/,'CCH','Industry software'],[/\biris\b/,'IRIS','Industry software'],[/taxcalc/,'TaxCalc','Industry software'],[/senta/,'Senta','Industry software'],[/ignition/,'Ignition','Industry software']];
+const vendorOf=s=>{s=String(s||'').toLowerCase();for(const [re,name,cat] of VENDORS) if(re.test(s)) return {name,cat};return null};
+let IMP=[],IMPother=false;
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\b(ltd|limited|inc|llc|plc|gmbh|bv|ireland|emea|operations|the)\b/g,' ').replace(/\s+/g,' ').trim();
+const amt=s=>money(String(s??'').replace(/-/g,''));
+const pretty=s=>/[a-z]/.test(s)?s.trim():s.trim().toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase()).replace(/\bAi\b/g,'AI');
+function toDate(v){if(v instanceof Date) return isNaN(v)?'':v.getFullYear()+'-'+String(v.getMonth()+1).padStart(2,'0')+'-'+String(v.getDate()).padStart(2,'0');
+  const s=String(v||'').trim();let d=date(s);if(d) return d;let m;
+  if(m=s.match(/^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})/)){const i='janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(m[1].toLowerCase());if(i>=0&&i%3===0) return date(`${m[2]} ${m[1]} ${m[3]}`)}
+  if(m=s.match(/(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3})[a-z]*\.?,?\s+(\d{4})/)) return date(`${m[1]} ${m[2]} ${m[3]}`);
+  if(m=s.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2})$/)) return date(`${m[1]}/${m[2]}/20${m[3]}`);
+  if(m=s.match(/(\d{4}-\d{2}-\d{2})|(\d{1,2}[\/.]\d{1,2}[\/.]\d{4})/)) return date(m[0]);return ''}
+function matchTool(name){const n=norm(name),v=vendorOf(name);
+  let i=S.tools.findIndex(t=>norm(t.name)===n);if(i<0&&n) i=S.tools.findIndex(t=>{const m=norm(t.name);return m&&(m.includes(n)||n.includes(m))&&vendorOf(t.name)?.name===v?.name});
+  if(i<0&&v){const same=S.tools.map((t,j)=>[vendorOf(t.name)?.name,j]).filter(x=>x[0]===v.name);if(same.length===1) i=same[0][1]}
+  return i}
+const prop=(o)=>({use:true,name:'',type:'',cost:'',billing:'',paid:'',used:'',renewal:'',source:'',note:'',warn:'',other:false,...o,target:o.target??matchTool(o.name)});
+
+/* rows from a spreadsheet: work out what kind of table it is */
+const has1=(H,re)=>H.findIndex(h=>re.test(h));
+function fromRows(rows,src){
+  rows=rows.map(r=>r.map(c=>c instanceof Date?toDate(c):String(c??'').trim())).filter(r=>r.some(x=>x));
+  let hi=-1;for(let i=0;i<Math.min(rows.length,15);i++){const r=rows[i].filter(x=>x),words=r.filter(x=>/[a-z]/i.test(x)&&!/^\d/.test(x));if(r.length>=2&&words.length>=r.length*.7&&rows.length>i+1){hi=i;break}}
+  if(hi<0) throw Error(src+': no heading row was found.');
+  const H=rows[hi].map(h=>h.toLowerCase()),body=rows.slice(hi+1);
+  const prod=has1(H,/assigned products|^licen[cs]es?$|^licen[cs]e(s)? (name|assigned)|^products?$|^product (name|title)|^sku/),user=has1(H,/user principal|^e-?mail|^user|display name|^name$/);
+  const total=has1(H,/total licen|purchased|^total$|available units|^quantity|prepaid/),assigned=has1(H,/assigned licen|^assigned$|consumed/);
+  if(prod>=0&&user>=0) return usage(H,body,prod,src);
+  if(prod>=0&&total>=0) return body.map(r=>r[prod]&&prop({name:pretty(r[prod]),type:vendorOf(r[prod])?.cat||'',paid:amt(r[total]),used:assigned>=0?amt(r[assigned]):'',source:src,
+    note:assigned>=0?'Seats used here means assigned. Upload a user activity report for real use.':''})).filter(Boolean);
+  if(has1(H,/^tool$|annual cost|seats paid/)>=0) return toolRows(rows.slice(hi),src);
+  const d=has1(H,/date/),sup=[/contact|supplier|vendor|payee|merchant|^name$|^company/,/description|details|narrative|memo|reference|^particulars/].map(re=>has1(H,re)).find(i=>i>=0);
+  const net=has1(H,/^net|excl|ex\.? vat|subtotal|before (vat|tax)/),gross=has1(H,/^gross|^total|^amount|value|^debit|paid out|money out|withdrawal/);
+  if(d>=0&&sup!==undefined&&(net>=0||gross>=0)) return transactions(body,d,sup,net>=0?net:gross,net<0,src);
+  if(has1(H,/tool|supplier|software|product/)>=0) return toolRows(rows.slice(hi),src);
+  throw Error(src+': the columns were not recognised. It needs a supplier or tool name and an amount.');
+}
+function toolRows(rows,src){const p=paste(rows.map(r=>r.map(c=>String(c).replace(/[\t\n]/g,' ')).join('\t')).join('\n'));
+  return p.list.map(t=>prop({...t,type:t.type||vendorOf(t.name)?.cat||'',source:src}))}
+function usage(H,body,prod,src){
+  const act=H.map((h,i)=>/last (activity|sign|login|active|use)/.test(h)?i:-1).filter(i=>i>=0),del=has1(H,/is deleted/),per={},ref=ms(S.date)||Date.now();
+  body.forEach(r=>{if(del>=0&&/true|yes/i.test(r[del])) return;
+    String(r[prod]||'').split(/\s*\+\s*|\s*;\s*|\s*\|\s*|,\s+(?=\S)/).map(x=>x.trim()).filter(x=>x&&!/^(none|unlicensed|n\/a)$/i.test(x)).forEach(x=>{const k=pretty(x),words=norm(k).split(' ').filter(w=>w.length>3&&!/microsoft|google|business|standard|basic|premium|plan/.test(w)),own=act.filter(i=>words.some(w=>H[i].includes(w))),use=own.length?own:act,
+      last=use.map(i=>ms(toDate(r[i]))).filter(x=>!isNaN(x));per[k]=per[k]||{a:0,u:0};per[k].a++;if(last.length&&Math.max(...last)>=ref-30*DAY) per[k].u++})});
+  return Object.entries(per).map(([name,c])=>prop({name,type:vendorOf(name)?.cat||'',paid:c.a,used:act.length?c.u:'',source:src,
+    note:(act.length?'Seats used counts people active in the 30 days before the review date. ':'This report has no activity dates, so seats used is blank. ')+'Seats paid counts assigned licences; unassigned ones are on the invoice.'}))}
+function transactions(body,d,sup,a,gross,src){
+  const rows=body.map(r=>({d:toDate(r[d]),s:r[sup],v:amt(r[a])})).filter(r=>r.d&&r.s&&r.v),g={};
+  if(!rows.length) throw Error(src+': no dated payments were found.');
+  const t=rows.map(r=>ms(r.d)),max=Math.max(...t),min=Math.min(...t),span=Math.max(30,(max-min)/DAY);
+  rows.forEach(r=>{const v=vendorOf(r.s),k=v?v.name:norm(r.s).split(' ').slice(0,3).join(' ');if(!k) return;(g[k]=g[k]||{v,name:v?v.name:pretty(r.s),list:[]}).list.push(r)});
+  return Object.values(g).map(x=>{const L=x.list.sort((p,q)=>p.d.localeCompare(q.d)),yr=L.filter(r=>ms(r.d)>max-365*DAY),gaps=L.slice(1).map((r,i)=>(ms(r.d)-ms(L[i].d))/DAY).sort((p,q)=>p-q);
+    const gap=gaps.length?gaps[Math.floor(gaps.length/2)]:null,sum=yr.reduce((s,r)=>s+r.v,0),last=L.at(-1);
+    let billing=gap===null||gap>300?'Annual':gap<=45?'Monthly':'Monthly',cost;
+    if(span>=330) cost=sum;else if(billing==='Monthly') cost=sum/L.length*12;else cost=last.v;
+    const renewal=billing==='Annual'?addMonths(last.d,12):'';
+    return prop({name:x.name,type:x.v?.cat||'',cost:Math.round(cost*100)/100,billing,renewal,source:src,other:!x.v,use:!!x.v,
+      note:`${plural(L.length,'payment')} from ${fmt(L[0].d)} to ${fmt(last.d)}.`+(span<330&&L.length>1?' The annual cost is estimated from a shorter period.':'')+(renewal?' Renewal date estimated from the last payment.':''),
+      warn:gross?'The amount may include VAT. Enter the cost excluding VAT.':''})}).sort((p,q)=>q.cost-p.cost);
+}
+
+/* invoices: PDF text or photo text */
+function fromInvoice(text,src,ocr){
+  const T=text.replace(/\r/g,''),lines=T.split('\n').map(l=>l.trim()).filter(Boolean),low=T.toLowerCase();
+  const v=vendorOf(low.slice(0,800))||vendorOf(low);
+  const name=v?v.name:pretty(lines.find(l=>/[a-z]{3}/i.test(l)&&l.length<60&&!/invoice|receipt|bill to|page|date|tax/i.test(l))||src.replace(/\.[^.]+$/,''));
+  const M=/(?:€|eur|£|gbp|\$|usd)?\s?(\d{1,3}(?:[,.\s]\d{3})*[.,]\d{2}|\d+[.,]\d{2})\b/gi;
+  const onLine=(re)=>{for(let i=lines.length-1;i>=0;i--) if(re.test(lines[i])){const m=[...lines[i].matchAll(M)];const n=m.length?m:[...(lines[i+1]||'').matchAll(M)];if(n.length) return amt(n.at(-1)[1])}return ''};
+  let net=onLine(/sub-?total|net amount|total (excl|ex|before)|amount excl|excl\.? vat|ex vat|total net/i),tot=onLine(/total due|amount due|balance due|grand total|invoice total|total amount|amount paid|^total\b/i);
+  const all=[...T.matchAll(M)].map(m=>amt(m[1])).filter(Boolean);if(!net&&!tot&&all.length) tot=Math.max(...all);
+  const cur=/£|\bgbp\b/i.test(T)?'GBP':/\$|\busd\b/i.test(T)&&!/€|\beur\b/i.test(T)?'USD':'EUR';
+  const dl=lines.find(l=>/invoice date|date of issue|issue date|date issued|billing date|^date\b/i.test(l))||'',inv=toDate(dl.replace(/^.*?date[^:\d]*:?\s*/i,''))||toDate(T);
+  const billing=/annual|yearly|per year|\/ ?yr|12 months|1 year|per annum/i.test(T)?'Annual':/monthly|per month|\/ ?mo\b|1 month/i.test(T)?'Monthly':'';
+  const sm=T.match(/\b(\d{1,4})\s*(?:x\s*)?(?:users?|seats?|licen[cs]es?|members?)\b/i)||T.match(/\b(?:qty|quantity|seats|users|licen[cs]es)\s*:?\s*(\d{1,4})\b/i);
+  const each=net||tot,cost=each?Math.round(each*(billing==='Annual'?1:12)*100)/100:'';
+  const w=[];if(!net&&tot) w.push('Only a total including VAT was found. Enter the cost excluding VAT.');if(cur!=='EUR') w.push(`The invoice is in ${cur}. Convert the cost to euro.`);if(!billing) w.push('The billing period was not found, so it is taken as monthly.');if(!each) w.push('No amount was found. Enter the annual cost.');if(ocr) w.push('Read from a photo: check every figure.');
+  return [prop({name,type:v?.cat||'',cost,billing:billing||'Monthly',paid:sm?+sm[1]:'',renewal:billing==='Annual'&&inv?addMonths(inv,12):'',source:src,
+    note:(inv?'Invoice dated '+fmt(inv)+'. ':'')+(each?`${eur(each)} ${billing==='Annual'?'a year':'a month'} on the invoice.`:''),warn:w.join(' ')})];
+}
+async function pdfText(buf,status){
+  const pdfjs=await import(PDFJS);pdfjs.GlobalWorkerOptions.workerSrc=PDFW;
+  const doc=await pdfjs.getDocument({data:buf,isEvalSupported:false}).promise;let out='';
+  for(let i=1;i<=Math.min(doc.numPages,6);i++){const c=await (await doc.getPage(i)).getTextContent();out+=c.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('')+'\n'}
+  if(out.replace(/\s/g,'').length>40) return {text:out};
+  status('This PDF is a scan. Reading it as a photo…');const pg=await doc.getPage(1),vp=pg.getViewport({scale:2.5}),cv=document.createElement('canvas');
+  cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp,canvas:cv}).promise;return {text:await ocrText(cv,status),ocr:true}}
+async function ocrText(img,status){const T=await lib('ocr');
+  const w=await T.createWorker('eng',1,{workerPath:CDN+'tesseract.js@7.0.0/dist/worker.min.js',corePath:CDN+'tesseract.js-core@7.0.0',langPath:CDN+'@tesseract.js-data/eng@1.0.0/4.0.0_best_int',
+    logger:m=>m.status==='recognizing text'&&status(`Reading the photo… ${Math.round(m.progress*100)}%`)});
+  try{return (await w.recognize(img)).data.text}finally{await w.terminate()}}
+async function importFiles(files){
+  const st=$('impStatus'),status=m=>st.textContent=m,out=[],errs=[];
+  for(const f of files){const ext=(f.name.split('.').pop()||'').toLowerCase(),src=f.name;status('Reading '+src+'…');
+    try{
+      if(f.size>25e6) throw Error(src+': the file is larger than 25 MB.');
+      if(['csv','tsv','txt'].includes(ext)) out.push(...fromRows(rowsOf(await f.text()),src));
+      else if(['xlsx','xls','xlsm','ods'].includes(ext)){const X=await lib('xlsx'),wb=X.read(await f.arrayBuffer(),{type:'array',cellDates:true});let n=0;
+        for(const sh of wb.SheetNames){try{const p=fromRows(X.utils.sheet_to_json(wb.Sheets[sh],{header:1,raw:true,defval:''}),wb.SheetNames.length>1?src+' ('+sh+')':src);out.push(...p);n+=p.length}catch(e){}}
+        if(!n) throw Error(src+': no sheet with recognisable columns was found.')}
+      else if(ext==='pdf'){const r=await pdfText(new Uint8Array(await f.arrayBuffer()),status);out.push(...fromInvoice(r.text,src,r.ocr))}
+      else if(/^image\//.test(f.type)||['png','jpg','jpeg','webp','gif','bmp'].includes(ext)){if(/heic|heif/.test(f.type+ext)) throw Error(src+': HEIC photos are not supported. Save the photo as JPEG.');out.push(...fromInvoice(await ocrText(f,status),src,true))}
+      else throw Error(src+': this file type is not supported.')
+    }catch(x){errs.push(x.message==='load'?src+': the reader could not load. Check your connection and try again.':/^[^:]+:/.test(x.message)&&x.message.startsWith(src)?x.message:src+': it could not be read.')}}
+  /* the same supplier from several invoices becomes one entry */
+  const merged=[];out.forEach(p=>{const q=merged.find(m=>m.target<0&&p.target<0&&norm(m.name)===norm(p.name)&&m.source!==p.source&&/invoice/i.test(m.note+p.note));
+    if(q){if(p.renewal>q.renewal){q.renewal=p.renewal}for(const k of ['paid','used','cost','type']) if(!has(q[k])||q[k]==='') q[k]=p[k];q.source+=', '+p.source;q.note='Several invoices. '+p.note}else merged.push(p)});
+  /* seats from a usage report join the payments for the same product */
+  merged.filter(u=>u.target<0&&!has(u.cost)&&has(u.paid)).forEach(u=>{const v=vendorOf(u.name)?.name;if(!v) return;
+    if(merged.filter(x=>x.target<0&&!has(x.cost)&&vendorOf(x.name)?.name===v).length!==1) return;
+    const c=merged.find(x=>x!==u&&x.target<0&&has(x.cost)&&!has(x.paid)&&vendorOf(x.name)?.name===v);if(!c) return;
+    Object.assign(c,{name:u.name,paid:u.paid,used:u.used,source:c.source+', '+u.source,note:c.note+' '+u.note});merged.splice(merged.indexOf(u),1)});
+  IMP=IMP.concat(merged);status(errs.length?errs.join(' '):'');renderImp();
+  if(merged.length) {const k=merged.filter(p=>!p.other).length;toast((k===1?'1 entry':k+' entries')+' ready to check.'+(merged.length>k?' '+(merged.length-k)+' other suppliers are hidden.':''))}}
+function renderImp(){
+  const box=$('impReview');if(!box) return;const shown=IMP.map((p,i)=>[p,i]).filter(([p])=>IMPother||!p.other),others=IMP.filter(p=>p.other).length;
+  if(!IMP.length){box.innerHTML='';return}
+  const toolOpt=p=>`<option value="-1"${p.target<0?' selected':''}>Add as a new tool</option>`+S.tools.map((t,j)=>`<option value="${j}"${p.target===j?' selected':''}>Update ${esc(t.name||'unnamed tool')}</option>`).join('');
+  const I=(i,k,v,type='text',lab)=>`<input aria-label="${lab}" data-imp="${i}" data-ik="${k}" ${type==='number'?'type="number" min="0" step="any" inputmode="decimal"':''} value="${esc(v)}">`;
+  const ent=n=>n===1?'1 entry':n+' entries',F=(i,id,lab,inner)=>`<div class="f"><label for="im${i}${id}">${lab}</label>${inner}</div>`;
+  box.innerHTML=`<h2 style="font-size:22px;margin:20px 0 4px">Check before adding</h2><p class="tm">Untick anything that isn't a software subscription. Costs are per year, excluding VAT.</p>
+  ${shown.map(([p,i])=>`<div class="ic${p.use?'':' off'}"><div class="ih"><input type="checkbox" aria-label="Add ${esc(p.name)}" data-imp="${i}" data-ik="use"${p.use?' checked':''}>
+   <input class="in" aria-label="Tool name" data-imp="${i}" data-ik="name" value="${esc(p.name)}"><select aria-label="Goes to" data-imp="${i}" data-ik="target">${toolOpt(p)}</select></div>
+   <div class="ig">${F(i,'t','Category',`<select id="im${i}t" data-imp="${i}" data-ik="type">${opt(CAT,p.type,'Choose one')}</select>`)}
+   ${F(i,'c','Annual cost €',`<input id="im${i}c" data-imp="${i}" data-ik="cost" type="number" min="0" step="any" inputmode="decimal" value="${esc(p.cost)}">`)}
+   ${F(i,'b','Billing',`<select id="im${i}b" data-imp="${i}" data-ik="billing">${opt(BILL,p.billing,'Keep as is')}</select>`)}
+   ${F(i,'p','Seats paid',`<input id="im${i}p" data-imp="${i}" data-ik="paid" type="number" min="0" step="1" inputmode="numeric" value="${esc(p.paid)}">`)}
+   ${F(i,'u','Seats used',`<input id="im${i}u" data-imp="${i}" data-ik="used" type="number" min="0" step="1" inputmode="numeric" value="${esc(p.used)}">`)}</div>
+   <small>${esc(p.source)}. ${esc(p.note)}</small>${p.warn?`<small class="iw">${esc(p.warn)}</small>`:''}</div>`).join('')}
+  ${others?`<button class="btn small ghost" id="impOther" style="margin-top:4px">${IMPother?'Hide':'Show'} ${others===1?'1 other supplier':others+' other suppliers'} not recognised as software</button>`:''}
+  <div class="row top"><button class="btn" id="impAdd">Add ${ent(IMP.filter(p=>p.use).length)}</button><button class="btn ghost" id="impClear">Discard</button></div>`;
+}
+function applyImp(){let a=0,u=0;
+  IMP.filter(p=>p.use&&p.name.trim()).forEach(p=>{const n=k=>has(p[k])?Number(p[k]):'';
+    if(p.target>=0&&S.tools[p.target]){const t=S.tools[p.target];if(has(p.cost)) t.cost=n('cost');if(p.billing) t.billing=p.billing;if(has(p.paid)) t.paid=n('paid');if(has(p.used)) t.used=n('used');
+      if(p.renewal&&!t.renewal) t.renewal=p.renewal;if(p.type&&!t.type) t.type=p.type;t.reason=(t.reason?t.reason+' ':'')+'Updated from '+p.source+'.';u++}
+    else{S.tools.push(T(p.name.trim(),p.type,'','','',n('cost'),n('paid'),n('used'),'',p.billing||'Monthly',p.renewal,'','','','Imported from '+p.source+'. '+p.note));a++}});
+  IMP=[];IMPother=false;render();toast([a&&plural(a,'tool')+' added',u&&plural(u,'tool')+' updated'].filter(Boolean).join(', ')||'Nothing was selected')}
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.imp===undefined) return;const p=IMP[+d.imp];
+  p[d.ik]=d.ik==='use'?e.target.checked:d.ik==='target'?+e.target.value:['cost','paid','used'].includes(d.ik)&&e.target.value!==''?Number(e.target.value):e.target.value;if(d.ik==='use') renderImp()});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.imp!==undefined&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox') IMP[+d.imp][d.ik]=['cost','paid','used'].includes(d.ik)&&e.target.value!==''?Number(e.target.value):e.target.value},true);
 
 /* ---------- paste ---------- */
 function rowsOf(txt){
@@ -517,10 +698,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b) 
   if(d.del!==undefined){const i=+d.del,t=S.tools[i],own=S;S.tools.splice(i,1);render();return toast('Removed '+(t.name||'the tool'),()=>{own.tools.splice(i,0,t);render()})}
   switch(b.id){
     case 'add':{const t=BLANKTOOL();S.tools.push(t);open.add(t);render();$(`t${S.tools.length-1}-name`).focus();break}
-    case 'pasteOpen':$('pasteBox').hidden=false;$('pasteText').focus();break;
-    case 'pasteClose':$('pasteBox').hidden=true;break;
-    case 'pasteAdd':try{const p=paste($('pasteText').value);if(!p.list.length) throw Error('No tools were found in that text.');S.tools.push(...p.list);render();
-        toast(plural(p.list.length,'tool')+' added.'+(p.bad?' '+plural(p.bad,'renewal date')+' could not be read.':'')+(p.list.some(t=>!t.type)?' Choose a category for each.':''))}catch(x){toast(x.message)}break;
+    case 'impOpen':$('impBox').hidden=false;$('impBox').scrollIntoView({block:'start',behavior:'smooth'});break;
+    case 'impClose':$('impBox').hidden=true;break;
+    case 'pasteAdd':try{IMP=IMP.concat(fromRows(rowsOf($('pasteText').value),'Pasted rows'));$('pasteText').value='';renderImp()}catch(x){toast(x.message.replace(/^Pasted rows: /,''))}break;
+    case 'impAdd':applyImp();break;
+    case 'impClear':IMP=[];IMPother=false;renderImp();break;
+    case 'impOther':IMPother=!IMPother;renderImp();break;
     case 'sPdf':case 'sPdf2':menu(false);exportPdf(b);break;
     case 'sWord':case 'sWord2':menu(false);exportWord(b);break;
     case 'sJson':menu(false);save(`spend-check-${slug()}.json`,JSON.stringify(S,null,1),'application/json');break;
@@ -533,6 +716,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b) 
     case 'newSample':replace(SAMPLE(),'Sample loaded');break;
     case 'newNo':$('ask').innerHTML='';break;
   }});
+$('view').addEventListener('change',e=>{if(e.target.id==='impFiles'&&e.target.files.length){const f=[...e.target.files];e.target.value='';importFiles(f)}});
+for(const ev of ['dragover','dragenter']) document.addEventListener(ev,e=>{const d=e.target.closest?.('#drop');if(d){e.preventDefault();d.classList.add('over')}});
+document.addEventListener('dragleave',e=>e.target.closest?.('#drop')?.classList.remove('over'));
+document.addEventListener('drop',e=>{const d=e.target.closest?.('#drop');if(!d) return;e.preventDefault();d.classList.remove('over');if(e.dataTransfer.files.length) importFiles([...e.dataTransfer.files])});
 $('picker').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f) return;
   try{replace(clean(JSON.parse(await f.text())),'File opened')}catch(x){toast('That is not a Spend Check file.')}});
 
