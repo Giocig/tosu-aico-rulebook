@@ -165,13 +165,19 @@ td small{display:block;color:var(--muted);font-size:14px}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#acc .note{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;border-left:3px solid var(--gold)}#acc .note span{flex:1 1 300px}
+#keyDlg{border:1px solid var(--gold);border-radius:2px;padding:26px;width:min(480px,calc(100vw - 32px));background:var(--sheet);color:var(--ink)}#keyDlg::backdrop{background:rgba(9,11,18,.6)}
+#keyDlg h2{font-size:27px;margin-bottom:8px}#keyIn{text-transform:uppercase;letter-spacing:.05em}#keyMsg{color:var(--rust);font-size:15px;margin:10px 0 0;min-height:1.5em}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+@media print{#acc{display:none!important}}
 </style>
 </head>
 <body>
 <header class="masthead">
   <div><div class="mark">Tosú Spend Check</div><small>AI and software: what you pay for, what to stop paying for, and by when</small></div>
   <div class="mtools">
-    <button id="mNew">New client</button>
+    <button id="mKey">Enter key</button>
+    <button id="mNew">New check</button>
     <button id="mOpen">Open a file</button>
     <div class="smenu"><button id="mSave" aria-haspopup="true" aria-expanded="false">Save to a file ▾</button><div class="sm" id="saveMenu" hidden><button id="sPdf"><b>Report as PDF</b><span>To send or print</span></button><button id="sWord"><b>Report as Word</b><span>To edit before sending (.docx)</span></button><button id="sJson"><b>Working file</b><span>To open again in Spend Check (.json)</span></button></div></div>
   </div>
@@ -182,12 +188,19 @@ td small{display:block;color:var(--muted);font-size:14px}
     <nav class="rail" id="rail" aria-label="Steps">
       <button data-go="client">1. Client</button><button data-go="spend">2. Spend list</button><button data-go="report">3. Report</button>
     </nav>
+    <div id="acc"></div>
     <div id="ask"></div>
     <div id="view"></div>
   </main>
 </div>
 <input type="file" id="picker" accept=".json,application/json" hidden>
 <footer class="foot" style="max-width:940px;margin:0 auto;padding:16px 44px 30px"><b style="color:var(--goldtext)">Confidential</b> · © 2026 Tosú Advisory. All rights reserved. · Independent AI investment advice · info@tosuadvisory.com · +353 87 639 2269<br>Your entries stay in this browser. Nothing is sent to Tosú or anyone else unless you save a file and share it.</footer>
+<dialog id="keyDlg" aria-labelledby="keyH"><form id="keyForm" novalidate>
+  <h2 id="keyH">Unlock Spend Check</h2><p id="keyTxt"></p>
+  <div class="f"><label for="keyIn">Your key</label><input id="keyIn" autocomplete="off" spellcheck="false" placeholder="TSC-XXXX-XXXX-XXXX"></div>
+  <p id="keyMsg" role="status" aria-live="polite"></p>
+  <div class="row"><button class="btn" type="submit" id="keyGo">Activate</button><a class="btn ghost" id="keyBuy" target="_blank" rel="noopener">Subscribe</a><button class="btn ghost" type="button" id="keyNo">Close</button></div>
+</form></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
@@ -206,9 +219,53 @@ const SAMPLE=()=>({sample:true,client:'Shannonvale Foods Ltd',date:'2026-12-19',
   T('E-signature tool','Projects and files','Finance','Keep',0,1440,6,6,'','Annual','2027-09-30',30,'','','All seats are used.'),
   T('ERP demand forecasting pilot','AI','Operations','Keep',0,0,'','','','Free pilot','','','','','Review it before signing any paid contract.')
 ]});
+/* ---------- access: monthly keys ----------
+   Only fingerprints (SHA-256, first 16 characters) of the keys are listed here, never the keys themselves.
+   Groups: YYMM = month of payment; F = founding clients; T = Tosú's own use. Each has a final date.
+   A monthly key also ends 35 days after it is first activated in a browser. */
+const ACCESS={price:'€199 a month, including VAT',shopUrl:'https://buy.stripe.com/dRm9AVfgIghReXi3gsaAw04' /* Stripe payment link, monthly subscription */,freeTools:2,days:35,keys:{"2701":["2027-03-07","82fc2b22d2ade1c000514615a7de71ee3e3d742710ece84dd5968680aaac3347319f4e2ba05f32911be9cc55b33de67e6f6b2bc25439ff4cd3524a764ac1b2402cddbe13e98838763d71fd544e624d49558e7ac5d501a3e75ed218b6a93e3fc521b216cdbffcde15a2e7dfa76da60bc6dc3cefd4da2a04d389943352140c30f9754187b77cca36ceae9a51e4caf0401f2de99bbea887b54265f8594692286e751394816e44f36df444eea4a0a590e3502644e497d0feff7a1ebbcc26197f6eeab76578ea1342b823"],"2702":["2027-04-07","05e469b670452c8e9705e0f2ce694d46b240165c38d88133dd606aaa155648620454a740c2531af7614888292560602849472bb7715a3d93de0923230f2289e9bc19090fc4831d27b03eb468b924fff67ab01f88c135a40ac2b04380003c3c69ee9c38be863b862fbdc7c76ba70124b42d8b0d67d54902c623f8158036201521b44d038739e582903dc08710124a4b27153a2b94d8688f35958f32a4b841c1f9b122c45901d23b8277dd7fec5da2f5adf6cb5957f66442aff0c385792adf6bec33ff430bc9295401"],"2703":["2027-05-07","d9640aa14ada865927c3dac5a59b282dc7334e8cac948407666ff1aced3e3ee546394ec4458ae5e8771fa89fc2b57d6afdbf6c9b11ada6f161d6ba4b34cea894f0af7c3bedaf966dd79bdebc59e6969b69a2326e0fb66614564e3b515f2cf8aebeffc73d28482ec4c114fbeff2114162d53245d4c689a9f3c63229ac75be8e9ae5beb620cbf7cb3ac1feb711fb495def8cb8f39cafb5ec72787b5579074c8d8f18a080f34b99ecc52a33a926b52c407da0b7b89ce5b7051ebe0dc811e550871fe43c59eb1b4827a3"],"2704":["2027-06-07","d9a36ec65e2633e267d4ea6c12075996a300fc53db9de8fd75f1b4e37021bfbc1bf952bc34c7e166ab1e84d4a99add55f75088d402400d0458daf13f6dad3a4ffca2d3a361f78c95386c8520fada4e0f98c8a7df0dd5c0feebf0636231a92219c406923ba2cd50c843a2c232c00bd1693c6404a2c74fa9903350e3b90ed700ad074b47c87f76a8afecba3cfac96a9e1a46ff137fd39833ceca4311ad38a90da3e0f8040314d1699f7723908a6bb58f6373ab62e0c21abe105b772167dfbac8d1c49852a2606d8be3"],"2705":["2027-07-07","be06d9d6624f91f75b5790b0a5bc9bfb1874f211194f4e8ace88aae26024ab365c6cd99244062b0138b5d95e8032e5b6d9a213d0103aa8ea1652a1db65035d094c3f9817e1daf2f7230ab563e4a508817d85d05a97557d9825555ee153a96da249d3e17a4fc22706951dc08c1dcff7a7b53b6a0a790ed6e65b7bc1d008a47889dff1d45944fa6c92eb5822569095b64397d8151ac2634c8cd6be7456cd3f5df3b3009219497118e43d4f4162ac1703d638124d0ce77c812d2562b5f50e0bc0a63b77862a8ca73fff"],"2706":["2027-08-07","95b9f9316cc493750347fbbc63c2dbcd01dd65710bd558afcc879e66069375f06e871c9ec84d9740dce289377cb7ce558555fcb698e622a2f49d54208e4544f2337b59b109dfad7bab5432f840ee01b6c7c9b511ab5ee47e8166a092cdf4616ee4ae597c4d70f9b7a3ce82b01d93ec37d6e59f1a9ce4e44eae487c6cc221691923e8da570558af50a8c08d167b9cc8b13f4ee5b5177a16a9cba2fae102023be4561942f22daee7ce617ee5f031e86e8aa56c456a78d3b359cc9130ddab1e692dc8640ccf31fc7b2b"],"2707":["2027-09-07","b7fb596122cca40edbf4a0181f9135200ffe696db3206e99dfee76ac2163eaa8d1ac1f18ecade3ef7610744950ff794a0dfb5581a771a8cdbc00cd79355c0964b383e422661517a5417d75f428569e59b6d28de59bf993952c0ad323ca996c2870f5181f0721d82e5f5bb4028b803d18507971dcfcb81a2a34b790f56d643f6c8bc09bf3f5bf1fa597f74378b26eb00ff40d7dd0668d922c6d5f9d41b1c245cb0a78c520c5fd438730dea04a0add45839e9d057447c34f4564a1bf9c247457269bd9efeac165367f"],"2708":["2027-10-07","ec7f840a7d5cc1e0fb91f9144f7e2dac9a23aa74e1b12985c47cc923a96fcaeda4090ae31d3909f96a76eb46dfcf1466a5a52a9b0acb3129f27bf38af3438b766081e0b45f49ba387114a97d925e69da6306c2a82746cc753b08034cf24fca829100f4d205168e72689ff3fad8f73d736e52bef4b1f4c285217b2c81f224c4742d82872c63233ee658f3f02212e2766c8e22bbcc49b50f5ba8653532f47a49980db4ce92dcd099c87942488b6298578d7be86adebe3b3523046b933495f601e04e62bcdb17b3a6b5"],"2709":["2027-11-07","ce3fbef1011152049d6a148c1b4442c3ee9e66e960a909b521934684786de905e33090abd3e3e7fbc018c0404e18d928bfa2cca0242b8675bccd9591254c03fa51e07ab2d8c93b104d7cea01cbd46fd9d05160385973a288fcdb105ec336578000af14559656afa054d33bf5131fbf71d8842a9f8169325b49c04c06e23914c00f5925ed22b404aa3727f53e592ef4a9b49e1bc3d2a85d63cc968ca7d9680e9716254483639f1be1b165698e2fc96afe26a159386e5cb68c4023c25ddedb56806ac97b18aff3dbd1"],"2710":["2027-12-07","c926c68cf94bc64058af840a82dd9f6afb98c055a619ca6a385d24a71d4b6815368206510b83897ec3e67d9dd536f10de6ef19db89817ee9bba5e51644de26111314bd22bf1b985fcfbd8fb56adbd98023accd0191a4e582ca746d71ea167390a9b47b307a848ef5d76b1106907d10a11551ebcb25ea7f96c29e0d369340cf9f2ab92038c271f69f9e97cd262203bd18af8d7d8843ae05a7de37123daa0edcf7cb98a37a54c28a5b0752262dc043540257190c59a42f622553ba46dbc175934899e88d232e54215b"],"2711":["2028-01-07","c947cfb7814216ebd436dcefe01222cefd9ce9986c3ef5855b61d5f40974909757d4e01069262a016cff755ad3a6f886b7b301296288572d4201eba2e042a5b5d4abd8b2b1eba6b69667b62a355c76f782f2c59024e67e036a9fdf35610bd23c423aa8a04f619d6e29d950e671fa04070dc696bf7146bdb707d8ca1bae5389e7a4cd10080c8812d5adf595f9496a38bb640438f22c56c6565145692061844af703d8f01a9a6f2db4d5d442c5455b23a732e24d45b3f36797c02958644c4d41fd934660af9788a726"],"2712":["2028-02-07","d1a6fe8b2e130c015fe024d4944027e6e8e5571d8944773353f32afc8573f9764707bab7744cd06b068c6a89a14494ab1c14892412e92c0e840b9fb6208ea694251456a4fdac5f0a3a7bb3406415868b4eec82ab659717d425b3f2c66d027c2c579b45c497ed870b8b1289701c1aa6bb180f31e48605e1e7ad1564916a0d838e41d28a806c12f6c0c61bce5d0f9d6fd1273abdbedae18db14ddbed8d9b73a912271022e401638a1b80aaee77586fc52aece5b3c3de1bdfbe0552117e0448a6ad01c2a59d7ed18c91"],"F":["2027-02-28","4788c9d9b8d55969c89dbae58bab9c8d70936e6306f96506e061d195be8f5008eb6c3b12ac5aae99"],"T":["2027-12-31","0d9e35a916b948a27f3cb1da04a35958f28631a6830130328d486faf398d4d8399d67edfbfc0e791"]}};
+const KEYSTORE='tosu:spend-check:key';
+let ACC={state:'none',kind:'',until:''};
+const full=()=>ACC.state==='active', adviser=()=>full()&&ACC.kind==='T';
+const canSave=()=>full()||S.sample, canSee=()=>full()||S.sample||S.tools.length<=ACCESS.freeTools;
+const readKeys=()=>{try{const x=JSON.parse(localStorage.getItem(KEYSTORE));return x&&typeof x==='object'?{now:String(x.now||''),first:x.first&&typeof x.first==='object'?x.first:{}}:{now:'',first:{}}}catch(e){return {now:'',first:{}}}};
+async function mark(k){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16)}
+function status(h,first){
+  for(const [kind,[last,list]] of Object.entries(ACCESS.keys)) for(let i=0;i<list.length;i+=16) if(list.slice(i,i+16)===h){
+    const own=/^\d/.test(kind)?addDays(first,ACCESS.days):last,until=own<last?own:last;return {state:today()<=until?'active':'expired',kind,until}}
+  return {state:'none',kind:'',until:''}}
+function loadKey(){const m=readKeys();ACC=m.now?status(m.now,/^\d{4}-\d{2}-\d{2}$/.test(m.first[m.now]||'')?m.first[m.now]:today()):{state:'none',kind:'',until:''}}
+async function useKey(raw){
+  const k=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^TSC/,'');
+  if(!/^[A-Z2-9]{12}$/.test(k)) return 'That key is not complete. It looks like TSC-XXXX-XXXX-XXXX.';
+  if(!window.crypto?.subtle) return 'This browser cannot check keys. Open Spend Check at its https address in a current browser.';
+  const h=await mark('TSC-'+k.match(/.{4}/g).join('-')),m=readKeys(),first=m.first[h]||today(),a=status(h,first);
+  if(a.state==='none') return 'That key is not valid. Check it against your email and try again.';
+  if(a.state==='expired') return 'That key ended on '+fmt(a.until)+'. Use the key from your latest payment.';
+  m.now=h;m.first[h]=first;ACC=a;try{localStorage.setItem(KEYSTORE,JSON.stringify(m))}catch(e){}return ''}
+function keyDlg(why){
+  $('keyH').textContent=full()?'Your access':'Unlock Spend Check';
+  $('keyTxt').textContent=(why?why+' ':'')+(full()?'Full access is active in this browser until '+fmt(ACC.until)+'. Enter a new key to extend it.':'A subscription ('+ACCESS.price+') lets you add all your tools and save the report. Your key is emailed to you after each payment. Enter it here.');
+  $('keyIn').value='';$('keyMsg').textContent='';const a=$('keyBuy');a.hidden=full();
+  a.href=ACCESS.shopUrl||'mailto:info@tosuadvisory.com?subject='+encodeURIComponent('Spend Check subscription');a.textContent=ACCESS.shopUrl?'Subscribe':'Ask about a subscription';
+  if(!$('keyDlg').open) $('keyDlg').showModal();$('keyIn').focus()}
+function accBar(){
+  const left=full()?Math.round((ms(ACC.until)-ms(today()))/DAY):null;let t='',b='Enter key';
+  if(ACC.state==='expired') t='<b>Your access ended on '+fmt(ACC.until)+'.</b> Your entries are still in this browser. Enter your latest key to see the full report and save it.';
+  else if(!full()) t='<b>Free version.</b> Explore the sample, or start your own check with up to '+ACCESS.freeTools+' tools. A key unlocks unlimited tools and saving the report.';
+  else if(left<=5){t='<b>Your access runs until '+fmt(ACC.until)+'.</b> Your next key arrives by email with your next payment.';b='Enter new key'}
+  $('acc').innerHTML=t?`<div class="note noprint"><span>${t}</span><button class="btn small" data-key>${b}</button></div>`:'';
+  $('mKey').textContent=full()?'Active until '+fmt(ACC.until):'Enter key';$('mNew').textContent=adviser()?'New client':'New check'}
+/* true when the free version has no room for n more tools */
+const tooMany=(n=1)=>{if(full()||(!S.sample&&S.tools.length+n<=ACCESS.freeTools)) return false;
+  if(S.sample) toast('This is the sample. Choose '+$('mNew').textContent+' to add your own tools.');else keyDlg('The free version holds '+ACCESS.freeTools+' tools.');return true};
+const needKey=()=>{if(canSave()) return false;keyDlg('Saving the report needs a key.');return true};
+const maker=()=>S.prepared&&S.prepared!=='Tosú Advisory'?S.prepared:(S.client||'the company');
+const byLine=()=>adviser()?`Prepared by ${S.prepared||'Tosú Advisory'}, independent AI investment advice.`:`Prepared by ${maker()} with Tosú Spend Check, a self-serve tool. Questions:`;
+
 const BLANKTOOL=()=>T('','','','','','','','','','Monthly','','','','','');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const BLANK=()=>({sample:false,client:'',date:today(),prepared:'Tosú Advisory',relation:'',relationNote:'',step:'client',none:[],tools:[]});
+const BLANK=()=>({sample:false,client:'',date:today(),prepared:adviser()?'Tosú Advisory':'',relation:'',relationNote:'',step:'client',none:[],tools:[]});
 const CATS=[['AI','AI tools','ChatGPT, Copilot, Claude, Gemini, AI add-ons'],['Office and email','Office and email','Microsoft 365, Google Workspace, email hosting'],
  ['Accounting and finance','Accounting and finance','Xero, Sage, QuickBooks, expenses, receipts, banking add-ons'],['Payroll and HR','Payroll and HR','payroll, rostering, timesheets, recruitment, HR records'],
  ['Sales and CRM','Sales and CRM','HubSpot, Salesforce, Pipedrive, quoting, e-commerce'],['Marketing','Marketing','email marketing, social scheduling, website builder, design tools'],
@@ -275,7 +332,7 @@ function calc(){
     confirmed:sum(r=>num(r.t.confirmed)),unused:sum(r=>r.unusedCost),firstYear:sum(r=>r.firstYear),share:total?saving/total:0};
   c.soon=saving-c.annual;
   const k=[];
-  if(!S.client.trim()) k.push('Add the client name.');
+  if(!S.client.trim()) k.push('Add the company name.');
   if(isNaN(ms(S.date))) k.push('Add the review date.');
   if(!S.tools.length) k.push('Add at least one tool.');
   const nn=rows.filter(r=>!r.t.name.trim()).length; if(nn) k.push(plural(nn,'tool')+' without a name.');
@@ -283,7 +340,8 @@ function calc(){
   const miss=CATS.filter(([c])=>!S.none.includes(c)&&!S.tools.some(t=>t.type===c)).length; if(S.tools.length&&miss) k.push((miss===1?'1 software category':miss+' software categories')+' not checked yet.');
   const nd=rows.filter(r=>!r.t.decision).length; if(nd) k.push(plural(nd,'tool')+' without a decision.');
   rows.forEach(r=>r.w.forEach(x=>k.push((r.t.name||'Unnamed tool')+': '+x)));
-  if(!S.relation) k.push('State whether Tosú has a relationship with any supplier listed.');
+  if(!adviser()); /* self-serve: Tosú has not reviewed the suppliers */
+  else if(!S.relation) k.push('State whether Tosú has a relationship with any supplier listed.');
   else if(S.relation==='disclose'&&!S.relationNote.trim()) k.push('Describe the supplier relationship.');
   c.checks=k;return c;
 }
@@ -332,13 +390,13 @@ const fld=(id,label,inner,cls='')=>`<div class="f ${cls}"><label for="${id}">${l
 function vClient(){
   $('view').innerHTML=`<h1 class="lede">Who is this check for?</h1>
   <p class="sub">Entries stay in this browser unless you save or share them. Enter seat totals only, never staff names.</p>
-  ${S.sample?'<div class="note">You are looking at a fictional sample. Choose New client to start a real check.</div>':''}
+  ${S.sample?'<div class="note">You are looking at a fictional sample. Choose '+$('mNew').textContent+' to start a real check.</div>':''}
   <div class="card"><div class="g2">
     ${fld('client','Company',`<input id="client" data-s="client" value="${esc(S.client)}">`)}
     ${fld('date','Review date',`<input type="date" id="date" data-s="date" value="${esc(S.date)}">`)}
-    ${fld('prepared','Prepared by',`<input id="prepared" data-s="prepared" value="${esc(S.prepared)}">`)}
-    ${fld('relation','Does Tosú have a relationship with any supplier listed?',`<select id="relation" data-s="relation"><option value="">Not checked yet</option><option value="none"${S.relation==='none'?' selected':''}>No relationship</option><option value="disclose"${S.relation==='disclose'?' selected':''}>Yes, disclose it</option></select>`)}
-    <div class="wide" id="relBox"${S.relation==='disclose'?'':' hidden'}>${fld('relationNote','What the client should know about it',`<textarea id="relationNote" data-s="relationNote" rows="2">${esc(S.relationNote)}</textarea>`)}</div>
+    ${fld('prepared','Prepared by',`<input id="prepared" data-s="prepared" value="${esc(!adviser()&&S.prepared==='Tosú Advisory'?'':S.prepared)}">`)}
+    ${!adviser()?'':fld('relation','Does Tosú have a relationship with any supplier listed?',`<select id="relation" data-s="relation"><option value="">Not checked yet</option><option value="none"${S.relation==='none'?' selected':''}>No relationship</option><option value="disclose"${S.relation==='disclose'?' selected':''}>Yes, disclose it</option></select>`)}
+    <div class="wide" id="relBox"${adviser()&&S.relation==='disclose'?'':' hidden'}>${fld('relationNote','What the client should know about it',`<textarea id="relationNote" data-s="relationNote" rows="2">${esc(S.relationNote)}</textarea>`)}</div>
   </div></div>
   <div class="row top"><button class="btn" data-go="spend">Go to the spend list</button></div>`;
 }
@@ -372,7 +430,7 @@ function vSpend(){
   <p class="sub">Add one entry for every subscription or licence, AI or not. The suggestion uses seats, overlap and billing. You make the decision.</p>
   <div class="card"><h2 style="font-size:22px;margin-bottom:4px">Have you looked in every category?</h2><p class="tm" style="margin-bottom:12px">Check the invoices and card statements for each one. Tick a category once you have checked it and there is nothing more to add.</p>
   <div class="cats">${CATS.map(([c,l,ex])=>{const n=S.tools.filter(t=>t.type===c).length;return `<div class="cat"><div><b>${l}</b><small>${ex}</small></div>${n?`<span class="pill Keep">${plural(n,'tool')}</span>`:`<label class="none"><input type="checkbox" data-none="${c}"${S.none.includes(c)?' checked':''}> Checked</label>`}</div>`}).join('')}</div></div>
-  ${S.sample?'<div class="note">This is a fictional sample. Choose New client to start a real check.</div>':''}
+  ${S.sample?'<div class="note">This is a fictional sample. Choose '+$('mNew').textContent+' to start a real check.</div>':''}
   <div id="list">${c.rows.map(toolCard).join('')||'<div class="empty">No tools yet. Add the first one, or import invoices and reports.</div>'}</div>
   <div class="row"><button class="btn" id="add">Add a tool</button><button class="btn ghost" id="impOpen">Import invoices or reports</button><button class="btn ghost" data-go="report">See the report</button></div>
   <div class="card paste" id="impBox"${IMP.length?'':' hidden'}><h2 style="font-size:22px;margin-bottom:4px">Import invoices or reports</h2>
@@ -384,7 +442,7 @@ function vSpend(){
   <div class="row top"><button class="btn small" id="pasteAdd">Read these rows</button></div></details>
   <div id="impReview"></div><div class="row top"><button class="btn small ghost" id="impClose">Close</button></div></div>`;
 }
-function relLine(){return S.relation==='none'?'Tosú Advisory has no relationship with the suppliers in this report.':S.relation==='disclose'&&S.relationNote.trim()?'Supplier relationship: '+S.relationNote.trim():'Supplier relationships have not been checked yet.'}
+function relLine(){return !adviser()?'Tosú Advisory has not reviewed this report. The entries and decisions are those of the company that prepared it.':S.relation==='none'?'Tosú Advisory has no relationship with the suppliers in this report.':S.relation==='disclose'&&S.relationNote.trim()?'Supplier relationship: '+S.relationNote.trim():'Supplier relationships have not been checked yet.'}
 function lead(c){
   if(!c.total) return 'Add tools and their annual cost to see what could be saved.';
   if(!c.saving) return `${eur(c.total)} of annual cost was reviewed. No saving has been counted.`;
@@ -409,7 +467,7 @@ function reportHTML(c){
   ${ren.length?`<h2 class="sec">To renegotiate</h2><ul class="list">${ren.map(r=>`<li><b>${esc(r.t.name)}</b> (${eur(r.cost)} a year). ${esc(r.t.reason)} ${r.deadline?'Act by '+when(r)+'.':''} ${r.saving?'Estimated saving: '+eur(r.saving)+'.':'No saving is counted until the supplier quotes.'}</li>`).join('')}</ul>`:''}
   ${keep.length?`<h2 class="sec">To keep</h2><ul class="list">${keep.map(r=>`<li><b>${esc(r.t.name)}</b> (${r.cost?eur(r.cost)+' a year':'no cost'}). ${esc(r.t.reason)}</li>`).join('')}</ul>`:''}
   <div class="foot"><p>Unused seats cost ${eur(c.unused)} a year. That figure is not added to the saving, because some seats may be reused. A saving is confirmed only when there is a cancelled bill, a credit or a new contract. No saving is guaranteed. Figures exclude VAT and come from the records supplied. Check the contract terms before giving notice.</p>
-  <p>${esc(relLine())}</p><p>Review date ${fmt(S.date)||'not set'}. Prepared by ${esc(S.prepared)||'Tosú Advisory'}, independent AI investment advice. info@tosuadvisory.com, +353 87 639 2269.<br>© 2026 Tosú Advisory. All rights reserved.</p></div>`;
+  <p>${esc(relLine())}</p><p>Review date ${fmt(S.date)||'not set'}. ${esc(byLine())} info@tosuadvisory.com, +353 87 639 2269.<br>© 2026 Tosú Advisory. All rights reserved.</p></div>`;
 }
 function reportText(){
   const c=calc(),{cut,ren,keep}=parts(c),L=['CONFIDENTIAL'+(S.sample?' - SAMPLE, FICTIONAL CLIENT':''),'Spend Check, AI and software: '+(S.client||'Client'),'Review date: '+fmt(S.date),'',(c.saving?'Savings identified: '+eur(c.saving)+' a year. ':'')+lead(c),'In the first 12 months: '+eur(c.firstYear)+'. Confirmed so far: '+eur(c.confirmed)+' a year.'];
@@ -420,11 +478,12 @@ function reportText(){
 }
 function vReport(){
   const c=calc(),n=c.checks.length;
+  if(!canSee()){$('view').innerHTML=`<section class="verdict"><h1>Your report is ready to unlock</h1><p>It covers ${plural(S.tools.length,'tool')} and ${eur(c.total)} of annual cost. Enter a key to see the full report and save it. You can still save your entries as a working file.</p><div class="row top"><button class="btn" data-key>Enter key</button><button class="btn ghost" id="sJson2">Save working file</button></div></section>`;return}
   $('view').innerHTML=`${n?`<div class="ask noprint"><p><b>Draft: ${plural(n,'check')} still open.</b></p><ul class="warns" style="margin:0">${c.checks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
   <div id="report">${reportHTML(c)}</div>
   <div class="row top noprint"><button class="btn" id="sPdf2">Save as PDF</button><button class="btn ghost" id="sWord2">Save as Word</button><button class="btn ghost" id="copyReport">Copy report text</button>${window.claude?.use?'':'<button class="btn ghost" id="print">Print or save as PDF</button>'}</div>`;
 }
-function render(){setTimeout(()=>renderImp(),0);
+function render(){accBar();setTimeout(()=>renderImp(),0);
   document.querySelectorAll('#rail [data-go]').forEach(b=>b.dataset.go===S.step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
   ({client:vClient,spend:vSpend,report:vReport})[S.step]();docket();store();
 }
@@ -468,7 +527,7 @@ function exportWord(b){busy(b.id==='sWord'?$('mSave'):b,'Preparing Word file…'
   if(ren.length){kids.push(H('To renegotiate'));ren.forEach(r=>kids.push(B([R(r.t.name,{bold:true}),R(` (${eur(r.cost)} a year). ${r.t.reason} ${r.deadline?'Act by '+when(r)+'.':''} ${r.saving?'Estimated saving: '+eur(r.saving)+'.':'No saving is counted until the supplier quotes.'}`)])))}
   if(keep.length){kids.push(H('To keep'));keep.forEach(r=>kids.push(B([R(r.t.name,{bold:true}),R(` (${r.cost?eur(r.cost)+' a year':'no cost'}). ${r.t.reason}`)])))}
   kids.push(H('Notes'),P(R(`Unused seats cost ${eur(c.unused)} a year. That figure is not added to the saving, because some seats may be reused. A saving is confirmed only when there is a cancelled bill, a credit or a new contract. No saving is guaranteed. Figures exclude VAT and come from the records supplied. Check the contract terms before giving notice.`,{color:GREY,size:19})),
-    P(R(relLine(),{color:GREY,size:19})),P(R(`Review date ${fmt(S.date)||'not set'}. Prepared by ${S.prepared||'Tosú Advisory'}, independent AI investment advice. info@tosuadvisory.com, +353 87 639 2269.`,{color:GREY,size:19})));
+    P(R(relLine(),{color:GREY,size:19})),P(R(`Review date ${fmt(S.date)||'not set'}. ${byLine()} info@tosuadvisory.com, +353 87 639 2269.`,{color:GREY,size:19})));
   const foot=new D.Footer({children:[new D.Paragraph({children:[R('Confidential · © 2026 Tosú Advisory. All rights reserved. · Page ',{size:16,color:GREY}),new D.TextRun({children:[D.PageNumber.CURRENT],font:'Arial',size:16,color:GREY})]})]});
   const doc=new D.Document({creator:'Tosú Advisory',title:'Spend Check: '+(S.client||'client'),sections:[{properties:{page:{margin:{top:1134,bottom:1134,left:1134,right:1134}}},footers:{default:foot},
     headers:{default:new D.Header({children:[new D.Paragraph({children:[new D.TextRun({text:'Tosú Advisory',font:'Georgia',size:22,bold:true,color:GOLD}),R('   Spend Check: AI and software',{size:18,color:GREY})]})]})},children:kids}]});
@@ -686,7 +745,7 @@ const refresh=i=>{const r=calc().rows[i],d=document.querySelector(`details[data-
   d.querySelector('summary').innerHTML=sumLine(r);d.querySelector('.hint').innerHTML=hints(r);
   d.querySelector('.ann').hidden=r.t.billing!=='Annual';d.querySelector('.cap').hidden=r.t.billing!=='Usage'};
 document.addEventListener('input',e=>{const d=e.target.dataset;
-  if(d.s){S[d.s]=e.target.value;if(d.s==='relation') $('relBox').hidden=S.relation!=='disclose'}
+  if(d.s){S[d.s]=e.target.value;if(d.s==='relation'&&$('relBox')) $('relBox').hidden=S.relation!=='disclose'}
   else if(d.t){const t=S.tools[+d.t],v=e.target.value;t[d.k]=NUMS.includes(d.k)&&v!==''?Number(v):v;refresh(+d.t)}
   else return;docket();store()});
 document.addEventListener('change',e=>{const c=e.target.dataset?.none;if(!c) return;S.none=e.target.checked?[...new Set([...S.none,c])]:S.none.filter(x=>x!==c);docket();store()});
@@ -694,24 +753,27 @@ document.addEventListener('toggle',e=>{if(e.target.matches?.('details.tool')){co
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b) return;const d=b.dataset;
   if(d.go) return go(d.go);
   if(d.apply!==undefined){const t=S.tools[+d.apply],r=look(t,S.date);t.decision=r.sd;t.saving=r.ss;return render()}
-  if(d.dup!==undefined){const t={...S.tools[+d.dup]};t.name+=' (copy)';S.tools.splice(+d.dup+1,0,t);open.add(t);return render()}
+  if(d.key!==undefined) return keyDlg();
+  if(d.dup!==undefined){if(tooMany()) return;const t={...S.tools[+d.dup]};t.name+=' (copy)';S.tools.splice(+d.dup+1,0,t);open.add(t);return render()}
   if(d.del!==undefined){const i=+d.del,t=S.tools[i],own=S;S.tools.splice(i,1);render();return toast('Removed '+(t.name||'the tool'),()=>{own.tools.splice(i,0,t);render()})}
   switch(b.id){
-    case 'add':{const t=BLANKTOOL();S.tools.push(t);open.add(t);render();$(`t${S.tools.length-1}-name`).focus();break}
+    case 'add':{if(tooMany()) break;const t=BLANKTOOL();S.tools.push(t);open.add(t);render();$(`t${S.tools.length-1}-name`).focus();break}
     case 'impOpen':$('impBox').hidden=false;$('impBox').scrollIntoView({block:'start',behavior:'smooth'});break;
     case 'impClose':$('impBox').hidden=true;break;
     case 'pasteAdd':try{IMP=IMP.concat(fromRows(rowsOf($('pasteText').value),'Pasted rows'));$('pasteText').value='';renderImp()}catch(x){toast(x.message.replace(/^Pasted rows: /,''))}break;
-    case 'impAdd':applyImp();break;
+    case 'impAdd':{const add=IMP.filter(p=>p.use&&p.name.trim()&&!(p.target>=0&&S.tools[p.target])).length;if(add&&tooMany(add)) break;applyImp();break}
     case 'impClear':IMP=[];IMPother=false;renderImp();break;
     case 'impOther':IMPother=!IMPother;renderImp();break;
-    case 'sPdf':case 'sPdf2':menu(false);exportPdf(b);break;
-    case 'sWord':case 'sWord2':menu(false);exportWord(b);break;
-    case 'sJson':menu(false);save(`spend-check-${slug()}.json`,JSON.stringify(S,null,1),'application/json');break;
-    case 'copyReport':copy(reportText());break;
-    case 'print':window.print();break;
+    case 'sPdf':case 'sPdf2':menu(false);if(needKey()) break;exportPdf(b);break;
+    case 'sWord':case 'sWord2':menu(false);if(needKey()) break;exportWord(b);break;
+    case 'sJson':case 'sJson2':menu(false);save(`spend-check-${slug()}.json`,JSON.stringify(S,null,1),'application/json');break;
+    case 'copyReport':if(needKey()) break;copy(reportText());break;
+    case 'print':if(needKey()) break;window.print();break;
+    case 'mKey':keyDlg();break;
+    case 'keyNo':$('keyDlg').close();break;
     case 'mSave':menu($('saveMenu').hidden);break;
     case 'mOpen':$('picker').click();break;
-    case 'mNew':$('ask').innerHTML=`<div class="ask"><p><b>Start a new client?</b> This clears ${S.sample?'the sample':'the current entries. Save them to a file first if you need them'}.</p><div class="row"><button class="btn small" id="newYes">Start blank</button><button class="btn small ghost" id="newSample">Load the sample</button><button class="btn small ghost" id="newNo">Cancel</button></div></div>`;$('newYes').focus();break;
+    case 'mNew':$('ask').innerHTML=`<div class="ask"><p><b>Start a ${adviser()?'new client':'new check'}?</b> This clears ${S.sample?'the sample':'the current entries. Save them to a file first if you need them'}.</p><div class="row"><button class="btn small" id="newYes">Start blank</button><button class="btn small ghost" id="newSample">Load the sample</button><button class="btn small ghost" id="newNo">Cancel</button></div></div>`;$('newYes').focus();break;
     case 'newYes':replace(BLANK(),'Blank check ready');break;
     case 'newSample':replace(SAMPLE(),'Sample loaded');break;
     case 'newNo':$('ask').innerHTML='';break;
@@ -720,9 +782,13 @@ $('view').addEventListener('change',e=>{if(e.target.id==='impFiles'&&e.target.fi
 for(const ev of ['dragover','dragenter']) document.addEventListener(ev,e=>{const d=e.target.closest?.('#drop');if(d){e.preventDefault();d.classList.add('over')}});
 document.addEventListener('dragleave',e=>e.target.closest?.('#drop')?.classList.remove('over'));
 document.addEventListener('drop',e=>{const d=e.target.closest?.('#drop');if(!d) return;e.preventDefault();d.classList.remove('over');if(e.dataTransfer.files.length) importFiles([...e.dataTransfer.files])});
+$('keyForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('keyGo');b.disabled=true;
+  let m;try{m=await useKey($('keyIn').value)}catch(x){m='The key could not be checked. Try again.'}b.disabled=false;
+  if(m){$('keyMsg').textContent=m;return}$('keyDlg').close();render();toast('Full access is active until '+fmt(ACC.until))});
 $('picker').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f) return;
   try{replace(clean(JSON.parse(await f.text())),'File opened')}catch(x){toast('That is not a Spend Check file.')}});
 
+loadKey();
 try{const s=localStorage.getItem(KEY);if(s) S=clean(JSON.parse(s))}catch(e){}
 const h=window.claude?.hot;h?.snapshot?.(()=>S);
 h?.ready?.(d=>{try{if(d?.tools){S=clean(d);render()}}catch(e){}});
